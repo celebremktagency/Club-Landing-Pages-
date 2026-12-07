@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplicação Edge 40+</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aplicação para a turma 2027 do Edge 40+, formação médica em longevidade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: uma pergunta por tela, cartão de vidro sobre a noite da marca; barra de luz no topo mede o avanço. */
+:root{
+  --noite:#023B42; --noite-funda:#012C32; --petroleo:#00585E; --spruce:#27777D; --agua:#4E969C;
+  --ciano:#9BD5DB; --gelo:#EEF5F7; --texto:#E8F2F3; --suave:#A9C8CC; --fraco:#7FA4A9;
+  --grad-vidro:linear-gradient(160deg,#4E969C 0%,#27777D 35%,#13676D 65%,#00585E 100%);
+  --grad-noite:linear-gradient(100deg,#EEF5F7 0%,#C4E5E9 40%,#9BD5DB 70%,#74B6BC 90%,#4E969C 100%);
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--noite-funda);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite-funda)}
+:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}
+.fundo{position:fixed;inset:0;z-index:-3;width:100%;height:100%;display:block}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(1,31,36,.25),rgba(1,31,36,.7) 75%)}
+.luz{position:fixed;z-index:-1;width:700px;height:700px;left:calc(var(--lx,50%) - 350px);top:calc(var(--ly,30%) - 350px);border-radius:50%;background:radial-gradient(closest-side,rgba(155,213,219,.16),transparent);pointer-events:none;transition:left 1s cubic-bezier(.2,.8,.2,1),top 1s cubic-bezier(.2,.8,.2,1)}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:18px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg,rgba(1,44,50,.9),rgba(1,44,50,0))}
+.topo img{height:26px;width:auto}
+.topo a.volta{color:var(--suave);text-decoration:none;font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.topo a.volta:hover{color:#fff}
+.barra{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:30;background:rgba(155,213,219,.08)}
+.barra i{display:block;height:100%;width:100%;transform-origin:0;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#27777D,#9BD5DB);box-shadow:0 0 14px #9BD5DB;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+main{max-width:760px;margin:0 auto;padding:12px max(20px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.rot{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--ciano)}
+.cartao{position:relative;border-radius:28px;padding:clamp(26px,5vw,48px);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(155,213,219,.22),inset 0 1px 0 rgba(255,255,255,.14),0 40px 80px -40px rgba(0,0,0,.7);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);overflow:hidden}
+.cartao::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--x,50%) var(--y,0%),rgba(155,213,219,.12),transparent 45%)}
+.passo{display:none}
+.passo.ativo{display:block}
+.passo.entra{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+.passo.entra-volta{animation:entraV .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateX(40px);filter:blur(6px)}}
+@keyframes entraV{from{opacity:0;transform:translateX(-40px);filter:blur(6px)}}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cont{font-family:var(--mono);font-size:12px;color:var(--fraco);letter-spacing:.16em}
+.pontos{display:flex;gap:6px}
+.pontos i{width:8px;height:8px;border-radius:50%;background:rgba(155,213,219,.18);transition:background .4s,box-shadow .4s,transform .4s}
+.pontos i.feito{background:var(--agua)}
+.pontos i.atual{background:#C4E5E9;box-shadow:0 0 10px var(--ciano);transform:scale(1.25)}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.12;margin:18px 0 0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(26px,4vw,38px);color:#fff}
+.tg{background:var(--grad-noite);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ajuda{margin:12px 0 0;color:var(--suave);font-size:16px;max-width:56ch}
+.ops{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.op{position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:18px 20px;border-radius:18px;border:0;cursor:pointer;font:inherit;font-size:17px;color:var(--texto);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(155,213,219,.2);transition:background .3s,box-shadow .3s,transform .3s}
+.op:hover{background:rgba(155,213,219,.08);box-shadow:inset 0 0 0 1px rgba(155,213,219,.5);transform:translateX(4px)}
+.op .tecla{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ciano);box-shadow:inset 0 0 0 1px rgba(155,213,219,.35);transition:.3s}
+.op .txt{flex:1;min-width:0}
+.op .txt small{display:block;color:var(--fraco);font-size:14px;margin-top:2px}
+.op .ok{flex:none;opacity:0;transform:scale(.5);transition:.3s;color:#fff}
+.op[aria-checked="true"]{background:var(--grad-vidro);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(155,213,219,.7),0 16px 40px -18px rgba(0,88,94,.9)}
+.op[aria-checked="true"] .tecla{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.op[aria-checked="true"] .txt small{color:#D2EAEC}
+.op[aria-checked="true"] .ok{opacity:1;transform:none}
+.op.pisca{animation:pisca .45s}
+@keyframes pisca{50%{transform:scale(.98)}}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.grade .op{padding:16px 18px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.campo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.campo.cheio{grid-column:1/-1}
+.campo label{font-size:14px;color:var(--suave)}
+.campo input,.campo select{width:100%;font:inherit;font-size:17px;color:#fff;background:rgba(255,255,255,.05);border:0;border-radius:14px;padding:15px 16px;box-shadow:inset 0 0 0 1px rgba(155,213,219,.25);transition:box-shadow .3s,background .3s;outline:none}
+.campo select option{color:#023B42}
+.campo input::placeholder{color:#6F9297}
+.campo input:focus,.campo select:focus{box-shadow:inset 0 0 0 1.5px var(--ciano),0 0 0 4px rgba(155,213,219,.12);background:rgba(255,255,255,.08)}
+.campo.erro input,.campo.erro select{box-shadow:inset 0 0 0 1.5px #E59A8C}
+.campo .msg{font-size:13px;color:#F0B4A8;min-height:0}
+.crm{display:grid;grid-template-columns:1fr 96px;gap:10px}
+.acoes{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 26px;border-radius:999px;font:500 16px/1.1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,opacity .3s;transform:translate(var(--mx),var(--my));isolation:isolate}
+.btn-luz{color:#fff;background:var(--grad-vidro);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1.5px rgba(155,213,219,.55),0 14px 40px -12px rgba(0,88,94,.9)}
+.btn-luz::before{content:"";position:absolute;inset:-16px -8px;z-index:-1;border-radius:999px;background:radial-gradient(closest-side,rgba(78,150,156,.6),transparent);filter:blur(14px);opacity:.8}
+.btn-luz::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;transition:background-position .9s;pointer-events:none}
+.btn-luz:hover::after{background-position:-30% 0}
+.btn-luz[disabled]{opacity:.4;cursor:not-allowed}
+.btn-vidro{color:var(--texto);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(155,213,219,.3)}
+.btn-vidro:hover{box-shadow:inset 0 0 0 1px rgba(155,213,219,.7)}
+.btn-zap{color:#fff;background:linear-gradient(160deg,#4E969C,#27777D 45%,#00585E);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1.5px rgba(155,213,219,.7),0 18px 50px -14px rgba(0,88,94,1);padding:18px 28px;font-size:17px}
+.voltar{background:none;border:0;color:var(--suave);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 4px}
+.voltar:hover{color:#fff}
+.dica{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fraco);text-transform:uppercase}
+.intro-lista{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.intro-lista li{padding:16px;border-radius:16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(155,213,219,.16);font-size:14px;color:var(--suave)}
+.intro-lista b{display:block;font-size:28px;font-weight:200;color:#fff;line-height:1.1}
+.preco-lembrete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;padding:14px 18px;border-radius:16px;background:rgba(155,213,219,.06);box-shadow:inset 0 0 0 1px rgba(155,213,219,.2);font-size:15px;color:var(--suave)}
+.preco-lembrete s{color:var(--fraco)}
+.preco-lembrete b{font-weight:400;color:#fff;font-size:20px}
+/* resultado */
+.selo{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;position:relative}
+.selo.bom{background:var(--grad-vidro);box-shadow:inset 0 0 0 1.5px rgba(196,229,233,.8),0 0 40px rgba(78,150,156,.7)}
+.selo.bom::after{content:"";position:absolute;inset:-12px;border-radius:50%;box-shadow:0 0 0 1px rgba(155,213,219,.35);animation:onda 2.4s infinite}
+@keyframes onda{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.selo.atencao{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(155,213,219,.4)}
+.selo svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:traco .8s .3s forwards}
+@keyframes traco{to{stroke-dashoffset:0}}
+.desalinhos{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.desalinho{padding:20px 22px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(155,213,219,.18);display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+.desalinho .ic{grid-row:span 3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--ciano);box-shadow:inset 0 0 0 1px rgba(155,213,219,.4)}
+.desalinho h3{margin:0;font-size:18px;font-weight:400;color:#fff}
+.desalinho .voce{font-size:14px;color:var(--fraco)}
+.desalinho .voce b{font-weight:400;color:var(--suave)}
+.desalinho .nos{font-size:15px;color:var(--suave);line-height:1.5}
+.resumo{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.resumo div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(155,213,219,.14);min-width:0}
+.resumo span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fraco)}
+.resumo b{display:block;font-weight:400;font-size:15px;color:#fff;margin-top:4px;overflow-wrap:anywhere}
+.pergunta-final{margin-top:30px;padding-top:26px;border-top:1px solid rgba(155,213,219,.16)}
+.pergunta-final p.q{font-size:21px;color:#fff;font-weight:300}
+.botoes-final{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
+.copia{margin-top:22px;padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(155,213,219,.14)}
+.copia p{margin:0;font-size:14px;color:var(--suave)}
+.copia pre{margin:10px 0 0;white-space:pre-wrap;font-family:var(--sans);font-size:14px;color:#D9EAEC;max-height:160px;overflow:auto;user-select:all}
+.copia button{margin-top:10px}
+.obrigado{display:none;margin-top:18px;color:var(--suave)}
+.rodape{margin-top:28px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--fraco);text-transform:uppercase}
+@media (max-width:620px){.grade,.campos,.resumo{grid-template-columns:1fr}.intro-lista{grid-template-columns:1fr}.op{padding:16px}.acoes .btn-luz{flex:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style>
+
+<canvas class="fundo" id="fundo" aria-hidden="true"></canvas>
+<div class="luz" id="luz" aria-hidden="true"></div>
+<div class="barra" aria-hidden="true"><i id="barra"></i></div>
+
+<header class="topo">
+  <a href="index.html" aria-label="Voltar à página do Edge 40+"><img src="assets/logo-negativa.svg" alt="Edge 40+" width="108" height="26"></a>
+  <a class="volta" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar à página</a>
+</header>
+
+<main>
+<form class="cartao" id="form" novalidate>
+
+  <!-- 0 · abertura -->
+  <section class="passo ativo" data-passo="intro">
+    <p class="rot">Aplicação · Turma 2027</p>
+    <h1>Vamos ver se o Edge 40+ <span class="tg">é para você.</span></h1>
+    <p class="ajuda">Oito perguntas rápidas sobre a sua atuação, o que você busca e o seu momento. No final você vê na hora se a turma combina com você e fala direto com a nossa equipe.</p>
+    <ul class="intro-lista">
+      <li><b>2 min</b>para responder</li>
+      <li><b>8</b>perguntas</li>
+      <li><b>CRM</b>exclusiva para médicos</li>
+    </ul>
+    <div class="acoes"><span class="dica">Dica: use as teclas 1, 2, 3 e Enter</span><button type="button" class="btn btn-luz" data-avancar>Começar aplicação <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 1 · médico -->
+  <section class="passo" data-passo="medico" data-tipo="unica">
+    <div class="cab"><p class="rot">Formação</p><span class="cont"></span></div>
+    <h2>Você é médico(a) com registro ativo no CRM?</h2>
+    <p class="ajuda">A turma é formada só por médicos. É isso que permite discutir conduta e casos reais com profundidade.</p>
+    <div class="ops" role="radiogroup" aria-label="Você é médico com CRM ativo?">
+      <button type="button" class="op" role="radio" data-v="sim"><span class="tecla">1</span><span class="txt">Sim, sou médico(a) com CRM ativo</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="estudante"><span class="tecla">2</span><span class="txt">Ainda não: sou estudante de medicina</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="outro"><span class="tecla">3</span><span class="txt">Não, sou de outra área da saúde<small>Nutrição, educação física, fisioterapia, farmácia…</small></span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 2 · área -->
+  <section class="passo" data-passo="area" data-tipo="unica">
+    <div class="cab"><p class="rot">Sua área</p><span class="cont"></span></div>
+    <h2>Qual é a sua área de atuação principal?</h2>
+    <div class="grade" role="radiogroup" aria-label="Área de atuação">
+      <button type="button" class="op" role="radio" data-v="Nutrologia"><span class="tecla">1</span><span class="txt">Nutrologia</span></button>
+      <button type="button" class="op" role="radio" data-v="Endocrinologia"><span class="tecla">2</span><span class="txt">Endocrinologia</span></button>
+      <button type="button" class="op" role="radio" data-v="Medicina do esporte"><span class="tecla">3</span><span class="txt">Medicina do esporte</span></button>
+      <button type="button" class="op" role="radio" data-v="Medicina integrativa"><span class="tecla">4</span><span class="txt">Medicina integrativa</span></button>
+      <button type="button" class="op" role="radio" data-v="Clínica médica / MFC"><span class="tecla">5</span><span class="txt">Clínica médica / MFC</span></button>
+      <button type="button" class="op" role="radio" data-v="Ginecologia"><span class="tecla">6</span><span class="txt">Ginecologia</span></button>
+      <button type="button" class="op" role="radio" data-v="Em transição de especialidade"><span class="tecla">7</span><span class="txt">Em transição de especialidade</span></button>
+      <button type="button" class="op" role="radio" data-v="Outra especialidade"><span class="tecla">8</span><span class="txt">Outra especialidade</span></button>
+    </div>
+  </section>
+
+  <!-- 3 · necessidade: atuação -->
+  <section class="passo" data-passo="atuacao" data-tipo="unica">
+    <div class="cab"><p class="rot">Necessidade · seu momento</p><span class="cont"></span></div>
+    <h2>Como está a sua atuação clínica hoje?</h2>
+    <div class="ops" role="radiogroup" aria-label="Atuação clínica">
+      <button type="button" class="op" role="radio" data-v="consultorio"><span class="tecla">1</span><span class="txt">Já atendo em consultório ou clínica particular</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="comecar"><span class="tecla">2</span><span class="txt">Quero começar a atender em consultório</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="hospital"><span class="tecla">3</span><span class="txt">Atuo só em hospital, plantão ou rede pública<small>e não tenho planos de consultório por agora</small></span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 4 · necessidade: objetivo -->
+  <section class="passo" data-passo="objetivo" data-tipo="unica">
+    <div class="cab"><p class="rot">Necessidade · o que você busca</p><span class="cont"></span></div>
+    <h2>O que você mais espera levar da mentoria?</h2>
+    <p class="ajuda">Escolha a opção mais próxima do seu objetivo principal.</p>
+    <div class="ops" role="radiogroup" aria-label="Objetivo principal">
+      <button type="button" class="op" role="radio" data-v="seguranca"><span class="tecla">1</span><span class="txt">Segurança para conduzir casos 40+ mais complexos</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="integrar"><span class="tecla">2</span><span class="txt">Integrar hormônios, nutrição, exercício e sono na conduta</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="programa"><span class="tecla">3</span><span class="txt">Estruturar um programa de acompanhamento 40+ no consultório</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="protocolo"><span class="tecla">4</span><span class="txt">Um protocolo pronto para aplicar rápido em todos os pacientes</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="estetica"><span class="tecla">5</span><span class="txt">Técnicas de estética e rejuvenescimento</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 5 · necessidade: disponibilidade -->
+  <section class="passo" data-passo="tempo" data-tipo="unica">
+    <div class="cab"><p class="rot">Necessidade · formato</p><span class="cont"></span></div>
+    <h2>Você consegue acompanhar 1 aula por semana e os hot seats a cada 15 dias, por 6 meses?</h2>
+    <p class="ajuda">As aulas ficam gravadas, mas o ao vivo e os hot seats são onde você leva os seus casos.</p>
+    <div class="ops" role="radiogroup" aria-label="Disponibilidade">
+      <button type="button" class="op" role="radio" data-v="sim"><span class="tecla">1</span><span class="txt">Sim, consigo reservar esse tempo</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="gravado"><span class="tecla">2</span><span class="txt">Vou assistir mais pelas gravações</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="nao"><span class="tecla">3</span><span class="txt">Não tenho essa disponibilidade agora</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 6 · orçamento -->
+  <section class="passo" data-passo="investimento" data-tipo="unica">
+    <div class="cab"><p class="rot">Investimento</p><span class="cont"></span></div>
+    <h2>Quanto você reservou para investir na sua formação em longevidade?</h2>
+    <div class="preco-lembrete"><span>Condição da turma 2027: de <s>R$ 48.000</s> por</span><b>R$ 35.000</b><span>no cartão ou Pix</span></div>
+    <div class="ops" role="radiogroup" aria-label="Investimento reservado">
+      <button type="button" class="op" role="radio" data-v="35+"><span class="tecla">1</span><span class="txt">R$ 35 mil ou mais</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="20-35"><span class="tecla">2</span><span class="txt">Entre R$ 20 mil e R$ 35 mil</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="-20"><span class="tecla">3</span><span class="txt">Até R$ 20 mil</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="nada"><span class="tecla">4</span><span class="txt">Ainda não reservei um valor</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 7 · autoridade -->
+  <section class="passo" data-passo="decisao" data-tipo="unica">
+    <div class="cab"><p class="rot">Decisão</p><span class="cont"></span></div>
+    <h2>Quem decide esse investimento?</h2>
+    <div class="ops" role="radiogroup" aria-label="Quem decide">
+      <button type="button" class="op" role="radio" data-v="eu"><span class="tecla">1</span><span class="txt">Eu decido sozinho(a)</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="junto"><span class="tecla">2</span><span class="txt">Decido junto com sócio(a) ou cônjuge</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="outro"><span class="tecla">3</span><span class="txt">Depende da aprovação de outra pessoa ou instituição</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 8 · tempo de decisão -->
+  <section class="passo" data-passo="inicio" data-tipo="unica">
+    <div class="cab"><p class="rot">Momento</p><span class="cont"></span></div>
+    <h2>Quando você quer começar?</h2>
+    <div class="ops" role="radiogroup" aria-label="Quando quer começar">
+      <button type="button" class="op" role="radio" data-v="agora"><span class="tecla">1</span><span class="txt">Na turma 2027, que começa em 21/01/2027</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="pesquisando"><span class="tecla">2</span><span class="txt">Ainda estou pesquisando, sem data definida</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+      <button type="button" class="op" role="radio" data-v="depois"><span class="tecla">3</span><span class="txt">Só numa próxima turma</span><svg class="ok" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 9 · contato -->
+  <section class="passo" data-passo="contato" data-tipo="campos">
+    <div class="cab"><p class="rot">Seus dados</p><span class="cont"></span></div>
+    <h2>Última etapa: como a equipe fala com você?</h2>
+    <div class="campos">
+      <div class="campo cheio"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" placeholder="Ex.: Dra. Helena Martins" required><span class="msg"></span></div>
+      <div class="campo"><label for="whats">WhatsApp</label><input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(48) 99999-0000" required><span class="msg"></span></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required><span class="msg"></span></div>
+      <div class="campo cheio" id="campoCrm"><label for="crm">CRM e estado</label><div class="crm"><input id="crm" name="crm" inputmode="numeric" placeholder="Número do CRM"><select id="uf" name="uf" aria-label="Estado do CRM"><option value="">UF</option></select></div><span class="msg"></span></div>
+    </div>
+    <div class="acoes"><span class="dica">Seus dados ficam só com a equipe Edge 40+</span><button type="submit" class="btn btn-luz" id="enviar">Ver meu resultado <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <!-- 10 · resultado -->
+  <section class="passo" data-passo="resultado" id="resultado" aria-live="polite"></section>
+
+  <div class="acoes" id="nav-passos" hidden>
+    <button type="button" class="voltar" id="voltar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+    <div class="pontos" id="pontos" aria-hidden="true"></div>
+  </div>
+</form>
+<p class="rodape">Edge 40+ · A ciência de cuidar do tempo.</p>
+</main>
+
+<script>/* <texturas> */
+/* Texturas Edge 40+ desenhadas em canvas: cápsulas de vidro (noite), anéis de luz (dia) e horizonte.
+   Fonte única: publicar/embutir-texturas.py copia este arquivo para dentro de index.html e aplicacao.html. */
+window.Textura = (function(){
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fino = matchMedia('(pointer:fine)').matches;
+  let grao = null;
+  function ruido(){
+    if(grao) return grao;
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const x = c.getContext('2d'), d = x.createImageData(180,180);
+    for(let i=0;i<d.data.length;i+=4){ const v = 110 + Math.random()*145; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; }
+    x.putImageData(d,0,0); grao = c; return c;
+  }
+  function rr(ctx,x,y,w,h,r){ r=Math.max(0,Math.min(r,h/2,w/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+  /* Liga um canvas a uma função de desenho: nitidez pela densidade da tela, pausa fora da tela. */
+  function monta(cv, cena, opts={}){
+    const ctx = cv.getContext('2d');
+    const st = { o:opts, W:0, H:0, dpr:1, px:0, py:0, tx:0, ty:0, p:0, tp:0, t:0, cache:{} };
+    let vis = true, raf = 0; const t0 = performance.now();
+    function size(){
+      st.dpr = Math.min(window.devicePixelRatio||1, 2);
+      const r = cv.getBoundingClientRect(); st.W = Math.max(1,r.width); st.H = Math.max(1,r.height);
+      cv.width = Math.round(st.W*st.dpr); cv.height = Math.round(st.H*st.dpr);
+      ctx.setTransform(st.dpr,0,0,st.dpr,0,0); st.cache = {};
+      if(!raf) quadro(performance.now());
+    }
+    function quadro(now){
+      st.t = Math.max(0,(now-t0)/1000); /* o 1º quadro do rAF pode vir antes de t0 */
+      st.px += (st.tx-st.px)*.06; st.py += (st.ty-st.py)*.06; st.p += (st.tp-st.p)*.08;
+      ctx.setTransform(st.dpr,0,0,st.dpr,0,0);
+      ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+      ctx.clearRect(0,0,st.W,st.H);
+      cena(ctx, st);
+      if(opts.grao!==0){ /* grão fino só sobre o que foi pintado: tira o degrau dos gradientes */
+        ctx.globalCompositeOperation='source-atop'; ctx.globalAlpha = opts.grao || .045;
+        ctx.fillStyle = ctx.createPattern(ruido(),'repeat'); ctx.fillRect(0,0,st.W,st.H);
+        ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+      }
+    }
+    function loop(now){ quadro(now); raf = (vis && !reduz) ? requestAnimationFrame(loop) : 0; }
+    if('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
+    new IntersectionObserver(es=>{ vis = es[0].isIntersecting; if(vis && !raf && !reduz) raf = requestAnimationFrame(loop); }).observe(cv);
+    size(); if(!reduz) raf = requestAnimationFrame(loop);
+    if(opts.seguePonteiro && fino && !reduz){
+      (opts.alvo||cv).addEventListener('pointermove', e=>{ const r=cv.getBoundingClientRect(); st.tx=(e.clientX-r.left)/r.width-.5; st.ty=(e.clientY-r.top)/r.height-.5; });
+      (opts.alvo||cv).addEventListener('pointerleave', ()=>{ st.tx=0; st.ty=0; });
+    }
+    if(reduz) st.p = st.tp = 1;
+    return st;
+  }
+
+  /* ---------- noite: cápsulas de vidro com luz no contorno ---------- */
+  const ANG = -38*Math.PI/180;
+  function spriteCapsula(L,T,dpr){
+    const pad = T*.9, cos=Math.abs(Math.cos(ANG)), sin=Math.abs(Math.sin(ANG));
+    const w = L*cos + T*sin + pad*2, h = L*sin + T*cos + pad*2;
+    const c = document.createElement('canvas'); c.width=Math.ceil(w*dpr); c.height=Math.ceil(h*dpr);
+    const x = c.getContext('2d'); x.scale(dpr,dpr); x.translate(w/2,h/2); x.rotate(ANG);
+    const r = T/2;
+    /* halo atrás do vidro */
+    x.save(); x.shadowColor='rgba(78,150,156,.55)'; x.shadowBlur=T*.7;
+    rr(x,-L/2,-T/2,L,T,r); x.fillStyle='rgba(2,59,66,.55)'; x.fill(); x.restore();
+    /* corpo do vidro: claro no alto, fundo escuro */
+    rr(x,-L/2,-T/2,L,T,r);
+    let f = x.createLinearGradient(0,-T/2,0,T/2);
+    f.addColorStop(0,'rgba(116,182,188,.38)'); f.addColorStop(.28,'rgba(39,119,125,.30)'); f.addColorStop(.7,'rgba(1,69,76,.42)'); f.addColorStop(1,'rgba(1,38,43,.62)');
+    x.fillStyle=f; x.fill();
+    /* esmaece na ponta de baixo, como a cápsula cortada pela borda */
+    x.save(); x.globalCompositeOperation='destination-out';
+    let fade = x.createLinearGradient(-L/2,0,L/2,0); fade.addColorStop(0,'rgba(0,0,0,.85)'); fade.addColorStop(.35,'rgba(0,0,0,0)');
+    x.fillStyle=fade; x.fillRect(-L/2-5,-T,L+10,T*2); x.restore();
+    /* reflexo branco no topo */
+    x.save(); rr(x,-L/2,-T/2,L,T,r); x.clip();
+    let hg = x.createLinearGradient(0,-T/2,0,-T/2+T*.45); hg.addColorStop(0,'rgba(238,245,247,.20)'); hg.addColorStop(1,'rgba(238,245,247,0)');
+    x.fillStyle=hg; x.fillRect(-L/2,-T/2,L,T*.45); x.restore();
+    /* fio de luz no contorno */
+    let sg = x.createLinearGradient(-L/2,0,L/2,0);
+    sg.addColorStop(0,'rgba(196,229,233,0)'); sg.addColorStop(.3,'rgba(196,229,233,.35)'); sg.addColorStop(.75,'rgba(196,229,233,.75)'); sg.addColorStop(1,'rgba(196,229,233,.55)');
+    rr(x,-L/2+.75,-T/2+.75,L-1.5,T-1.5,r-.75); x.lineWidth=1.5; x.strokeStyle=sg; x.stroke();
+    const ins = Math.max(6, T*.08);
+    rr(x,-L/2+ins,-T/2+ins,L-ins*2,T-ins*2,r-ins); x.lineWidth=1; x.strokeStyle='rgba(155,213,219,.13)'; x.stroke();
+    return {c, w, h};
+  }
+  const CAPS = [
+    {x:.80, y:.10, L:1250, T:150, dep:.55, ph:0.0, v:.07},
+    {x:.90, y:.48, L:1550, T:200, dep:1.0, ph:2.1, v:.055},
+    {x:.70, y:.92, L:1250, T:140, dep:.8,  ph:4.2, v:.065},
+    {x:1.08,y:.78, L:900,  T:110, dep:.4,  ph:1.3, v:.08}
+  ];
+  function capsulas(ctx, st){
+    const {W,H} = st, s = Math.max(W*.9, H*1.25)/1400;
+    if(!st.cache.fundo){
+      const c=document.createElement('canvas'); c.width=Math.ceil(W*st.dpr); c.height=Math.ceil(H*st.dpr);
+      const x=c.getContext('2d'); x.scale(st.dpr,st.dpr);
+      let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#011F24'); g.addColorStop(.5,'#012F35'); g.addColorStop(1,'#023B42');
+      x.fillStyle=g; x.fillRect(0,0,W,H); st.cache.fundo=c;
+      st.cache.sp = CAPS.map(k=>spriteCapsula(k.L*s,k.T*s,st.dpr));
+    }
+    ctx.drawImage(st.cache.fundo,0,0,W,H);
+    /* aurora que respira e segue o cursor */
+    const gx = W*(.70+st.px*.12), gy = H*(.40+st.py*.12), gr = Math.max(W,H)*(.55+.04*Math.sin(st.t*.5));
+    let rg = ctx.createRadialGradient(gx,gy,0,gx,gy,gr);
+    rg.addColorStop(0,'rgba(78,150,156,.42)'); rg.addColorStop(.35,'rgba(39,119,125,.18)'); rg.addColorStop(1,'rgba(2,59,66,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    CAPS.forEach((k,i)=>{
+      const sp = st.cache.sp[i];
+      const cx = W*k.x + st.px*50*k.dep + Math.sin(st.t*.18+k.ph)*14*s;
+      const cy = H*k.y + st.py*36*k.dep + Math.cos(st.t*.15+k.ph)*12*s;
+      ctx.drawImage(sp.c, cx-sp.w/2, cy-sp.h/2, sp.w, sp.h);
+      /* luz correndo pelo contorno de cima */
+      const L=k.L*s, T=k.T*s, ciclo = ((st.t*k.v + k.ph*.23) % 1.5) - .25;
+      if(ciclo < -.1 || ciclo > 1.1) return;
+      const sx = -L/2 + ciclo*L, len = 150*s + 60;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(ANG);
+      let lg = ctx.createLinearGradient(sx-len,0,sx+len,0);
+      lg.addColorStop(0,'rgba(238,245,247,0)'); lg.addColorStop(.5,'rgba(238,245,247,.95)'); lg.addColorStop(1,'rgba(238,245,247,0)');
+      ctx.beginPath(); ctx.moveTo(Math.max(-L/2+T/2,sx-len),-T/2+.75); ctx.lineTo(Math.min(L/2-T/2,sx+len),-T/2+.75);
+      ctx.lineCap='round'; ctx.lineWidth=2; ctx.strokeStyle=lg; ctx.shadowColor='rgba(155,213,219,.9)'; ctx.shadowBlur=12; ctx.stroke();
+      ctx.restore();
+    });
+    /* poeira de luz */
+    if(!st.cache.pts){ st.cache.pts = Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.3,v:.004+Math.random()*.012,f:Math.random()*6})); }
+    st.cache.pts.forEach(p=>{
+      const y = (p.y - st.t*p.v) % 1, yy = (y<0?y+1:y)*H, xx = p.x*W + Math.sin(st.t*.3+p.f)*8;
+      ctx.globalAlpha = .25 + .35*Math.sin(st.t*.8+p.f)**2;
+      ctx.fillStyle='#C4E5E9'; ctx.beginPath(); ctx.arc(xx,yy,p.r,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+
+  /* ---------- dia: anéis de luz saindo do canto ---------- */
+  function aneis(o){ return function(ctx, st){
+    const {W,H} = st, cx = W*o.cx, cy = H*o.cy, R = Math.hypot(W,H)*(o.alcance||.85), s = Math.min(1.2, Math.max(.6, W/900));
+    let rg = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+    rg.addColorStop(0,'rgba(78,150,156,.75)'); rg.addColorStop(.18,'rgba(116,182,188,.55)'); rg.addColorStop(.42,'rgba(155,213,219,.32)'); rg.addColorStop(.75,'rgba(196,229,233,.10)'); rg.addColorStop(1,'rgba(238,245,247,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    const gap = 46*s, fase = (st.t*9) % gap;
+    for(let r = fase; r < R; r += gap){
+      const a = Math.max(0, 1 - r/R);
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.lineWidth = 10*s; ctx.strokeStyle = `rgba(238,245,247,${.16*a})`; ctx.stroke();
+      ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(255,255,255,${.75*a*a})`; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,r+5*s,0,Math.PI*2);
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(39,119,125,${.22*a})`; ctx.stroke();
+    }
+  }; }
+
+  /* ---------- horizonte: a curva da Terra com a luz viva na borda ---------- */
+  function horizonte(ctx, st){
+    const {W,H} = st, o = st.o;
+    if(!o.semFundo){
+      let g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#01181C'); g.addColorStop(.6,'#012A30'); g.addColorStop(1,'#023B42');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    }
+    const sobe = o.sobe ?? .10, base = o.base ?? .80;
+    const R = Math.max(W*1.15, 900), cx = W/2, topo = H*(base - sobe*st.p), cy = topo + R;
+    const acende = o.semFundo ? st.p : 1;          /* o brilho só aparece conforme a rolagem */
+    const resp = .85 + .15*Math.sin(st.t*.7);
+    /* luz que nasce atrás do número */
+    if(o.semFundo && acende > .01){
+      let sol = ctx.createRadialGradient(cx,topo,0,cx,topo,Math.max(W*.5,340));
+      sol.addColorStop(0,`rgba(155,213,219,${.30*acende})`); sol.addColorStop(.4,`rgba(78,150,156,${.14*acende})`); sol.addColorStop(1,'rgba(2,59,66,0)');
+      ctx.fillStyle=sol; ctx.fillRect(0,0,W,H);
+    }
+    /* atmosfera: um brilho largo por toda a curva */
+    if(acende > .01){
+      let at = ctx.createRadialGradient(cx,cy,R*.99,cx,cy,R + Math.max(H*.9, 260));
+      at.addColorStop(0,`rgba(155,213,219,${.55*acende*resp})`); at.addColorStop(.06,`rgba(116,182,188,${.42*acende*resp})`);
+      at.addColorStop(.25,`rgba(39,119,125,${.20*acende})`); at.addColorStop(.6,`rgba(2,59,66,${.06*acende})`); at.addColorStop(1,'rgba(2,59,66,0)');
+      ctx.fillStyle=at; ctx.fillRect(0,0,W,H);
+    }
+    /* o planeta */
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
+    let pl = ctx.createLinearGradient(0,topo,0,H); pl.addColorStop(0,'#012228'); pl.addColorStop(1,'#010F12');
+    ctx.fillStyle=pl; ctx.fill();
+    const arco = ()=>{ ctx.beginPath(); ctx.arc(cx,cy,R,Math.PI*1.05,Math.PI*1.95); };
+    /* fio de luz base, esmaecendo nas pontas */
+    let rim = ctx.createLinearGradient(0,0,W,0);
+    rim.addColorStop(0,'rgba(196,229,233,.05)'); rim.addColorStop(.5,`rgba(196,229,233,${.45+.4*acende})`); rim.addColorStop(1,'rgba(196,229,233,.05)');
+    ctx.save(); arco(); ctx.lineWidth=1.6; ctx.strokeStyle=rim; ctx.shadowColor='rgba(155,213,219,.9)'; ctx.shadowBlur=10+12*acende; ctx.stroke(); ctx.restore();
+    /* luz viva: dois brilhos que correm pela borda, da esquerda para a direita */
+    [0, .62].forEach(k=>{
+      const u = ((st.t*.075 + k) % 1.4) - .2, px = u*W, larg = Math.max(W*.28, 180);
+      let g = ctx.createLinearGradient(px-larg,0,px+larg,0);
+      g.addColorStop(0,'rgba(238,245,247,0)'); g.addColorStop(.5,`rgba(255,255,255,${.65+.35*acende})`); g.addColorStop(1,'rgba(238,245,247,0)');
+      ctx.save(); arco(); ctx.lineWidth=2.6; ctx.strokeStyle=g; ctx.shadowColor='rgba(196,229,233,1)'; ctx.shadowBlur=26; ctx.stroke(); ctx.restore();
+      /* halo do brilho, largo, por cima da curva */
+      const ang = Math.PI*1.5 + Math.asin(Math.max(-1,Math.min(1,(px-cx)/R)));
+      const hx = cx + Math.cos(ang)*R, hy = cy + Math.sin(ang)*R;
+      let hl = ctx.createRadialGradient(hx,hy,0,hx,hy,larg*.9);
+      hl.addColorStop(0,`rgba(196,229,233,${.22*(.35+.65*acende)})`); hl.addColorStop(1,'rgba(196,229,233,0)');
+      ctx.fillStyle=hl; ctx.fillRect(0,0,W,H);
+    });
+  }
+
+  return { monta, capsulas, aneis, horizonte, reduz };
+})();
+/* </texturas> */</script>
+<script>
+(function(){
+/* ============ CONFIGURAÇÃO ============
+   WhatsApp do SDR: só números, com 55 + DDD (ex.: '5548999990000').
+   Vazio: o botão abre o WhatsApp com a mensagem pronta e a pessoa escolhe o contato. */
+const WHATSAPP_SDR = '';
+/* ====================================== */
+
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+const form=$('#form'), passos=$$('.passo'), barra=$('#barra'), navP=$('#nav-passos'), pontosEl=$('#pontos');
+const PERGUNTAS = passos.filter(p=>p.dataset.tipo).map(p=>p.dataset.passo); // 9 telas com pergunta (8 + contato)
+const resp = {};
+let idx = 0;
+
+const ROTULO = {
+  medico:{sim:'Médico(a) com CRM ativo',estudante:'Estudante de medicina',outro:'Profissional de outra área da saúde'},
+  atuacao:{consultorio:'Já atende em consultório',comecar:'Quer começar em consultório',hospital:'Só hospital/plantão/rede pública'},
+  objetivo:{seguranca:'Segurança em casos 40+ complexos',integrar:'Integrar hormônios, nutrição, exercício e sono',programa:'Estruturar programa 40+ no consultório',protocolo:'Protocolo pronto para aplicar rápido',estetica:'Estética e rejuvenescimento'},
+  tempo:{sim:'Consegue acompanhar ao vivo',gravado:'Vai assistir mais pelas gravações',nao:'Sem disponibilidade agora'},
+  investimento:{'35+':'R$ 35 mil ou mais','20-35':'Entre R$ 20 e 35 mil','-20':'Até R$ 20 mil','nada':'Ainda não reservou valor'},
+  decisao:{eu:'Decide sozinho(a)',junto:'Decide com sócio(a)/cônjuge',outro:'Depende de aprovação de terceiros'},
+  inicio:{agora:'Turma 2027 (21/01)',pesquisando:'Pesquisando, sem data',depois:'Numa próxima turma'}
+};
+
+/* Expectativas que não batem com a entrega. Cada uma: título, o que a pessoa respondeu, o que o Edge 40+ entrega. */
+function desalinhos(){
+  const d=[];
+  if(resp.medico && resp.medico!=='sim') d.push({k:'medico', t:'A formação é exclusiva para médicos', nos:'O Edge 40+ só aceita médicos com registro ativo no CRM, porque a turma discute prescrição e conduta em casos reais.', curto:'a formação é só para médicos com CRM ativo'});
+  if(resp.atuacao==='hospital') d.push({k:'atuacao', t:'O foco é o consultório', nos:'Todo o conteúdo é aplicado ao acompanhamento do paciente 40+ em consultório ou clínica, ao longo do tempo. Quem não atende nesse formato aproveita pouco da parte prática.', curto:'o foco é o atendimento em consultório'});
+  if(resp.objetivo==='protocolo') d.push({k:'objetivo', t:'Não entregamos protocolo pronto', nos:'A mentoria forma raciocínio clínico e um modelo de acompanhamento, o Programa 40+. Cada paciente pede uma conduta individualizada.', curto:'a mentoria forma raciocínio clínico, não entrega protocolo pronto'});
+  if(resp.objetivo==='estetica') d.push({k:'objetivo', t:'Estética e rejuvenescimento não são o tema', nos:'O foco é saúde hormonal, composição corporal e capacidade funcional do paciente 40+. Não há conteúdo de estética nem promessa de rejuvenescimento.', curto:'o tema é saúde e capacidade funcional, não estética'});
+  if(resp.tempo==='nao') d.push({k:'tempo', t:'A mentoria pede presença por 6 meses', nos:'São 24 aulas semanais ao vivo, de 21/01 a 01/07/2027, e hot seats a cada 15 dias. Sem esse tempo, a formação rende pouco.', curto:'são 6 meses de aulas semanais e hot seats quinzenais'});
+  if(resp.investimento && resp.investimento!=='35+') d.push({k:'investimento', t:'O investimento é de R$ 35.000', nos:'A condição da turma 2027 é R$ 35.000 (de R$ 48.000), no cartão ou Pix. O valor reservado ainda não cobre essa condição.', curto:'o investimento da turma 2027 é de R$ 35.000'});
+  if(resp.decisao==='outro') d.push({k:'decisao', t:'A decisão depende de outra pessoa', nos:'A matrícula é fechada na conversa com a equipe. O ideal é que quem decide participe dela.', curto:'a decisão depende de outra pessoa'});
+  if(resp.inicio && resp.inicio!=='agora') d.push({k:'inicio', t:'A turma começa em 21 de janeiro', nos:'As vagas e a condição de R$ 35.000 valem para a turma 2027, que começa em 21/01/2027.', curto:'a turma começa já em 21/01/2027 e a condição vale para ela'});
+  return d;
+}
+
+/* ---------- navegação entre telas ---------- */
+PERGUNTAS.forEach(()=>pontosEl.appendChild(document.createElement('i')));
+function vai(n, dir=1){
+  const atual=passos[idx]; atual.classList.remove('ativo','entra','entra-volta');
+  idx = n; const p=passos[idx]; p.classList.add('ativo'); if(!reduz) p.classList.add(dir>0?'entra':'entra-volta');
+  const qi = PERGUNTAS.indexOf(p.dataset.passo);
+  const total = PERGUNTAS.length-1; /* 8 perguntas; a tela de contato é o último passo */
+  const c = p.querySelector('.cont'); if(c) c.textContent = p.dataset.passo==='contato' ? 'Último passo' : `${String(qi+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+  const prog = p.dataset.passo==='resultado' ? 1 : p.dataset.passo==='intro' ? 0 : (qi)/PERGUNTAS.length;
+  barra.style.setProperty('--p', prog);
+  navP.hidden = !(qi>=0);
+  [...pontosEl.children].forEach((d,i)=>{ d.className = i<qi?'feito':i===qi?'atual':''; });
+  const foco = p.querySelector('[aria-checked="true"]') || p.querySelector('.op, input');
+  if(foco && n>0) setTimeout(()=>foco.focus({preventScroll:true}), reduz?0:250);
+  window.scrollTo({top:0,behavior:reduz?'auto':'smooth'});
+  salva();
+}
+const proximo = ()=>{ let n=idx+1; vai(n,1); };
+$$('[data-avancar]').forEach(b=>b.addEventListener('click',proximo));
+$('#voltar').addEventListener('click',()=>{ if(idx>0){ vai(idx-1,-1);} });
+
+/* ---------- escolha única: marca e avança ---------- */
+passos.forEach(p=>{
+  if(p.dataset.tipo!=='unica') return;
+  const ops=[...p.querySelectorAll('.op')];
+  ops.forEach((o,i)=>{
+    o.setAttribute('aria-checked','false');
+    o.addEventListener('click',()=>{
+      ops.forEach(x=>x.setAttribute('aria-checked', x===o));
+      resp[p.dataset.passo]=o.dataset.v; o.classList.remove('pisca'); void o.offsetWidth; o.classList.add('pisca');
+      salva();
+      setTimeout(proximo, reduz?0:380);
+    });
+    o.addEventListener('keydown',e=>{ if(e.key==='ArrowDown'||e.key==='ArrowRight'){ e.preventDefault(); (ops[i+1]||ops[0]).focus(); } if(e.key==='ArrowUp'||e.key==='ArrowLeft'){ e.preventDefault(); (ops[i-1]||ops[ops.length-1]).focus(); } });
+  });
+});
+/* atalhos: 1–8 escolhe; Enter na abertura começa */
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea')) return;
+  const p=passos[idx];
+  if(p.dataset.passo==='intro' && e.key==='Enter'){ e.preventDefault(); proximo(); return; }
+  if(p.dataset.tipo==='unica' && /^[1-8]$/.test(e.key)){ const o=p.querySelectorAll('.op')[+e.key-1]; if(o){ o.click(); } }
+});
+
+/* ---------- campos de contato ---------- */
+const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+const ufSel=$('#uf'); UFS.forEach(u=>{ const o=document.createElement('option'); o.value=o.textContent=u; ufSel.appendChild(o); });
+const whats=$('#whats');
+whats.addEventListener('input',()=>{ let d=whats.value.replace(/\D/g,'').slice(0,11); let f=d;
+  if(d.length>2) f=`(${d.slice(0,2)}) ${d.slice(2)}`; if(d.length>7) f=`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`; whats.value=f; salva(); });
+['nome','email','crm'].forEach(id=>$('#'+id).addEventListener('input',salva)); ufSel.addEventListener('change',salva);
+$('#crm').addEventListener('input',e=>{ e.target.value=e.target.value.replace(/\D/g,'').slice(0,8); });
+
+function erro(id,msg){ const c=$('#'+id).closest('.campo'); c.classList.toggle('erro',!!msg); c.querySelector('.msg').textContent=msg||''; return !msg; }
+function valida(){
+  const medico = resp.medico==='sim';
+  let ok=true;
+  ok = erro('nome', $('#nome').value.trim().split(/\s+/).length<2 ? 'Escreva nome e sobrenome.' : '') && ok;
+  ok = erro('whats', $('#whats').value.replace(/\D/g,'').length<10 ? 'Confira o número com DDD.' : '') && ok;
+  ok = erro('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#email').value.trim()) ? '' : 'Confira o e-mail.') && ok;
+  if(medico) ok = erro('crm', ($('#crm').value.length<4 || !ufSel.value) ? 'Informe o número do CRM e o estado.' : '') && ok;
+  else erro('crm','');
+  if(!ok){ const c=form.querySelector('.campo.erro input, .campo.erro select'); c && c.focus(); }
+  return ok;
+}
+
+/* ---------- resultado ---------- */
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function dados(){ return { nome:$('#nome').value.trim(), whats:$('#whats').value.trim(), email:$('#email').value.trim(), crm:$('#crm').value.trim(), uf:ufSel.value }; }
+function mensagem(qualificado, ds){
+  const d=dados(), crm = d.crm ? `CRM ${d.crm}/${d.uf}` : 'sem CRM';
+  const linhas = [
+    `Olá, equipe Edge 40+! Sou ${d.nome} (${resp.area||'área não informada'}, ${crm}).`,
+    ''
+  ];
+  if(qualificado){
+    linhas.push('Acabei de fazer a aplicação para a turma 2027 e o resultado mostrou que tenho o perfil. Quero agendar minha conversa com a equipe.');
+  } else {
+    linhas.push('Fiz a aplicação para a turma 2027 e vi que algumas das minhas expectativas não estão de acordo com o que a mentoria entrega:');
+    ds.forEach(x=>linhas.push(`• ${x.t}: respondi "${ROTULO[x.k][resp[x.k]]}"`));
+    linhas.push('');
+    linhas.push('Mesmo assim, quero saber mais e entender melhor o programa antes de decidir.');
+  }
+  linhas.push('', 'Resumo da aplicação:',
+    `• Atuação: ${ROTULO.atuacao[resp.atuacao]||'-'}`,
+    `• Objetivo: ${ROTULO.objetivo[resp.objetivo]||'-'}`,
+    `• Disponibilidade: ${ROTULO.tempo[resp.tempo]||'-'}`,
+    `• Investimento reservado: ${ROTULO.investimento[resp.investimento]||'-'}`,
+    `• Decisão: ${ROTULO.decisao[resp.decisao]||'-'}`,
+    `• Início: ${ROTULO.inicio[resp.inicio]||'-'}`,
+    `• E-mail: ${d.email}`);
+  return linhas.join('\n');
+}
+function linkZap(txt){ return `https://wa.me/${WHATSAPP_SDR}?text=${encodeURIComponent(txt)}`; } /* sem número: wa.me/?text= */
+
+function mostraResultado(){
+  const ds = desalinhos(), q = ds.length===0, d=dados();
+  const primeiro = d.nome.split(' ').filter(w=>!/^dr\.?a?\.?$/i.test(w))[0] || d.nome;
+  const r=$('#resultado'); const msg = mensagem(q,ds);
+  const resumo = `<div class="resumo">
+    <div><span>Formação</span><b>${esc(ROTULO.medico[resp.medico]||'-')}</b></div>
+    <div><span>Área</span><b>${esc(resp.area||'-')}</b></div>
+    <div><span>Atuação</span><b>${esc(ROTULO.atuacao[resp.atuacao]||'-')}</b></div>
+    <div><span>Objetivo</span><b>${esc(ROTULO.objetivo[resp.objetivo]||'-')}</b></div>
+    <div><span>Investimento</span><b>${esc(ROTULO.investimento[resp.investimento]||'-')}</b></div>
+    <div><span>Início</span><b>${esc(ROTULO.inicio[resp.inicio]||'-')}</b></div></div>`;
+  const copia = `<div class="copia"><p>Se o WhatsApp não abrir, copie a mensagem abaixo e envie para a nossa equipe${WHATSAPP_SDR ? ` no número <b id="numSdr">+${esc(WHATSAPP_SDR)}</b>` : ''}.</p><pre id="txtMsg">${esc(msg)}</pre><button type="button" class="btn btn-vidro" id="copiar">Copiar mensagem</button></div>`;
+  const svgZap = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>`;
+  if(q){
+    r.innerHTML = `
+      <div class="selo bom"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <p class="rot">Resultado da aplicação</p>
+      <h1>${esc(primeiro)}, você tem o perfil <span class="tg">da turma 2027.</span></h1>
+      <p class="ajuda">Suas respostas batem com o que o Edge 40+ entrega: formação para médicos que atendem o paciente 40+ e querem conduzir com mais segurança. O próximo passo é uma conversa com a nossa equipe para agendar sua call.</p>
+      ${resumo}
+      <div class="botoes-final" style="margin-top:28px">
+        <a class="btn btn-zap" id="zap" href="${linkZap(msg)}" target="_blank" rel="noopener">${svgZap}Entrar em contato com a equipe</a>
+        <span class="dica">Abre o WhatsApp com a sua aplicação já escrita</span>
+      </div>
+      ${copia}`;
+  } else {
+    r.innerHTML = `
+      <div class="selo atencao"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#9BD5DB" stroke-width="2" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></div>
+      <p class="rot">Resultado da aplicação</p>
+      <h1>${esc(primeiro)}, algumas expectativas <span class="tg">não batem com o que entregamos.</span></h1>
+      <p class="ajuda">Preferimos ser claros antes de qualquer conversa. ${ds.length===1?'Este ponto da sua aplicação não está':'Estes pontos da sua aplicação não estão'} de acordo com o Edge 40+:</p>
+      <div class="desalinhos">${ds.map(x=>`
+        <div class="desalinho"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></span>
+          <h3>${esc(x.t)}</h3><p class="voce">Você respondeu: <b>${esc(ROTULO[x.k][resp[x.k]])}</b></p><p class="nos">${esc(x.nos)}</p></div>`).join('')}
+      </div>
+      <div class="pergunta-final">
+        <p class="q">Mesmo assim, quer falar com a nossa equipe para entender melhor?</p>
+        <div class="botoes-final">
+          <a class="btn btn-zap" id="zap" href="${linkZap(msg)}" target="_blank" rel="noopener">${svgZap}Sim, quero entender melhor</a>
+          <button type="button" class="btn btn-vidro" id="naoObrigado">Não, obrigado</button>
+          <p class="obrigado" id="obrigado">Tudo bem. Obrigado pelo seu tempo. Se o seu momento mudar, é só voltar e aplicar de novo. <a href="index.html" style="color:#C4E5E9">Voltar à página</a></p>
+        </div>
+      </div>
+      ${copia}`;
+    $('#naoObrigado').addEventListener('click',()=>{ $('#obrigado').style.display='block'; $('#naoObrigado').hidden=true; });
+  }
+  $('#copiar').addEventListener('click',async()=>{
+    const b=$('#copiar');
+    try{ await navigator.clipboard.writeText(msg); b.textContent='Mensagem copiada'; }
+    catch(_){ const s=getSelection(), rg=document.createRange(); rg.selectNodeContents($('#txtMsg')); s.removeAllRanges(); s.addRange(rg); b.textContent='Selecionada: use Copiar'; }
+  });
+  try{ localStorage.setItem('edge40_aplicacao_enviada', JSON.stringify({resp, d:dados(), q, em:new Date().toISOString()})); }catch(_){}
+}
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(passos[idx].dataset.passo!=='contato') return;
+  if(!valida()) return;
+  mostraResultado(); vai(passos.findIndex(p=>p.dataset.passo==='resultado'),1);
+});
+/* Enter em campo avança para o próximo campo */
+$$('.campos input').forEach((inp,i,arr)=>inp.addEventListener('keydown',e=>{ if(e.key==='Enter' && i<arr.length-1){ e.preventDefault(); arr[i+1].focus(); } }));
+
+/* ---------- rascunho no navegador ---------- */
+const CH='edge40_aplicacao_rascunho';
+function salva(){ try{ localStorage.setItem(CH, JSON.stringify({resp, d:dados()})); }catch(_){} }
+(function restaura(){
+  try{
+    const s=JSON.parse(localStorage.getItem(CH)||'null'); if(!s) return;
+    Object.assign(resp, s.resp||{});
+    Object.entries(resp).forEach(([k,v])=>{ const p=passos.find(x=>x.dataset.passo===k); p && p.querySelectorAll('.op').forEach(o=>o.setAttribute('aria-checked', o.dataset.v===v)); });
+    if(s.d){ $('#nome').value=s.d.nome||''; $('#whats').value=s.d.whats||''; $('#email').value=s.d.email||''; $('#crm').value=s.d.crm||''; ufSel.value=s.d.uf||''; }
+  }catch(_){}
+})();
+
+/* ---------- luz que acompanha o cursor ---------- */
+if(!reduz && matchMedia('(pointer:fine)').matches){
+  const luz=$('#luz'), fundo=$('#fundo');
+  addEventListener('pointermove',e=>{ const x=e.clientX/innerWidth, y=e.clientY/innerHeight;
+    luz.style.setProperty('--lx',x*100+'%'); luz.style.setProperty('--ly',y*100+'%');
+    const r=form.getBoundingClientRect(); form.style.setProperty('--x',(e.clientX-r.left)+'px'); form.style.setProperty('--y',(e.clientY-r.top)+'px'); });
+}
+Textura.monta(document.getElementById('fundo'), Textura.capsulas, {seguePonteiro:true, alvo:document.body});
+vai(0,1);
+})();
+</script>

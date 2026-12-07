@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excellence · Mentoria</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Mentoria exclusiva para médicos. Aprenda com a Dra. Márcia de Britto, 30+ anos de prática clínica, a avaliar, indicar e executar procedimentos estéticos com segurança.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Josefin+Sans:wght@300;400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, premium aesthetic medicine; capture page whose only job is the application
+   IDEA a black-and-rosé-gold stage: the brand cover lit like a studio, Dra. Márcia under a spotlight
+   PICTURE her cut-out portrait in the hero, backlit by a rosé glow and the rotating brand symbol
+   COLOUR Preto #111, Pérola #F4EDE7, Rosé gold #C8937B foil and light; renda/arabesco generated in SVG
+   TYPE Tenor Sans titles, Josefin Sans spaced labels and buttons, Poppins text
+   LAYOUT hero: copy left, portrait right on a laptop; on a phone copy, CTA, then portrait; bands alternate black/pérola */
+:root{color-scheme:dark;--k:#0f0d0c;--k2:#171312;--r:#C8937B;--rl:#EDC1AA;--rd:#8E5A47;--p:#F4EDE7;--mut:#B9ADA6;--ink2:#5b4f4a;--line:#2e2624}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--k);color:var(--p);font:300 16px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1200px;margin:0 auto}
+.band{position:relative;padding-block:clamp(72px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.light{background:var(--p);color:#2a2321}
+.sig{font:400 12.5px/1.6 "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--r)}
+h1,h2,h3{font-family:"Tenor Sans",serif;font-weight:400;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.1;max-width:19ch}
+h3{font-size:21px;line-height:1.3}
+.light h2,.light h3{color:var(--k)}
+p{margin:0}
+.lead{font-size:clamp(16px,1.35vw,18.5px);max-width:58ch;color:var(--mut);margin-top:20px}
+.light .lead{color:var(--ink2)}
+.c{text-align:center}.c h2,.c .lead{margin-inline:auto}
+.foil{background:linear-gradient(100deg,#9c6450 0%,#f2cdb9 22%,#c8937b 40%,#f6dccd 55%,#b07660 75%,#e9bda6 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite}
+@keyframes foil{50%{background-position:100% 0}}
+/* button: rosé-gold metal plate inside a fine outline, like the symbol's double losango */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 30px 0 34px;border:0;border-radius:2px;font:600 13.5px/1.3 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;color:#22130e;cursor:pointer;background:linear-gradient(115deg,#a86f59 0%,#e8b9a2 22%,#f8dccd 34%,#d4a088 48%,#b67c65 64%,#ecc4af 82%,#b98069 100%);box-shadow:inset 0 1px 0 rgba(255,240,230,.75),inset 0 -2px 0 rgba(90,48,34,.35),0 0 0 1px rgba(255,220,200,.25),0 18px 40px -16px rgba(200,147,123,.8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,translate .2s}
+.btn::before{content:"";position:absolute;inset:-6px;border:1px solid rgba(200,147,123,.55);border-radius:2px;pointer-events:none;transition:inset .3s,border-color .3s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:shine 4.5s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes shine{0%,62%{background-position:160% 0}100%{background-position:-60% 0}}
+.btn .gem{width:13px;height:13px;flex:none;transform:rotate(45deg);background:#22130e;box-shadow:inset 0 0 0 3px #e9bca5;transition:transform .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,240,230,.8),inset 0 -2px 0 rgba(90,48,34,.35),0 0 0 1px rgba(255,220,200,.35),0 24px 50px -14px rgba(220,160,130,.95),0 0 40px rgba(200,147,123,.35)}
+.btn:hover::before{inset:-9px;border-color:rgba(237,193,170,.85)}
+.btn:hover .gem{transform:rotate(225deg)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--rl);outline-offset:12px}
+.btn.sm{min-height:44px;padding:0 18px 0 20px;font-size:12px;gap:10px}.btn.sm::before{inset:-4px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:13.5px;color:var(--mut)}
+.micro span{display:inline-flex;align-items:center;gap:8px}
+.micro span::before{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--r)}
+.light .micro{color:var(--ink2)}
+.cta-row{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:44px}
+/* progress + sticky bar */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#8e5a47,#f2cdb9,#c8937b)}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));background:rgba(15,13,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #2a2321;transform:translateY(-110%);transition:transform .4s}
+.bar.on{transform:none}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--p)}
+.logo svg{width:30px;flex:none}
+.logo b{font:400 19px/1 "Tenor Sans",serif;letter-spacing:.08em;font-weight:400}
+.bar nav{display:flex;gap:26px;font:400 12px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.bar nav a{text-decoration:none;color:var(--mut)}.bar nav a:hover{color:var(--rl)}
+@media(max-width:980px){.bar nav{display:none}}
+.dock{display:none}
+@media(max-width:700px){.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:16px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(15,13,12,.96) 30%);transform:translateY(120%);transition:transform .4s}.dock.on{transform:none}.dock .btn{width:100%}.bar .btn{display:none}}
+/* HERO */
+.hero{position:relative;min-height:max(100svh,720px);overflow:hidden;background:radial-gradient(60% 85% at 76% 60%,#43281e 0%,#1c1411 45%,var(--k) 75%);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:clamp(60px,8vh,96px) max(6vw,20px) 0 max(6vw,20px)}
+.hero .frame{position:absolute;inset:clamp(12px,2.2vw,32px);border:1px solid rgba(200,147,123,.35);pointer-events:none;z-index:4}
+.hero .orn{position:absolute;pointer-events:none;z-index:1;opacity:.35}
+.hero .orn.tl{width:clamp(200px,22vw,340px);left:clamp(-140px,-6vw,-60px);top:clamp(-140px,-6vw,-60px)}
+.hero .orn.bl{width:clamp(260px,30vw,460px);left:clamp(-230px,-12vw,-120px);bottom:clamp(-260px,-14vw,-140px);opacity:.25}
+.beam{position:absolute;z-index:1;top:-20%;right:6%;width:min(60vw,820px);height:130%;background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,214,190,.13) 172deg,rgba(255,225,205,.22) 180deg,rgba(255,214,190,.13) 188deg,transparent 200deg);transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.copy{position:relative;z-index:5;width:min(54%,660px);padding-bottom:clamp(56px,8vh,96px)}
+.brandlock{display:flex;align-items:center;gap:16px;margin-bottom:clamp(22px,4vh,40px)}
+.brandlock svg{width:54px;flex:none}
+.brandlock b{display:block;font:400 30px/1 "Tenor Sans",serif;letter-spacing:.08em}
+.brandlock small{display:block;margin-top:8px;font:300 10.5px/1 "Josefin Sans",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--r)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 8px;border:1px solid rgba(200,147,123,.5);border-radius:99px;background:rgba(200,147,123,.08);font:400 12px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rl)}
+.chip i{width:7px;height:7px;transform:rotate(45deg);background:var(--r);box-shadow:0 0 10px var(--r);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--r)}}
+.hero h1{margin-top:20px;font-size:clamp(36px,4.1vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:17ch}
+.hero .sub{margin-top:20px;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:#d8ccc5;max-width:52ch}
+.hero .sub b{font-weight:500;color:var(--p)}
+.proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:clamp(26px,4vh,44px);border-top:1px solid var(--line)}
+.proof div{padding:18px 26px 0 0}
+.proof div+div{padding-left:26px;border-left:1px solid var(--line)}
+.proof strong{display:block;font:400 clamp(28px,2.6vw,38px)/1 "Tenor Sans",serif;font-weight:400}
+.proof span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:var(--mut);max-width:15ch}
+.stage{position:absolute;z-index:3;right:max(3vw,16px);bottom:0;top:clamp(56px,7vh,84px);width:48%;display:flex;justify-content:center;align-items:flex-end}
+.halo{position:absolute;left:50%;bottom:22%;width:min(100%,680px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(238,180,150,.55) 0%,rgba(200,147,123,.28) 32%,rgba(200,147,123,.08) 55%,transparent 70%);animation:breathe 6s ease-in-out infinite;transition:translate .4s}
+@keyframes breathe{50%{transform:translateX(-50%) scale(1.07);opacity:.85}}
+.bigsym{position:absolute;left:50%;bottom:16%;width:min(100%,700px);transform:translateX(-50%);transition:translate .5s}
+.bigsym svg{width:100%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:relative;height:100%;width:auto;max-width:none;object-fit:contain;object-position:bottom;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent);transition:translate .4s}
+.float{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(237,193,170,.35);background:rgba(20,15,13,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.9);animation:bob 6s ease-in-out infinite;transition:translate .4s}
+.float b{display:block;font:400 16px/1.2 "Tenor Sans",serif;font-weight:400}
+.float small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
+.float svg{width:30px;flex:none}
+.float.f1{left:-2%;top:30%}
+.float.f2{right:0;bottom:22%;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.sparks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sparks i{position:absolute;width:var(--s);height:var(--s);transform:rotate(45deg);background:#ffd9c6;box-shadow:0 0 12px 2px rgba(255,200,175,.8);opacity:0;animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{0%,100%{opacity:0;transform:rotate(45deg) scale(.3)}50%{opacity:.9;transform:rotate(45deg) scale(1)}}
+.scrollcue{position:absolute;z-index:5;left:50%;bottom:clamp(26px,4vw,46px);transform:translateX(-50%);width:22px;height:36px;border:1px solid rgba(200,147,123,.6);border-radius:12px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--r);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(12px);opacity:0}}
+/* marquee */
+.marq{position:relative;overflow:hidden;border-block:1px solid rgba(200,147,123,.35);background:linear-gradient(90deg,#1b1412,#24180f 50%,#1b1412);padding:18px 0}
+.marq .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;font:400 clamp(17px,1.8vw,23px)/1 "Tenor Sans",serif}
+.marq span i{width:9px;height:9px;transform:rotate(45deg);background:var(--r);box-shadow:0 0 10px rgba(200,147,123,.7)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.ribbon{height:clamp(110px,12vw,160px);background:var(--arabesco) 0 50%/300px;border-block:1px solid var(--r);animation:drift 50s linear infinite}
+@keyframes drift{to{background-position:300px 50%}}
+/* cards with cursor light + tilt */
+.lit{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,opacity .9s,translate .9s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.lit::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,-20%),rgba(237,193,170,.18),transparent 45%);opacity:0;transition:opacity .3s}
+.lit:hover::after{opacity:1}
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:56px}
+.pain{padding:32px 26px 34px;background:#fff;border:1px solid #e6d8cf;box-shadow:0 20px 40px -30px rgba(80,40,30,.35)}
+.pain:hover{border-color:var(--r)}
+.ico{width:50px;height:50px;display:grid;place-items:center;border:1px solid var(--r);transform:rotate(45deg);margin:4px 0 26px 6px}
+.ico svg{width:24px;transform:rotate(-45deg);stroke:var(--rd);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pain h3{font-size:20px;margin-bottom:10px}
+.pain p{font-size:15px;color:var(--ink2)}
+.turn{margin:64px auto 0;max-width:860px;text-align:center;font:400 clamp(24px,2.8vw,36px)/1.35 "Tenor Sans",serif;color:var(--k)}
+.turn em{font-style:normal;color:var(--rd);border-bottom:1px solid var(--r)}
+/* solution */
+.sol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.pillars{display:grid;gap:14px;margin-top:36px}
+.pillar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:20px;align-items:start;padding:24px 26px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(200,147,123,.06),transparent 60%)}
+.pillar:hover{border-color:rgba(200,147,123,.6)}
+.pillar .num{font:400 34px/1 "Tenor Sans",serif}
+.pillar h3{margin-bottom:6px}
+.pillar p{color:var(--mut);font-size:15px}
+.photo{position:relative;min-height:600px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.photo .panel{position:absolute;inset:8% 6% 0;background:var(--renda) center/240px;border:1px solid rgba(200,147,123,.6);z-index:-2}
+.photo .panel::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(240,170,140,.35),rgba(15,13,12,.25) 60%,rgba(15,13,12,.85))}
+.photo img{position:relative;height:min(640px,72vh);width:auto;filter:drop-shadow(0 0 1px rgba(255,220,200,.35)) drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.photo .float{left:0;bottom:12%}
+/* procedures */
+.procs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px}
+.proc{padding:30px 28px 32px;background:linear-gradient(160deg,#1c1614,#120f0e);border:1px solid var(--line)}
+.proc:hover{border-color:rgba(200,147,123,.7)}
+.proc .ico{border-color:rgba(200,147,123,.7);background:rgba(200,147,123,.06)}
+.proc .ico svg{stroke:var(--rl)}
+.proc h3{margin-bottom:8px}
+.proc p{font-size:15px;color:var(--mut)}
+.proc .n{position:absolute;right:22px;top:18px;font:400 13px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;color:#6a5850}
+/* before/after */
+.swap{display:inline-flex;margin-top:34px;padding:5px;border:1px solid #dccbc0;border-radius:99px;background:#fff;position:relative}
+.swap button{position:relative;z-index:1;border:0;background:none;padding:12px 28px;font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);cursor:pointer;border-radius:99px;transition:color .3s}
+.swap button[aria-pressed=true]{color:#22130e}
+.swap .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:linear-gradient(115deg,#b67c65,#f3d2c0 45%,#c8937b);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.swap.after .pill{transform:translateX(100%)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:34px;text-align:left}
+.col{padding:34px clamp(22px,3vw,40px);border:1px solid #e2d3ca;background:#fff;transition:opacity .5s,transform .5s,filter .5s}
+.col h3{font-size:24px;margin-bottom:22px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.col li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:var(--ink2);padding-bottom:14px;border-bottom:1px solid #efe4dd}
+.col li:last-child{border:0;padding:0}
+.col li svg{width:20px;margin-top:3px}
+.col.bef h3 span{color:#8b7e78}
+.col.aft{border-color:var(--r);background:linear-gradient(160deg,#fff,#fbf1ea);box-shadow:0 30px 60px -36px rgba(142,90,71,.6)}
+.col.aft h3 span{color:var(--rd)}
+.ba.dim-b .bef,.ba.dim-a .aft{opacity:.35;filter:grayscale(1);transform:scale(.97)}
+/* who */
+.req{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;margin-top:40px;padding:26px clamp(22px,3vw,36px);border:1px solid var(--r);background:#17110f;box-shadow:0 0 0 6px rgba(200,147,123,.08),0 0 60px -10px rgba(200,147,123,.3)}
+.req .seal{width:60px;height:60px;margin:6px;display:grid;place-items:center;border:1px solid var(--r);transform:rotate(45deg);background:radial-gradient(circle,rgba(200,147,123,.35),transparent 70%)}
+.req .seal span{transform:rotate(-45deg);font:600 13px/1 "Josefin Sans",sans-serif;letter-spacing:.12em;color:var(--rl)}
+.req strong{display:block;font:400 22px/1.3 "Tenor Sans",serif;font-weight:400}
+.req p{color:var(--mut);font-size:15px;margin-top:4px}
+.fit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:22px}
+.fit>div{padding:32px clamp(22px,3vw,40px);border:1px solid var(--line);background:rgba(17,14,13,.94)}
+.fit h3{margin-bottom:20px}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.fit li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.fit li svg{width:18px;margin-top:4px}
+.fit .no{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:13px;padding:7px 14px;border-radius:99px;border:1px solid #3a2f2b;color:#e0d3cc;transition:border-color .3s,background .3s}
+.chips span:hover{border-color:var(--r);background:rgba(200,147,123,.12)}
+.tex{isolation:isolate}
+.tex::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--renda) center/280px;opacity:.5;-webkit-mask:radial-gradient(ellipse 62% 64% at 50% 50%,transparent 30%,#000 82%);mask:radial-gradient(ellipse 62% 64% at 50% 50%,transparent 30%,#000 82%)}
+.tex.soft::before{opacity:.16;-webkit-mask:none;mask:none}
+/* mentor */
+.mentor{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(40px,6vw,96px);align-items:center}
+.mentor blockquote{margin:30px 0 0;padding:22px 26px;border-left:2px solid var(--r);background:linear-gradient(90deg,rgba(200,147,123,.1),transparent);font:400 clamp(20px,2vw,25px)/1.45 "Tenor Sans",serif}
+.mentor blockquote cite{display:block;margin-top:12px;font:400 12px/1 "Josefin Sans",sans-serif;letter-spacing:.26em;text-transform:uppercase;font-style:normal;color:var(--r)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.stats div{padding:22px 10px 0 0}
+.stats div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats strong{display:block;font:400 clamp(36px,4vw,52px)/1 "Tenor Sans",serif;font-weight:400}
+.stats div>span{display:block;margin-top:8px;font-size:13.5px;color:var(--mut)}
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.price{position:relative;isolation:isolate;padding:clamp(34px,4vw,54px);display:flex;flex-direction:column}
+.price::before{content:"";position:absolute;inset:0;z-index:-2;background:conic-gradient(from var(--a),#5b3a2f,#f2cdb9,#8e5a47,#c8937b,#5b3a2f);animation:ring 6s linear infinite;box-shadow:0 0 60px -10px rgba(200,147,123,.45)}
+.price::after{content:"";position:absolute;inset:1.5px;z-index:-1;background:radial-gradient(110% 80% at 100% 0%,rgba(200,147,123,.2),transparent 55%),#141010}
+@keyframes ring{to{--a:360deg}}
+.price .from{font:400 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.price .val{margin-top:16px;font:400 clamp(40px,5vw,68px)/1 "Tenor Sans",serif;white-space:nowrap}
+.price .terms{margin-top:12px;color:var(--mut);font-size:15px}
+.price ul{list-style:none;margin:28px 0 36px;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.price li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px}
+.price li svg{width:18px;margin-top:4px}
+.vs{display:grid;gap:12px;margin-top:30px}
+.vs div{display:grid;gap:6px;padding:18px 22px;border:1px solid var(--line)}
+.vs b{font:600 12.5px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7b6c66;text-decoration:line-through}
+.vs span{font-size:15px;color:#8a7d77}
+.vs div:last-child{border-color:rgba(200,147,123,.6);background:rgba(200,147,123,.07)}
+.vs div:last-child b{text-decoration:none;color:var(--rl)}
+.vs div:last-child span{color:var(--p)}
+/* steps */
+.steps{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps .rail{position:absolute;left:10px;right:10px;top:13px;height:1px;background:#dccbc0}
+.steps .rail i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--rd),var(--r))}
+.steps li{position:relative;padding:48px 22px 0 0}
+.steps li::before{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;transform:rotate(45deg);background:var(--p);border:1px solid var(--r);transition:background .4s,box-shadow .4s}
+.steps li.on::before{background:var(--r);box-shadow:0 0 14px rgba(200,147,123,.8)}
+.steps .sig{font-size:11px;color:var(--rd)}
+.steps h3{margin:10px 0 8px}
+.steps p{color:var(--ink2);font-size:15px}
+/* faq */
+.faq{max-width:880px;margin:44px auto 0;text-align:left}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 4px;font:400 clamp(18px,1.8vw,21px)/1.35 "Tenor Sans",serif;transition:color .25s}
+.faq summary:hover{color:var(--rl)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border:1px solid var(--r);transform:rotate(45deg);transition:transform .35s,background .35s}
+.faq details[open] summary::after{transform:rotate(225deg);background:var(--r)}
+.faq .ans p{padding:0 4px 26px;color:var(--mut);max-width:70ch;animation:open .45s ease}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+/* final */
+.final{overflow:hidden;background:radial-gradient(60% 80% at 75% 60%,#3a231b,var(--k) 70%);padding-bottom:0}
+.final .fin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:30px}
+.final .txt{padding-bottom:clamp(72px,9vw,128px);position:relative;z-index:2}
+.final h2{max-width:16ch;font-size:clamp(36px,4.8vw,62px)}
+.final .pic{position:relative;height:min(80vh,720px);display:flex;justify-content:center;align-items:flex-end}
+.final .pic img{position:relative;height:100%;width:auto;max-width:none;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.final .pic .halo{bottom:24%}
+.final.tex::before{opacity:.38;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 78%);mask:linear-gradient(90deg,transparent 30%,#000 78%)}
+footer{padding:44px max(5vw,16px) calc(44px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center;font-size:13px;color:#8a7d77}
+/* reveal */
+.js [data-r]{opacity:0;translate:0 34px;transition:opacity .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1),transform .35s,border-color .3s;transition-delay:var(--dl,0s),var(--dl,0s),0s,0s}
+.js [data-r=l]{translate:-40px 0}.js [data-r=r]{translate:40px 0}.js [data-r=z]{translate:0 40px;scale:.96;transition-property:opacity,translate,scale}
+.js [data-r].in{opacity:1;translate:0 0;scale:1}
+.js .hero [data-h]{opacity:0;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--dl,0s)}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@media(max-width:1000px){
+ .pains{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .procs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sol,.mentor,.offer,.fit{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.steps .rail{display:none}
+ .mentor .photo{order:-1}
+}
+@media(max-width:860px){
+ .hero{padding-top:clamp(56px,9vh,90px);min-height:0}
+ .copy{padding-bottom:0;width:auto}
+ .stage{position:relative;right:auto;top:auto;width:100%;height:min(70svh,600px);margin-top:14px}
+ .float.f1{left:0;top:auto;bottom:34%}.float.f2{right:0;bottom:14%}
+ .scrollcue{display:none}
+ .final .fin{grid-template-columns:minmax(0,1fr)}
+ .final .pic{height:min(62svh,520px)}
+ .final .txt{padding-bottom:0}
+ .beam{right:-20%;width:120vw}
+}
+@media(max-width:600px){
+ .pains,.procs,.ba{grid-template-columns:minmax(0,1fr)}
+ .ba.dim-b .bef,.ba.dim-a .aft{display:none}
+ .proof{grid-template-columns:repeat(3,minmax(0,1fr))}.proof div,.proof div+div{padding:16px 8px 0 10px}.proof div:first-child{padding-left:0}.proof span{font-size:12px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .btn{width:100%}
+ .brandlock b{font-size:24px}.brandlock svg{width:44px}
+ .float{padding:10px 12px}.float b{font-size:14px}.float small{font-size:11px}.float svg{width:22px}
+ .photo{min-height:500px}.photo img{height:min(520px,64vh)}
+ .ribbon{background-size:230px}
+ .tex::before{-webkit-mask:linear-gradient(#000,transparent 16%,transparent 84%,#000);mask:linear-gradient(#000,transparent 16%,transparent 84%,#000)}
+ .tex.soft::before{-webkit-mask:none;mask:none}
+ .stats div+div{padding-left:12px}
+ .stats strong{font-size:30px;white-space:nowrap}.stats div>span{font-size:12px}
+ .final.tex::before{-webkit-mask:linear-gradient(transparent 40%,#000);mask:linear-gradient(transparent 40%,#000)}
+ .req{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js [data-r],.js .hero [data-h]{opacity:1;translate:0 0;scale:1}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c9b4"/><stop offset=".35" stop-color="#c8937b"/><stop offset=".62" stop-color="#e6b8a2"/><stop offset="1" stop-color="#8e5a47"/></linearGradient>
+  <symbol id="ex" viewBox="0 0 100 100"><path d="M50 1.6 98.4 50 50 98.4 1.6 50Z" fill="none" stroke="url(#rg)" stroke-width=".9"/><path fill="url(#rg)" fill-rule="evenodd" d="M50 7.5 92.5 50 50 92.5 7.5 50ZM50 16.5Q53.6 46.4 83.5 50 53.6 53.6 50 83.5 46.4 53.6 16.5 50 46.4 46.4 50 16.5ZM50 44.2 55.8 50 50 55.8 44.2 50Z"/></symbol>
+  <symbol id="exo" viewBox="0 0 100 100"><g fill="none" stroke="#C8937B"><path d="M50 1 99 50 50 99 1 50Z" stroke-width=".35"/><path d="M50 7.5 92.5 50 50 92.5 7.5 50Z" stroke-width=".25"/><path d="M50 16.5Q53.6 46.4 83.5 50 53.6 53.6 50 83.5 46.4 53.6 16.5 50 46.4 46.4 50 16.5Z" stroke-width=".3"/></g></symbol>
+  <symbol id="big" viewBox="0 0 100 100"><path d="M50 1 99 50 50 99 1 50Z" fill="none" stroke="#C8937B" stroke-width=".6" opacity=".7"/><path fill="#3a2a24" fill-rule="evenodd" d="M50 7.5 92.5 50 50 92.5 7.5 50ZM50 16.5Q53.6 46.4 83.5 50 53.6 53.6 50 83.5 46.4 53.6 16.5 50 46.4 46.4 50 16.5ZM50 44.2 55.8 50 50 55.8 44.2 50Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="#C8937B" opacity=".18"/><path d="M7.5 12.5 10.5 15.5 16.5 9" fill="none" stroke="#C8937B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="#7d6e68"/><path d="M9 9 15 15M15 9 9 15" stroke="#7d6e68" stroke-width="1.6" stroke-linecap="round"/></symbol>
+ </defs>
+</svg>
+<script>document.documentElement.classList.add('js');
+/* Texturas da Excellence geradas em vetor (sem imagens).
+   Renda: malha de losangos em fio duplo com picô, sobre tule, rosáceas e o símbolo com rosas.
+   Arabesco: folhagens rosé e volutas pretas em volta do símbolo, sobre pérola.
+   Cada função devolve um tile SVG que se repete sem emenda; o resultado vira
+   variáveis CSS: --renda, --renda-clara e --arabesco. Este arquivo é a fonte;
+   o mesmo código está colado dentro de index.html e aplicacao.html. */
+{
+ const leaf = (l, w) => `M0 0C${l*.28} ${-w} ${l*.72} ${-w} ${l} 0C${l*.72} ${w} ${l*.28} ${w} 0 0Z`;
+ const rot = (n, f, off = 0) => Array.from({length: n}, (_, i) => `<g transform="rotate(${off + i*360/n})">${f(i)}</g>`).join('');
+ const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x} ${y})">${s}</g>`).join('');
+
+ function renda(c) {
+  const T = 240, h = T/2;
+  const rail = (x1, y1, x2, y2) => {
+   const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy), nx = -dy/L*3, ny = dx/L*3;
+   let s = `<path d="M${x1+nx} ${y1+ny}L${x2+nx} ${y2+ny}M${x1-nx} ${y1-ny}L${x2-nx} ${y2-ny}" stroke="${c.line}" stroke-width=".9" fill="none"/>`;
+   const n = Math.round(L/10);
+   for (let i = 1; i < n; i++) { const t = i/n; s += `<circle cx="${(x1+dx*t+nx*2.2).toFixed(2)}" cy="${(y1+dy*t+ny*2.2).toFixed(2)}" r="1.4" fill="none" stroke="${c.line}" stroke-width=".6"/>`; }
+   return s;
+  };
+  const cross = rot(4, () => `<path d="${leaf(10,3.6)}" transform="translate(3 0)" fill="${c.fill}" stroke="${c.hi}" stroke-width=".7"/>`) + `<circle r="2.3" fill="${c.hi}"/>`;
+  const mandala =
+   rot(16, () => `<circle cx="25" r="4.2" fill="none" stroke="${c.line}" stroke-width=".7"/>`) +
+   `<circle r="21" fill="${c.bg}" stroke="${c.line}" stroke-width=".8"/>` +
+   rot(8, () => `<path d="${leaf(18,5.6)}" transform="translate(2 0)" fill="${c.fill}" stroke="${c.hi}" stroke-width=".7"/><path d="M4 0H17" stroke="${c.line}" stroke-width=".4"/>`) +
+   `<circle r="3.4" fill="none" stroke="${c.hi}" stroke-width=".8"/><circle r="1.2" fill="${c.hi}"/>` +
+   rot(8, () => `<path d="${leaf(24,6.5)}" transform="translate(31 0)" fill="${c.fill}" stroke="${c.line}" stroke-width=".8"/><path d="M33 0H52" stroke="${c.line}" stroke-width=".45"/>`) +
+   rot(8, () => `<path d="${leaf(13,4)}" transform="translate(32 0) rotate(-18)" fill="none" stroke="${c.line}" stroke-width=".7"/><path d="${leaf(13,4)}" transform="translate(32 0) rotate(18)" fill="none" stroke="${c.line}" stroke-width=".7"/>`, 22.5) +
+   rot(16, () => `<circle cx="62" r="1.3" fill="${c.line}"/>`, 11.25);
+  const rose = `<circle r="7.5" fill="${c.bg}" stroke="${c.line}" stroke-width=".8"/>` + rot(5, () => `<circle cx="4.6" r="3.4" fill="none" stroke="${c.line}" stroke-width=".6"/>`) + `<circle r="2.4" fill="none" stroke="${c.hi}" stroke-width=".7"/>`;
+  const symbol =
+   rot(4, () => `<path d="${leaf(30,5)}" transform="translate(38 0)" fill="${c.fill}" stroke="${c.line}" stroke-width=".8"/>`) +
+   rot(4, () => `<g transform="translate(42 0)"><path d="M0 0C6 -12 18 -14 22 -6" fill="none" stroke="${c.line}" stroke-width=".8"/><path d="${leaf(11,3.5)}" transform="translate(9 -10) rotate(-60)" fill="none" stroke="${c.line}" stroke-width=".6"/><path d="M0 0C6 12 18 14 22 6" fill="none" stroke="${c.line}" stroke-width=".8"/><path d="${leaf(11,3.5)}" transform="translate(9 10) rotate(60)" fill="none" stroke="${c.line}" stroke-width=".6"/></g>`, 45) +
+   rot(4, () => `<g transform="translate(36 0)">${rose}</g>`, 45) +
+   `<path d="M0 -36 36 0 0 36 -36 0Z" fill="${c.bg}" stroke="${c.line}" stroke-width=".9"/><path d="M0 -30 30 0 0 30 -30 0Z" fill="${c.fill}" stroke="${c.hi}" stroke-width=".8"/>` +
+   `<path d="M0 -22Q2.6 -2.6 22 0 2.6 2.6 0 22 -2.6 2.6 -22 0 -2.6 -2.6 0 -22Z" fill="${c.bg}" stroke="${c.hi}" stroke-width=".8"/><path d="M0 -4.5 4.5 0 0 4.5 -4.5 0Z" fill="${c.hi}"/>`;
+  const net = `<pattern id="tl" width="8" height="${(T/35).toFixed(4)}" patternUnits="userSpaceOnUse"><path d="M0 ${T/70} 2 0H6L8 ${T/70} 6 ${T/35}H2Z" fill="none" stroke="${c.net}" stroke-width=".55"/></pattern>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}"><defs>${net}</defs>` +
+   (c.bg === 'none' ? '' : `<rect width="${T}" height="${T}" fill="${c.bg}"/>`) + `<rect width="${T}" height="${T}" fill="url(#tl)"/>` +
+   rail(0, 0, T, T) + rail(T, 0, 0, T) +
+   at([[h, 0], [h, T]], mandala) + at([[0, h], [T, h]], symbol) +
+   at([[0, 0], [T, 0], [0, T], [T, T], [h, h]], cross) + `</svg>`;
+ }
+
+ function arabesco(c) {
+  const T = 320, h = T/2;
+  const scroll = `<path d="M7 9C21 12 33 25 29 40C26 51 13 52 13 42" fill="none" stroke="${c.ink}" stroke-width="5.5" stroke-linecap="round"/><circle cx="16" cy="40" r="5.4" fill="${c.ink}"/>`;
+  const cluster =
+   rot(4, () => `<g transform="scale(1.25)">${scroll}</g><g transform="scale(1.25 -1.25)">${scroll}</g>`) +
+   rot(4, () => `<path d="${leaf(64,15)}" transform="translate(8 0)" fill="url(#rg)"/><path d="M14 0H62" stroke="${c.vein}" stroke-width="1"/>`, 45) +
+   rot(8, () => `<path d="${leaf(34,9)}" transform="translate(30 0) rotate(34)" fill="url(#rg)" opacity=".9"/>`, 45 + 22.5) +
+   `<circle r="9" fill="url(#rg)"/><circle r="3.2" fill="${c.ink}"/>`;
+  const symbol =
+   `<path d="M0 -58 38 0 0 58 -38 0Z" fill="none" stroke="${c.ink}" stroke-width="5"/>` +
+   `<path d="M0 -49 31 0 0 49 -31 0Z" fill="${c.ground}"/><path d="M0 -45 28 0 0 45 -28 0Z" fill="url(#rg)"/>` +
+   `<path d="M0 -38Q4.5 -4.5 22 0 4.5 4.5 0 38 -4.5 4.5 -22 0 -4.5 -4.5 0 -38Z" fill="${c.ink}"/>` +
+   `<path d="M0 -12Q1.6 -1.6 8 0 1.6 1.6 0 12 -1.6 1.6 -8 0 -1.6 -1.6 0 -12Z" fill="${c.ground}"/>` +
+   rot(4, () => `<path d="M0 -66C26 -64 50 -40 58 -14" fill="none" stroke="url(#rg)" stroke-width="1.4"/>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eebfa6"/><stop offset=".55" stop-color="#c8937b"/><stop offset="1" stop-color="#a86b55"/></linearGradient></defs>` +
+   `<rect width="${T}" height="${T}" fill="${c.ground}"/>` +
+   at([[h, 0], [h, T], [0, h], [T, h]], cluster) + at([[h, h], [0, 0], [T, 0], [0, T], [T, T]], symbol) + `</svg>`;
+ }
+
+ const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+ const root = document.documentElement.style;
+ root.setProperty('--renda', uri(renda({bg: '#141010', line: '#C8937B', hi: '#E7BBA5', fill: 'rgba(200,147,123,.16)', net: '#2b2220'})));
+ root.setProperty('--renda-clara', uri(renda({bg: '#F4EDE7', line: '#D7AC97', hi: '#C8937B', fill: 'rgba(200,147,123,.12)', net: '#eaddd4'})));
+ root.setProperty('--arabesco', uri(arabesco({ground: '#F2E6DD', ink: '#151111', vein: '#f6e3d8'})));
+}
+</script>
+
+<div class="prog" id="prog"></div>
+<header class="bar" id="bar">
+ <a class="logo" href="#topo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><b>EXCELLENCE</b></a>
+ <nav aria-label="Seções"><a href="#mentoria">A mentoria</a><a href="#conteudo">O que você domina</a><a href="#mentora">A mentora</a><a href="#investimento">Investimento</a><a href="#faq">Dúvidas</a></nav>
+ <a class="btn sm" href="aplicacao.html">Aplicar <span class="gem"></span></a>
+</header>
+
+<section class="hero grain" id="topo">
+ <div class="frame"></div>
+ <svg class="orn tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#big"/></svg>
+ <svg class="orn bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#big"/></svg>
+ <div class="beam" aria-hidden="true"></div>
+ <div class="sparks" id="sparks" aria-hidden="true"></div>
+ <div class="copy">
+  <div class="brandlock" data-h style="--dl:.05s"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><div><b class="foil">EXCELLENCE</b><small>Mentoria · Dra. Márcia de Britto</small></div></div>
+  <span class="chip" data-h style="--dl:.15s"><i></i>Mentoria exclusiva para médicos</span>
+  <h1 data-h style="--dl:.25s">Domine a estética médica com o raciocínio de quem tem <span class="foil">30 anos de prática.</span></h1>
+  <p class="sub" data-h style="--dl:.4s">Aprenda com a Dra. Márcia de Britto a <b>avaliar, indicar e executar</b> procedimentos estéticos com segurança, com prática supervisionada e a autonomia que nenhum protocolo pronto entrega.</p>
+  <div class="cta-row" data-h style="--dl:.55s;margin-top:36px">
+   <a class="btn" href="aplicacao.html">Quero aplicar para a mentoria <span class="gem"></span></a>
+  </div>
+  <div class="micro" data-h style="--dl:.65s"><span>Aplicação em 2 minutos</span><span>Exclusivo para CRM ativo</span><span>Turmas reduzidas</span></div>
+  <div class="proof" data-h style="--dl:.75s">
+   <div><strong class="foil"><span data-count="30">30</span>+</strong><span>anos de prática clínica</span></div>
+   <div><strong class="foil"><span data-count="6">6</span></strong><span>procedimentos estéticos</span></div>
+   <div><strong class="foil"><span data-count="3">3</span></strong><span>áreas: facial, corporal e capilar</span></div>
+  </div>
+ </div>
+ <div class="stage" data-h style="--dl:.2s" id="stage">
+  <div class="halo" data-depth="10"></div>
+  <div class="bigsym" data-depth="18" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#exo"/></svg></div>
+  <img class="portrait" data-depth="6" src="img/marcia-bracos.webp" alt="Dra. Márcia de Britto, de braços cruzados, sorrindo" fetchpriority="high">
+  <div class="float f1" data-depth="-14"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><div><b>Dra. Márcia de Britto</b><small>Fundadora e mentora</small></div></div>
+  <div class="float f2" data-depth="-22"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg><div><b>Prática supervisionada</b><small>Do raciocínio à execução</small></div></div>
+ </div>
+ <a class="scrollcue" href="#dor" aria-label="Rolar para baixo"></a>
+</section>
+
+<div class="marq" aria-label="Procedimentos da formação">
+ <div class="track" id="marq"><span>Harmonização facial<i></i>Procedimentos injetáveis<i></i>MMP<i></i>Microagulhamento<i></i>Peelings químicos superficiais<i></i>Eletroporação<i></i>Facial · Corporal · Capilar<i></i></span></div>
+</div>
+
+<section class="band light" id="dor">
+ <div class="wrap c">
+  <p class="sig" data-r>Se você é médico e quer crescer na estética</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Você fez o curso. Mas, diante do paciente, a insegurança aparece.</h2>
+  <p class="lead" data-r style="--dl:.16s">Certificado na parede não é o mesmo que segurança na mão. E é aí que muitos médicos travam.</p>
+  <div class="pains" style="text-align:left">
+   <div class="pain lit" data-r style="--dl:.05s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 21 21"/></svg></div><h3>Hesita na avaliação</h3><p>Olha para o paciente e não tem certeza do que indicar, nem por onde começar.</p></div>
+   <div class="pain lit" data-r style="--dl:.12s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="M12 8v5M12 16.5v.5"/></svg></div><h3>Medo de errar</h3><p>Sem ninguém experiente ao lado, cada procedimento vira um peso, e não uma conquista.</p></div>
+   <div class="pain lit" data-r style="--dl:.19s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 9.5 14.5 14.5M17 4v6M14 7h6"/></svg></div><h3>Não sabe associar técnicas</h3><p>Conhece procedimentos isolados, mas não sabe montar uma conduta individualizada.</p></div>
+   <div class="pain lit" data-r style="--dl:.26s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><path d="M17 6.5a3 3 0 0 1 0 6M19 14.8c1.2.8 2 2.4 2.2 4.2"/></svg></div><h3>Pacientes pedem, você adia</h3><p>A demanda estética já existe no seu consultório, mas você ainda não se sente pronto para oferecer.</p></div>
+  </div>
+  <p class="turn" data-r>O problema não é falta de curso. É falta de <em>raciocínio clínico</em> e de prática com quem realmente domina.</p>
+  <div class="cta-row" data-r style="justify-content:center"><a class="btn" href="aplicacao.html">Quero sair da insegurança <span class="gem"></span></a></div>
+ </div>
+</section>
+
+<section class="band grain" id="mentoria">
+ <div class="wrap sol">
+  <div>
+   <p class="sig" data-r>Apresentando a Excellence</p>
+   <h2 data-r style="--dl:.08s;margin-top:18px">A mentoria que transforma o seu conhecimento em <span class="foil">domínio técnico.</span></h2>
+   <p class="lead" data-r style="--dl:.16s">A Dra. Márcia de Britto transformou mais de 30 anos de experiência clínica em um método. Você não decora protocolos: aprende a pensar cada caso, com orientação próxima, até conduzir sozinho com segurança.</p>
+   <div class="pillars">
+    <div class="pillar lit" data-r style="--dl:.05s"><span class="num foil">I</span><div><h3>Conhecimento</h3><p>Raciocínio clínico para avaliar, indicar, planejar e individualizar cada tratamento.</p></div></div>
+    <div class="pillar lit" data-r style="--dl:.12s"><span class="num foil">II</span><div><h3>Prática</h3><p>O conhecimento vira competência técnica com orientação e prática supervisionada.</p></div></div>
+    <div class="pillar lit" data-r style="--dl:.19s"><span class="num foil">III</span><div><h3>Autonomia</h3><p>Mais possibilidades terapêuticas no seu consultório, com segurança e responsabilidade.</p></div></div>
+   </div>
+   <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Quero fazer parte <span class="gem"></span></a></div>
+  </div>
+  <div class="photo" data-r="z">
+   <div class="panel"></div>
+   <img src="img/marcia-seria.webp" alt="Dra. Márcia de Britto, olhar firme, braços cruzados" loading="lazy">
+   <div class="float"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><div><b>30+ anos</b><small>de experiência clínica</small></div></div>
+  </div>
+ </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"></div>
+
+<section class="band grain" id="conteudo">
+ <div class="wrap">
+  <p class="sig" data-r>O que você vai dominar</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Seis procedimentos. Três áreas. Um raciocínio clínico por trás de cada um.</h2>
+  <p class="lead" data-r style="--dl:.16s">Sempre guiados por avaliação individualizada, segurança e responsabilidade médica.</p>
+  <div class="procs">
+   <div class="proc lit" data-r style="--dl:.04s"><span class="n">01</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M15 3l6 6M18 6l-9.5 9.5-3-3L15 3M8.5 15.5 6 18M3 21l3-3"/></svg></div><h3>Procedimentos injetáveis</h3><p>Indicação, técnica e conduta com segurança, do planejamento à execução.</p></div>
+   <div class="proc lit" data-r style="--dl:.1s"><span class="n">02</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-6.5 3-6.5 7 0 5 3 10 6.5 11 3.5-1 6.5-6 6.5-11 0-4-2.5-7-6.5-7Z"/><path d="M9 10h.01M15 10h.01M10 15c1.2.8 2.8.8 4 0"/></svg></div><h3>Harmonização facial</h3><p>Ler o rosto como um todo e planejar resultados naturais e individualizados.</p></div>
+   <div class="proc lit" data-r style="--dl:.16s"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9Z"/><path d="M5 17c1 1.5 2 2 3 2"/></svg></div><h3>MMP</h3><p>Microinfusão de medicamentos na pele, com critério na indicação e na técnica.</p></div>
+   <div class="proc lit" data-r style="--dl:.22s"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="7" rx="3.5"/><path d="M16 9.5h5M6 15v2M9 15v2M12 15v2M14 15v2"/></svg></div><h3>Microagulhamento</h3><p>Qualidade da pele com o protocolo certo para cada paciente e cada indicação.</p></div>
+   <div class="proc lit" data-r style="--dl:.28s"><span class="n">05</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4 21 8.5 12 13 3 8.5Z"/><path d="M3 12.5 12 17l9-4.5M3 16.5 12 21l9-4.5"/></svg></div><h3>Peelings químicos superficiais</h3><p>Escolha do agente, preparo da pele e manejo seguro do pós-procedimento.</p></div>
+   <div class="proc lit" data-r style="--dl:.34s"><span class="n">06</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6Z"/></svg></div><h3>Eletroporação</h3><p>Permeação de ativos sem agulha, integrada ao plano terapêutico do paciente.</p></div>
+  </div>
+  <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Quero dominar esses procedimentos <span class="gem"></span></a></div>
+ </div>
+</section>
+
+<section class="band light">
+ <div class="wrap c">
+  <p class="sig" data-r>A transformação</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Do protocolo pronto à <span style="color:var(--rd)">autonomia</span> no consultório.</h2>
+  <div class="swap" id="swap" role="group" aria-label="Comparar antes e depois" data-r style="--dl:.12s"><span class="pill"></span><button type="button" aria-pressed="true" data-v="b">Antes</button><button type="button" aria-pressed="false" data-v="a">Depois</button></div>
+  <div class="ba" id="ba" data-r style="--dl:.18s">
+   <div class="col bef"><h3><span>Antes</span> da Excellence</h3><ul>
+    <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Insegurança para avaliar e conduzir pacientes</li>
+    <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Medo de errar em cada procedimento</li>
+    <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Dificuldade para definir condutas e associar técnicas</li>
+    <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Pouca experiência prática com casos variados</li>
+    <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Dependência de protocolos prontos</li>
+   </ul></div>
+   <div class="col aft"><h3><span>Depois</span> da Excellence</h3><ul>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Segurança para atender com autonomia</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Domínio técnico construído com supervisão</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Avaliação e planejamento individualizados</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Tratamentos de qualidade, do jeito que cada paciente precisa</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Uma carreira sólida e valorizada na estética</li>
+   </ul></div>
+  </div>
+  <div class="cta-row" data-r style="justify-content:center"><a class="btn" href="aplicacao.html">Quero viver o depois <span class="gem"></span></a></div>
+ </div>
+</section>
+
+<section class="band grain tex soft" id="para-quem">
+ <div class="wrap">
+  <p class="sig" data-r>Para quem é</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Exclusiva para médicos. Sem exceção.</h2>
+  <div class="req" data-r style="--dl:.12s"><div class="seal"><span>CRM</span></div><div><strong>Requisito obrigatório: ser médico(a) com CRM ativo.</strong><p>A formação respeita as habilitações profissionais e as normas aplicáveis. Outras profissões da saúde não são aceitas.</p></div></div>
+  <div class="fit">
+   <div data-r="l">
+    <h3>A Excellence é para você se</h3>
+    <ul>
+     <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Está começando no consultório particular e quer crescer na estética médica.</li>
+     <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Quer incorporar procedimentos estéticos à sua prática clínica.</li>
+     <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Já fez cursos, mas ainda não se sente seguro(a) para conduzir sozinho(a).</li>
+     <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Quer aprender com quem tem décadas de prática, com acompanhamento de perto.</li>
+    </ul>
+    <div class="chips"><span>Harmonização facial</span><span>Nutrologia</span><span>Endocrinologia</span><span>Medicina integrativa</span><span>Medicina do esporte</span><span>Longevidade</span></div>
+   </div>
+   <div class="no" data-r="r">
+    <h3 style="color:var(--p)">Não é para você se</h3>
+    <ul>
+     <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Você não é médico(a).</li>
+     <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Procura uma técnica isolada para aprender em um fim de semana.</li>
+     <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Quer um protocolo pronto para copiar, sem entender o porquê.</li>
+     <li><svg viewBox="0 0 24 24"><use href="#no"/></svg>Escolhe a sua formação pelo menor preço.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Sou médico(a) e quero aplicar <span class="gem"></span></a></div>
+ </div>
+</section>
+
+<section class="band grain" id="mentora">
+ <div class="wrap mentor">
+  <div class="photo" data-r="z">
+   <div class="panel"></div>
+   <img src="img/marcia-verde.webp" alt="Dra. Márcia de Britto sorrindo, de verde" loading="lazy" style="height:min(560px,64vh)">
+  </div>
+  <div>
+   <p class="sig" data-r>Quem vai conduzir a sua formação</p>
+   <h2 data-r style="--dl:.08s;margin-top:18px">Dra. Márcia de Britto</h2>
+   <p class="lead" data-r style="--dl:.16s">Médica com mais de três décadas de prática clínica, a Dra. Márcia criou a Excellence para entregar aos médicos o que levou uma carreira inteira para construir: o olhar, os critérios e as decisões que fazem a diferença diante de cada paciente.</p>
+   <blockquote data-r style="--dl:.22s">“Ensinar Medicina não é apenas transmitir técnicas. É ensinar a pensar, a enxergar e a desenvolver um olhar próprio.”<cite>Dra. Márcia de Britto</cite></blockquote>
+   <div class="stats" data-r style="--dl:.28s">
+    <div><strong class="foil"><span data-count="30">30</span>+</strong><span>anos de experiência clínica</span></div>
+    <div><strong class="foil"><span data-count="6">6</span></strong><span>procedimentos ensinados</span></div>
+    <div><strong class="foil"><span data-count="3">3</span></strong><span>áreas de atuação estética</span></div>
+   </div>
+   <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Quero aprender com a Dra. Márcia <span class="gem"></span></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band grain" id="investimento" style="background:radial-gradient(60% 70% at 80% 40%,#2a1b16,var(--k) 70%)">
+ <div class="wrap offer">
+  <div>
+   <p class="sig" data-r>Investimento</p>
+   <h2 data-r style="--dl:.08s;margin-top:18px">Você não investe em mais um curso. Investe em quem você se torna no consultório.</h2>
+   <p class="lead" data-r style="--dl:.16s">A Excellence é uma formação premium e individualizada. O valor está na profundidade do conhecimento, na prática supervisionada e na proximidade com cada aluno.</p>
+   <div class="vs">
+    <div data-r="l" style="--dl:.1s"><b>Mais um certificado</b><span>Técnicas isoladas, sem acompanhamento depois do curso</span></div>
+    <div data-r="l" style="--dl:.2s"><b>Excellence</b><span>Raciocínio clínico, prática supervisionada e autonomia</span></div>
+   </div>
+  </div>
+  <div class="price" data-r="z">
+   <span class="from">Investimento a partir de</span>
+   <span class="val foil" data-preco>R$ 00.000,00</span>
+   <p class="terms">Formas de pagamento e condições apresentadas na conversa com a nossa equipe.</p>
+   <ul>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Mentoria com a Dra. Márcia de Britto</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>6 procedimentos em facial, corporal e capilar</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Prática supervisionada e acompanhamento próximo</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Raciocínio clínico para conduzir cada caso</li>
+    <li><svg viewBox="0 0 24 24"><use href="#ok"/></svg>Comunidade de médicos comprometidos com a excelência</li>
+   </ul>
+   <a class="btn" href="aplicacao.html">Aplicar e agendar minha call <span class="gem"></span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band light">
+ <div class="wrap">
+  <p class="sig" data-r>Como entrar</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Quatro passos entre você e a sua vaga.</h2>
+  <ol class="steps" id="steps">
+   <span class="rail" aria-hidden="true"><i></i></span>
+   <li data-r style="--dl:.05s"><span class="sig">Passo 1 · 2 min</span><h3>Aplicação</h3><p>Responda perguntas rápidas sobre o seu momento, expectativas e planos.</p></li>
+   <li data-r style="--dl:.12s"><span class="sig">Passo 2 · na hora</span><h3>Pré-análise</h3><p>Veja na mesma tela se o seu perfil está alinhado com a mentoria.</p></li>
+   <li data-r style="--dl:.19s"><span class="sig">Passo 3</span><h3>Conversa com a equipe</h3><p>Pelo WhatsApp, você agenda sua call e conhece formato e condições.</p></li>
+   <li data-r style="--dl:.26s"><span class="sig">Passo 4</span><h3>Boas-vindas</h3><p>Vaga confirmada, você começa a sua formação com a Dra. Márcia.</p></li>
+  </ol>
+  <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Começar minha aplicação <span class="gem"></span></a><div class="micro" style="margin:0"><span>Sem compromisso</span><span>Resposta na hora</span></div></div>
+ </div>
+</section>
+
+<section class="band grain" id="faq">
+ <div class="wrap c">
+  <p class="sig" data-r>Dúvidas frequentes</p>
+  <h2 data-r style="--dl:.08s;margin-top:18px">Antes de aplicar</h2>
+  <div class="faq" data-r style="--dl:.14s">
+   <details><summary>Preciso ser médico para participar?</summary><div class="ans"><p>Sim. A Excellence é exclusiva para médicos com CRM ativo e respeita as habilitações profissionais e as normas aplicáveis.</p></div></details>
+   <details><summary>Estou começando na estética. A mentoria serve para mim?</summary><div class="ans"><p>Serve. Ela foi pensada para médicos que estão iniciando ou querem aperfeiçoar a atuação em harmonização facial e procedimentos estéticos, saindo da insegurança para o domínio técnico com supervisão.</p></div></details>
+   <details><summary>Já fiz outros cursos e continuo inseguro. O que muda aqui?</summary><div class="ans"><p>A maioria dos cursos ensina técnicas isoladas. Na Excellence você aprende o raciocínio por trás delas: avaliar, indicar, planejar e individualizar, com prática supervisionada e acompanhamento próximo da Dra. Márcia.</p></div></details>
+   <details><summary>Sou de outra especialidade. Posso participar?</summary><div class="ans"><p>Sim, desde que seja médico. Nutrologia, endocrinologia, medicina integrativa, medicina do esporte e outras áreas ligadas a saúde, estética e longevidade fazem parte do público da mentoria.</p></div></details>
+   <details><summary>Qual é o investimento?</summary><div class="ans"><p>O investimento começa em <span data-preco>R$ 00.000,00</span>. As formas de pagamento e as condições são apresentadas na conversa com a nossa equipe, depois da aplicação.</p></div></details>
+   <details><summary>Como são o formato, a agenda e as turmas?</summary><div class="ans"><p>Esses detalhes são apresentados na call com a nossa equipe, de acordo com a próxima turma disponível.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="band final grain tex">
+ <div class="wrap fin">
+  <div class="txt">
+   <p class="sig" data-r>A próxima turma está sendo formada</p>
+   <h2 data-r style="--dl:.08s;margin-top:18px">O seu próximo paciente merece um médico <span class="foil">seguro do que faz.</span></h2>
+   <p class="lead" data-r style="--dl:.16s">Avalie com critério, indique com confiança e execute com segurança. O primeiro passo leva dois minutos.</p>
+   <div class="cta-row" data-r><a class="btn" href="aplicacao.html">Quero aplicar agora <span class="gem"></span></a></div>
+   <div class="micro" data-r><span>Exclusivo para CRM ativo</span><span>Vagas por aplicação</span></div>
+  </div>
+  <div class="pic" data-r="z"><div class="halo"></div><img src="img/marcia-forca.webp" alt="Dra. Márcia de Britto sorrindo, em pose confiante" loading="lazy"></div>
+ </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"></div>
+<footer>
+ <a class="logo" href="#topo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><b>EXCELLENCE</b></a>
+ <span>Mentoria · Dra. Márcia de Britto · Exclusiva para médicos</span>
+ <span>© 2026 Excellence</span>
+</footer>
+<div class="dock" id="dock"><a class="btn" href="aplicacao.html">Quero aplicar <span class="gem"></span></a></div>
+
+<script>
+{
+ // ===== CONFIGURAÇÃO: troque aqui =====
+ const INVESTIMENTO_MINIMO = 'R$ 00.000,00';
+ // =====================================
+ document.querySelectorAll('[data-preco]').forEach(el => el.textContent = INVESTIMENTO_MINIMO);
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine = matchMedia('(pointer: fine)').matches;
+
+ const mq = document.getElementById('marq'); mq.innerHTML += mq.innerHTML;
+
+ const sp = document.getElementById('sparks'); let seed = 7;
+ const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+ sp.innerHTML = Array.from({length: 26}, () => `<i style="left:${(45 + rnd()*52).toFixed(1)}%;top:${(8 + rnd()*80).toFixed(1)}%;--s:${(3 + rnd()*5).toFixed(1)}px;--d:${(2.5 + rnd()*4).toFixed(1)}s;--dl:${(-rnd()*6).toFixed(1)}s"></i>`).join('');
+
+ const els = document.querySelectorAll('[data-r]');
+ if ('IntersectionObserver' in window && !reduce) {
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -5% 0px'});
+  els.forEach(el => ro.observe(el));
+ } else els.forEach(el => el.classList.add('in'));
+
+ const run = el => { const end = +el.dataset.count, t0 = performance.now(), dur = 1600;
+  const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); };
+ if ('IntersectionObserver' in window && !reduce) {
+  const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }), {threshold: .6});
+  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+ }
+
+ const bar = document.getElementById('bar'), dock = document.getElementById('dock'), prog = document.getElementById('prog');
+ const steps = document.getElementById('steps'), rail = steps.querySelector('.rail i'), lis = steps.querySelectorAll('li');
+ const onScroll = () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+  const past = y > innerHeight * .75; bar.classList.toggle('on', past); dock.classList.toggle('on', past);
+  const r = steps.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .8 - r.top) / (r.height + innerHeight * .2)));
+  rail.style.setProperty('--p', p.toFixed(3));
+  lis.forEach((li, i) => li.classList.toggle('on', p > i / lis.length + .02));
+ };
+ addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+ const stage = document.getElementById('stage'), hero = document.getElementById('topo');
+ if (fine && !reduce) {
+  const layers = stage.querySelectorAll('[data-depth]');
+  hero.addEventListener('pointermove', e => {
+   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+   layers.forEach(l => { const d = +l.dataset.depth; l.style.translate = `${(x * d).toFixed(1)}px ${(y * d).toFixed(1)}px`; });
+  });
+  hero.addEventListener('pointerleave', () => layers.forEach(l => l.style.translate = '0 0'));
+ }
+
+ if (fine && !reduce) document.querySelectorAll('.lit').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+   c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+   c.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); c.style.setProperty('--ry', ((x - .5) * 6).toFixed(2) + 'deg'); });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+ });
+
+ if (fine && !reduce) document.querySelectorAll('.btn:not(.sm)').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left - r.width / 2) * .12).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .2).toFixed(1)}px`; });
+  b.addEventListener('pointerleave', () => b.style.translate = '0 0');
+ });
+
+ const sw = document.getElementById('swap'), ba = document.getElementById('ba');
+ let auto = 0;
+ const setBA = v => { sw.classList.toggle('after', v === 'a'); sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ba.classList.toggle('dim-b', v === 'a'); ba.classList.toggle('dim-a', v === 'b' && matchMedia('(max-width:600px)').matches); };
+ sw.querySelectorAll('button').forEach(b => b.onclick = () => { clearInterval(auto); setBA(b.dataset.v); });
+ setBA('b');
+ if (!reduce) auto = setInterval(() => setBA(sw.classList.contains('after') ? 'b' : 'a'), 3800);
+}
+</script>

@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="assets/simbolo-negativa.svg">
+<title>Edge 40+ · Turma 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Formação médica em longevidade com o Dr. Glaycon Michels. 24 aulas ao vivo, hot seats quinzenais e 12 meses de comunidade. Exclusiva para médicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: capa noturna igual à plataforma, depois 70% claro (gelo e branco) com a noite só nos momentos de impacto. */
+:root{
+  --noite:#023B42; --noite-funda:#012C32; --petroleo:#00585E; --spruce:#27777D; --agua:#4E969C;
+  --ciano:#9BD5DB; --gelo:#EEF5F7; --branco:#FFFFFF; --ash:#484849; --tinta:#1F3A3F; --suave:#5E7276;
+  --linha:rgba(2,59,66,.12); --vermelho:#5E1419; --vermelho-icone:#8A2328; --linha-escura:rgba(155,213,219,.18);
+  --grad-dia:linear-gradient(100deg,#023B42 0%,#01454C 30%,#00585E 55%,#27777D 80%,#4E969C 100%);
+  --grad-noite:linear-gradient(100deg,#EEF5F7 0%,#C4E5E9 40%,#9BD5DB 70%,#74B6BC 90%,#4E969C 100%);
+  --grad-vidro:linear-gradient(160deg,#4E969C 0%,#27777D 35%,#13676D 65%,#00585E 100%);
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --raio:22px; --raio-sm:14px;
+  --gutter-l:max(20px,env(safe-area-inset-left,0px)); --gutter-r:max(20px,env(safe-area-inset-right,0px));
+  --max:1200px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gelo);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.6;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noite)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ciano);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.rot{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--spruce)}
+.escuro .rot{color:var(--ciano)}
+.tg{background:var(--grad-dia);-webkit-background-clip:text;background-clip:text;color:transparent}
+.escuro .tg,.tg-n{background:var(--grad-noite);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2{font-size:clamp(34px,5vw,60px)}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--suave);max-width:60ch}
+.escuro .lead{color:#B9D3D6}
+section{position:relative}
+.sec{padding-block:clamp(80px,11vw,140px)}
+.escuro{background:var(--noite);color:var(--gelo)}
+.num{font-weight:200;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+
+/* ---------- barra de luz (progresso de leitura) ---------- */
+.progresso{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;z-index:70;pointer-events:none}
+.progresso i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#27777D,#9BD5DB);box-shadow:0 0 12px #9BD5DB}
+
+/* ---------- botões ---------- */
+.btn{--mx:0px;--my:0px;position:relative;display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font:500 16px/1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform:translate(var(--mx),var(--my));isolation:isolate;white-space:nowrap}
+.btn-luz{color:#fff;background:var(--grad-vidro);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1.5px rgba(155,213,219,.55),0 14px 40px -12px rgba(0,88,94,.75)}
+.btn-luz::before{content:"";position:absolute;inset:-18px -10px;z-index:-1;border-radius:999px;background:radial-gradient(closest-side,rgba(78,150,156,.55),transparent);filter:blur(14px);opacity:.75;transition:opacity .35s}
+.btn-luz::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);background-size:250% 100%;background-position:120% 0;transition:background-position .9s ease;pointer-events:none}
+.btn-luz:hover::after{background-position:-30% 0}
+.btn-luz:hover::before{opacity:1}
+.btn-luz:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1.5px rgba(155,213,219,.8),0 20px 50px -12px rgba(0,88,94,.9)}
+.btn .seta{transition:transform .35s}
+.btn:hover .seta{transform:translateX(4px)}
+.btn-vidro{color:var(--noite);background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 8px 24px -14px rgba(2,59,66,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.escuro .btn-vidro,.hero .btn-vidro{color:var(--gelo);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(155,213,219,.3)}
+.btn-vidro:hover{box-shadow:inset 0 0 0 1px rgba(155,213,219,.7),0 10px 30px -14px rgba(2,59,66,.5)}
+.btn-ico{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.cta-nota{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);display:flex;align-items:center;gap:8px}
+.escuro .cta-nota,.hero .cta-nota{color:#8FB5BA}
+.cta-nota i{width:6px;height:6px;border-radius:50%;background:var(--ciano);box-shadow:0 0 10px var(--ciano);animation:pulso 2.4s infinite}
+@keyframes pulso{50%{opacity:.35}}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,1),0 6px 18px -12px rgba(2,59,66,.35);color:var(--noite)}
+.chip svg{color:var(--spruce)}
+.escuro .chip,.hero .chip{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(155,213,219,.25);color:var(--gelo)}
+.escuro .chip svg,.hero .chip svg{color:var(--ciano)}
+
+/* ---------- vidro (cartões) ---------- */
+.vidro{--x:50%;--y:50%;position:relative;border-radius:var(--raio);background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 24px 60px -34px rgba(2,59,66,.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow:hidden}
+.vidro::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--x) var(--y),rgba(155,213,219,.28),transparent 45%);opacity:0;transition:opacity .4s}
+.vidro:hover::after{opacity:1}
+.escuro .vidro,.hero .vidro{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(155,213,219,.22),inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -30px rgba(0,0,0,.6)}
+.escuro .vidro::after,.hero .vidro::after{background:radial-gradient(380px circle at var(--x) var(--y),rgba(155,213,219,.18),transparent 45%)}
+.vidro-petroleo{background:var(--grad-vidro)!important;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1.5px rgba(155,213,219,.5),0 30px 70px -30px rgba(0,88,94,.8)!important}
+[data-tilt]{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- reveal ---------- */
+.motion [data-r]{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.motion [data-r].on{opacity:1;transform:none;filter:none}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.nav.solida{background:rgba(2,44,50,.72);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 1px 0 rgba(155,213,219,.14)}
+.nav .logo img{height:30px;width:auto}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{color:#D5E6E8;text-decoration:none;font-size:15px;position:relative;padding-block:6px}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ciano);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nav ul a:hover::after,.nav ul a.ativo::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:11px 18px;font-size:14px}
+.nav .menu-btn{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(155,213,219,.35);cursor:pointer}
+@media (max-width:900px){
+  .nav ul{position:fixed;inset:calc(78px + env(safe-area-inset-top,0px)) 0 auto 0;flex-direction:column;gap:0;background:rgba(2,44,50,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px var(--gutter-r) 24px var(--gutter-l);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,transform .35s,visibility 0s .35s}
+  .nav ul a{display:block;padding:16px 0;font-size:18px;border-bottom:1px solid rgba(155,213,219,.12)}
+  .nav.aberta ul{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s,transform .35s}
+  .nav.aberta{background:rgba(2,44,50,.96)}
+  .nav .menu-btn{display:grid;place-items:center}
+  .nav .btn{display:none}
+}
+
+/* ---------- capa ---------- */
+.hero{--px:0;--py:0;background:var(--noite-funda);color:var(--gelo);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 128px);padding-bottom:48px;isolation:isolate}
+.hero-linha{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.hero-linha .selo-crm{margin-top:0}
+.hero-cv{position:absolute;inset:0;z-index:-3;width:100%;height:100%;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(1,31,36,.9) 0%,rgba(1,36,42,.62) 36%,rgba(2,59,66,0) 66%),linear-gradient(180deg,transparent 62%,rgba(1,31,36,.8) 100%)}
+.hero-luz{position:absolute;z-index:-1;width:620px;height:620px;left:calc(var(--lx,70%) - 310px);top:calc(var(--ly,40%) - 310px);border-radius:50%;background:radial-gradient(closest-side,rgba(155,213,219,.22),rgba(78,150,156,.08) 55%,transparent);pointer-events:none;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1);mix-blend-mode:screen}
+.hero .rot{color:#8FC6CC;letter-spacing:.42em;font-size:12px}
+.hero h1{font-size:clamp(46px,6.4vw,88px);margin-top:20px;font-weight:300}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:inline-block}
+.motion .hero h1 .l>span{transform:translateY(110%);animation:sobe 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes sobe{to{transform:none}}
+.hero .sub{margin-top:20px;font-size:clamp(17px,1.6vw,21px);color:#CFE2E4;max-width:34ch;line-height:1.5}
+.hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:32px}
+.selo-crm{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:8px 14px 8px 8px;border-radius:999px;background:rgba(155,213,219,.08);box-shadow:inset 0 0 0 1px rgba(155,213,219,.25);font-size:14px;color:#D5E6E8}
+.selo-crm b{font-weight:500;color:#fff}
+.selo-crm span.ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--grad-vidro);box-shadow:inset 0 0 0 1px rgba(155,213,219,.6)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(44px,5vw,64px)}
+.stat{display:flex;align-items:center;gap:16px;padding:20px 22px;min-width:0}
+.stat .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ciano);box-shadow:inset 0 0 0 1px rgba(155,213,219,.3);background:rgba(155,213,219,.06)}
+.stat .v{font-size:34px;line-height:1;font-weight:200;color:#fff;font-variant-numeric:tabular-nums}
+.stat .v.txt{font-size:19px;font-weight:400}
+.stat .t{font-size:13px;color:#A9C8CC;margin-top:6px;line-height:1.3}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:calc(env(safe-area-inset-top,0px) + 120px)}.hero::before{background:linear-gradient(180deg,rgba(1,31,36,.35),rgba(1,31,36,.85) 55%)}}
+@media (max-width:440px){.stat{padding:16px;gap:12px}.stat .ic{display:none}.stat .v{font-size:30px}}
+
+/* ---------- faixa de temas ---------- */
+.faixa{background:var(--noite-funda);color:#B9D3D6;border-top:1px solid rgba(155,213,219,.12);overflow:hidden;padding-block:20px}
+.faixa-trilho{display:flex;gap:48px;width:max-content;animation:faixa 38s linear infinite}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa span{font-family:var(--mono);font-size:13px;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:48px;white-space:nowrap}
+.faixa span::after{content:"+";color:var(--ciano);font-size:16px}
+@keyframes faixa{to{transform:translateX(-50%)}}
+
+/* ---------- virada ---------- */
+.virada{background:var(--noite);color:var(--gelo);overflow:hidden;padding-block:clamp(90px,12vw,150px) 0}
+.virada .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 80px;align-items:start}
+.virada h2{font-size:clamp(40px,6vw,76px)}
+.virada .col p{font-size:clamp(17px,1.5vw,20px);color:#CFE2E4;line-height:1.6}
+.virada .col p+p{margin-top:22px}
+.virada .col strong{font-weight:400;color:#fff}
+.horizonte{position:relative;height:clamp(330px,36vw,480px);margin-top:clamp(8px,2vw,24px)}
+.horizonte-cv{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%)}
+.ano{position:absolute;left:0;right:0;bottom:calc(30% + clamp(16px,2.4vw,30px));display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding-inline:20px}
+.ano-num{display:flex;align-items:flex-start;font-size:clamp(96px,14vw,190px);line-height:.9;font-weight:100;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ano-num #anoNum{background:linear-gradient(180deg,#FFFFFF 0%,#C4E5E9 55%,#74B6BC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ano-num .mais{color:#9BD5DB;margin-left:.02em;filter:drop-shadow(0 0 18px rgba(155,213,219,.85));transform:scale(var(--m,1)) rotate(calc((1 - var(--m,1))*-90deg));opacity:var(--m,1);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.ano-frase{letter-spacing:.32em!important;opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1))*12px));transition:opacity .6s,transform .6s}
+.curva{margin:0 0 clamp(72px,9vw,120px);padding:clamp(24px,4vw,44px);border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(155,213,219,.18),inset 0 1px 0 rgba(255,255,255,.1),0 40px 80px -40px rgba(0,0,0,.6);position:relative;overflow:hidden}
+.curva::before{content:"";position:absolute;right:-10%;top:-30%;width:60%;height:120%;background:radial-gradient(closest-side,rgba(78,150,156,.28),transparent);pointer-events:none}
+.curva-cab{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:16px 48px;align-items:end}
+.curva-tit{margin-top:14px;font-size:clamp(30px,4vw,52px);font-weight:300;line-height:1.1;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.curva-sub{font-size:clamp(16px,1.4vw,19px);color:#CFE2E4;line-height:1.55;max-width:40ch}
+.curva-sub strong{font-weight:400;color:var(--ciano)}
+.curva-svg{position:relative;display:block;width:100%;height:auto;margin-top:28px;overflow:visible}
+.curva-svg .grade line{stroke:rgba(155,213,219,.12);stroke-width:1}
+.curva-svg .eixo text{font-family:var(--mono);font-size:14px;letter-spacing:.12em;fill:#8FB5BA}
+.curva-svg .marco{stroke:rgba(155,213,219,.55);stroke-width:1.2;stroke-dasharray:4 6}
+.curva-svg .marco-rot rect{fill:rgba(2,59,66,.9);stroke:rgba(155,213,219,.55);stroke-width:1}
+.curva-svg .marco-rot text{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;fill:#C4E5E9}
+.curva-svg .linha{fill:none;stroke-linecap:round}
+.curva-svg .antes{stroke:#74B6BC;stroke-width:3}
+.curva-svg .desce{stroke:rgba(169,200,204,.55);stroke-width:2;stroke-dasharray:2 9}
+.curva-svg .sobe{stroke:url(#gSobe);stroke-width:4;filter:drop-shadow(0 0 8px rgba(155,213,219,.6))}
+.curva-svg .area{fill:url(#gArea)}
+.curva-svg .no40{fill:#012F35;stroke:#9BD5DB;stroke-width:2}
+.curva-svg .ponto{fill:#EEF5F7}
+.curva-svg .fim{opacity:0;transition:opacity .6s,transform .6s;transform:translateY(6px)}
+.curva-svg .fim.on{opacity:1;transform:none}
+.curva-svg .fim text{font-size:17px;fill:#8FB5BA;font-family:var(--sans)}
+.curva-svg .fim .forte{fill:#fff;font-size:19px}
+.curva-svg .fim-desce circle{fill:#8FB5BA}
+.curva figcaption{position:relative;margin-top:14px;font-size:12px;color:#7FA4A9}
+@media (max-width:800px){.curva-cab{grid-template-columns:1fr}.curva-svg .eixo text{font-size:28px;letter-spacing:0}.curva-svg .fim text{font-size:34px}.curva-svg .fim .forte{font-size:36px}.curva-svg .marco-rot text{font-size:17px;letter-spacing:.06em}.curva-svg .sobe{stroke-width:6}.curva-svg .antes{stroke-width:5}.curva-svg .desce{stroke-width:3}}
+@media (max-width:800px){.virada .grid{grid-template-columns:1fr}}
+
+/* ---------- problema ---------- */
+.problema .topo{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;align-items:end}
+.dores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}
+.dor{padding:26px 26px 28px;display:flex;gap:18px;align-items:flex-start}
+.dor .ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#FCF4F4;color:var(--vermelho-icone);box-shadow:inset 0 0 0 1px rgba(122,31,36,.14),0 8px 20px -12px rgba(122,31,36,.35)}
+.ruim{color:var(--vermelho);-webkit-text-fill-color:var(--vermelho);background:none}
+.dor h3{font-size:19px;font-weight:400;letter-spacing:-.01em;color:var(--noite)}
+.dor p{font-size:15px;color:var(--suave);margin-top:6px;line-height:1.5}
+.integra{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
+.integra .painel{padding:30px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.integra canvas{width:100%;height:280px;display:block}
+.integra .legendas{display:flex;justify-content:space-between;gap:16px}
+.integra .legendas div{max-width:24ch}
+.integra .legendas b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--suave)}
+.integra .legendas .on b{color:var(--spruce)}
+.integra .legendas span{font-size:14px;color:var(--suave);line-height:1.45;display:block;margin-top:6px}
+.integra .resposta{justify-content:space-between}
+.integra .resposta p.grande{font-size:clamp(24px,2.6vw,32px);font-weight:300;line-height:1.25;color:#fff}
+.integra .resposta p.mini{color:#CFE7EA;font-size:16px}
+@media (max-width:860px){.problema .topo,.integra,.dores{grid-template-columns:1fr}}
+
+/* ---------- para quem ---------- */
+.para{background:var(--branco)}
+.para .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px}
+.alavanca{position:relative;display:inline-flex;padding:5px;border-radius:999px;background:var(--gelo);box-shadow:inset 0 0 0 1px var(--linha)}
+.alavanca button{position:relative;z-index:1;border:0;background:none;font:500 15px var(--sans);color:var(--suave);padding:12px 22px;border-radius:999px;cursor:pointer;transition:color .3s}
+.alavanca button[aria-selected="true"]{color:#fff}
+.alavanca .bolha{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--grad-vidro);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 20px -8px rgba(0,88,94,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.aviso-medico{margin-top:44px;display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:var(--raio)}
+.aviso-medico .ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.aviso-medico p{font-size:clamp(17px,1.6vw,20px);line-height:1.45}
+.aviso-medico p b{font-weight:500}
+.publicos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.publico{padding:26px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.publico .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gelo);color:var(--spruce)}
+.publico h3{font-size:20px;font-weight:400;color:var(--noite);letter-spacing:-.01em}
+.publico p{font-size:15px;color:var(--suave);line-height:1.5}
+.nao-e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.nao-e .item{padding:24px 26px;display:flex;gap:16px;align-items:flex-start}
+.nao-e .x{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#F3F5F5;color:#8A9799;box-shadow:inset 0 0 0 1px rgba(72,72,73,.12)}
+.nao-e h3{font-size:18px;font-weight:400;color:var(--ash)}
+.nao-e p{font-size:15px;color:var(--suave);margin-top:4px;line-height:1.5}
+.painel-aba[hidden]{display:none!important}
+.painel-aba{animation:aparece .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes aparece{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:980px){.publicos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.publicos,.nao-e{grid-template-columns:1fr}.publico{min-height:0}.aviso-medico{flex-direction:column;align-items:flex-start}}
+
+/* ---------- programa (6 blocos) ---------- */
+.programa{background:var(--gelo);overflow:hidden}
+.programa .fundo-aneis{position:absolute;right:0;top:0;width:70%;height:100%;display:block;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.programa .topo{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 72px;align-items:end;position:relative}
+.blocos{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;margin-top:56px}
+.lista-blocos{padding:10px;display:flex;flex-direction:column}
+.bloco-bt{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:18px 18px;border-radius:16px;cursor:pointer;font:inherit;color:var(--tinta);position:relative;transition:background .35s}
+.bloco-bt+.bloco-bt::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--linha)}
+.bloco-bt .n{font-family:var(--mono);font-size:13px;color:var(--suave);letter-spacing:.12em}
+.bloco-bt .nome{font-size:clamp(18px,1.8vw,22px);font-weight:300;letter-spacing:-.01em}
+.bloco-bt .q{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.bloco-bt .barra{position:absolute;left:18px;right:18px;bottom:8px;height:2px;border-radius:2px;background:rgba(2,59,66,.06);overflow:hidden;opacity:0;transition:opacity .3s}
+.bloco-bt .barra i{display:block;height:100%;width:100%;transform-origin:0;transform:scaleX(0);background:linear-gradient(90deg,#27777D,#9BD5DB)}
+.bloco-bt[aria-selected="true"]{background:#fff;box-shadow:0 14px 34px -22px rgba(2,59,66,.5),inset 0 0 0 1px rgba(255,255,255,1)}
+.bloco-bt[aria-selected="true"] .n{color:var(--spruce)}
+.bloco-bt[aria-selected="true"] .nome{color:var(--noite);font-weight:400}
+.bloco-bt[aria-selected="true"] .barra{opacity:1}
+.bloco-bt[aria-selected="true"].auto .barra i{animation:enche 6s linear forwards}
+@keyframes enche{to{transform:scaleX(1)}}
+.bloco-bt:hover:not([aria-selected="true"]){background:rgba(255,255,255,.5)}
+.detalhe{padding:34px;display:flex;flex-direction:column;gap:22px;color:#fff;min-height:100%}
+.detalhe .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.detalhe .rot{color:var(--ciano)}
+.detalhe h3{font-size:clamp(28px,3vw,40px);font-weight:300;margin-top:10px;color:#fff}
+.detalhe .desc{color:#D2EAEC;font-size:16px;line-height:1.55;max-width:44ch}
+.detalhe ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.detalhe li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#E6F3F4;line-height:1.45}
+.detalhe li svg{flex:none;margin-top:2px;color:var(--ciano)}
+.anel{flex:none;width:132px;height:132px;position:relative}
+.anel svg{width:100%;height:100%;overflow:visible}
+.anel .centro{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.anel .centro b{display:block;font-size:40px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.anel .centro span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:#BFE0E3;text-transform:uppercase}
+.detalhe .troca{transition:opacity .35s,transform .35s}
+.detalhe.saindo .troca{opacity:0;transform:translateY(8px)}
+.barras{display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:24px;margin-top:auto}
+.barras div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.barras i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(155,213,219,.35),rgba(155,213,219,.04));box-shadow:inset 0 0 0 1px rgba(155,213,219,.25);transition:background .4s,box-shadow .4s,height 1s cubic-bezier(.2,.8,.2,1)}
+.barras div.on i{background:linear-gradient(180deg,#C4E5E9,rgba(155,213,219,.25));box-shadow:inset 0 0 0 1px rgba(196,229,233,.9),0 0 24px rgba(155,213,219,.5)}
+.barras span{font-family:var(--mono);font-size:10px;color:#9EC6CA;letter-spacing:.1em}
+.exemplos-aula{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;position:relative}
+.aula-ex{padding:24px 26px;display:flex;gap:20px;align-items:center}
+.aula-ex .num{font-size:56px;line-height:1;background:var(--grad-dia);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aula-ex h4{margin:6px 0 0;font-size:19px;font-weight:400;color:var(--noite);letter-spacing:-.01em;line-height:1.25}
+@media (max-width:900px){.blocos,.programa .topo,.exemplos-aula{grid-template-columns:1fr}.programa .fundo-aneis{width:100%;opacity:.5}}
+@media (max-width:460px){.anel{width:104px;height:104px}.anel .centro b{font-size:32px}.detalhe{padding:26px}}
+
+/* ---------- como funciona ---------- */
+.funciona{background:var(--branco)}
+.linha-tempo{margin-top:56px;padding:30px 32px 26px}
+.lt-topo{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.lt-data{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:var(--gelo);box-shadow:inset 0 0 0 1px var(--linha);font-family:var(--mono);font-size:13px;color:var(--noite)}
+.lt-trilho{position:relative;margin-top:28px;height:56px}
+.lt-tracos{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.lt-tracos i{width:2px;height:26px;border-radius:2px;background:rgba(2,59,66,.12);transition:background .4s,box-shadow .4s,height .4s}
+.lt-tracos i.on{background:linear-gradient(180deg,#27777D,#4E969C);height:34px}
+.lt-tracos i.hs{height:40px}
+.lt-tracos i.hs.on{background:linear-gradient(180deg,#9BD5DB,#27777D);box-shadow:0 0 12px rgba(78,150,156,.6)}
+.lt-ponto{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(39,119,125,.25),0 0 0 1.5px var(--spruce),0 0 18px rgba(78,150,156,.7);left:0;transition:left .2s linear}
+.lt-leg{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);flex-wrap:wrap}
+.lt-leg b{color:var(--spruce);font-weight:500}
+.entregas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:16px}
+.entrega{padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.entrega.g{grid-column:span 3}
+.entrega.m{grid-column:span 2}
+.entrega .val{display:flex;align-items:baseline;gap:10px}
+.entrega .val .num{font-size:clamp(56px,6vw,80px);line-height:.95;background:var(--grad-dia);-webkit-background-clip:text;background-clip:text;color:transparent}
+.entrega.vidro-petroleo .val .num{background:var(--grad-noite);-webkit-background-clip:text;background-clip:text}
+.entrega .val small{font-size:18px;color:var(--suave)}
+.entrega.vidro-petroleo .val small{color:#CFE7EA}
+.entrega h3{font-size:20px;font-weight:400;color:var(--noite);letter-spacing:-.01em}
+.entrega.vidro-petroleo h3{color:#fff}
+.entrega p{font-size:15px;color:var(--suave);line-height:1.5}
+.entrega.vidro-petroleo p{color:#D2EAEC}
+.entrega .rot{margin-bottom:4px}
+.entrega.vidro-petroleo .rot{color:var(--ciano)}
+.medidor{display:flex;gap:6px;align-items:flex-end;height:44px;margin-top:auto}
+.medidor i{flex:1;border-radius:3px;height:100%;background:rgba(155,213,219,.3)}
+.medidor i.on{background:linear-gradient(180deg,#EEF5F7,#9BD5DB);box-shadow:0 0 10px rgba(155,213,219,.6)}
+.medidor-leg{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#BFE0E3;text-transform:uppercase}
+.checks{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:16px;color:var(--tinta)}
+.checks svg{flex:none;color:var(--spruce)}
+.pontos-luz{display:flex;gap:6px;margin-top:auto}
+.pontos-luz i{width:22px;height:22px;border-radius:50%;background:rgba(39,119,125,.12);transition:background .4s,box-shadow .4s;transition-delay:var(--d)}
+.pontos-luz.on i{background:radial-gradient(circle at 35% 30%,#4E969C,#023B42);box-shadow:0 0 12px rgba(39,119,125,.45)}
+@media (max-width:980px){.entrega.g,.entrega.m{grid-column:span 3}}
+@media (max-width:640px){.entregas{grid-template-columns:1fr}.entrega.g,.entrega.m{grid-column:auto}}
+
+/* ---------- pilares ---------- */
+.pilares{background:var(--gelo)}
+.pilares-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--linha)}
+.pilar{padding:34px 26px 10px 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.pilar+.pilar{padding-left:26px;border-left:1px solid var(--linha)}
+.pilar .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff;color:var(--spruce);box-shadow:0 10px 24px -14px rgba(2,59,66,.45),inset 0 0 0 1px #fff;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s,color .4s}
+.pilar:hover .ic{transform:translateY(-6px) rotate(-6deg);background:var(--grad-vidro);color:#fff}
+.pilar h3{font-size:21px;font-weight:400;color:var(--noite);margin-top:8px;letter-spacing:-.01em}
+.pilar p{font-size:15px;color:var(--suave);line-height:1.5}
+.diferenciais{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:64px;align-items:stretch}
+.proposta{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.proposta p.grande{font-size:clamp(24px,2.5vw,32px);line-height:1.3;font-weight:300;color:#fff}
+.proposta .rot{color:var(--ciano)}
+.vocab{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:30px}
+.vocab h4{margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--spruce)}
+.vocab h4.n{color:#8A9799}
+.vocab ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.vocab li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--noite)}
+.vocab li svg{flex:none;color:var(--spruce)}
+.vocab .riscado li{color:#8A9799;text-decoration:line-through;text-decoration-color:rgba(138,151,153,.6)}
+.vocab .riscado li svg{color:#A9B4B5}
+.vocab .col+.col{padding-left:24px;border-left:1px solid var(--linha)}
+@media (max-width:900px){.pilares-grid{grid-template-columns:1fr 1fr}.pilar:nth-child(3){padding-left:0;border-left:0}.pilar{padding-bottom:28px;border-bottom:1px solid var(--linha)}.diferenciais{grid-template-columns:1fr}}
+@media (max-width:520px){.pilares-grid{grid-template-columns:1fr}.pilar+.pilar{padding-left:0;border-left:0}.vocab{grid-template-columns:1fr;gap:24px}.vocab .col+.col{padding-left:0;border-left:0}}
+
+/* ---------- mentor ---------- */
+.mentor{background:var(--noite);color:var(--gelo);overflow:hidden}
+.mentor::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 20%,rgba(78,150,156,.35),transparent 60%),radial-gradient(40% 50% at 10% 90%,rgba(39,119,125,.3),transparent 60%);pointer-events:none}
+.mentor .grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 72px;align-items:center}
+.fotos{position:relative;aspect-ratio:4/5;max-width:520px;width:100%}
+.fotos .f{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(155,213,219,.25)}
+.fotos .f img{width:100%;height:100%;object-fit:cover}
+.fotos .f1{left:0;top:0;width:72%;height:82%;z-index:2}
+.fotos .f2{right:0;bottom:0;width:48%;height:50%;z-index:3;transform:translateY(calc(var(--par,0)*-40px))}
+.fotos .f3{right:4%;top:2%;width:34%;height:34%;z-index:1;opacity:.85;transform:translateY(calc(var(--par,0)*30px))}
+.fotos .tarja{position:absolute;left:0;bottom:0;z-index:4;padding:14px 18px;border-radius:16px;max-width:49%}
+.fotos .tarja b{display:block;font-weight:400;font-size:17px;color:#fff}
+.fotos .tarja span{font-size:13px;color:#B9D3D6}
+.mentor h2{font-size:clamp(36px,4.6vw,60px)}
+.mentor .bio{margin-top:24px;display:flex;flex-direction:column;gap:16px;color:#CFE2E4;font-size:17px;max-width:56ch}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.numeros .n{padding:22px 24px}
+.numeros .v{font-size:clamp(40px,4.4vw,56px);line-height:1;font-weight:200;color:#fff;font-variant-numeric:tabular-nums}
+.numeros .v small{font-size:.42em;color:#BFE0E3;margin-left:4px;font-weight:300}
+.numeros .t{font-size:14px;color:#A9C8CC;margin-top:8px}
+.citacao{margin-top:28px;padding:26px 28px;display:flex;gap:18px}
+.citacao svg{flex:none;color:var(--ciano)}
+.citacao p{font-size:19px;line-height:1.45;color:#fff;font-weight:300}
+@media (max-width:900px){.mentor .grid{grid-template-columns:1fr}.fotos{max-width:440px;margin:0 auto}}
+@media (max-width:520px){.fotos .tarja{max-width:64%;padding:10px 12px}.fotos .tarja b{font-size:15px}.fotos .tarja span{font-size:12px;line-height:1.35;display:block}}
+
+/* ---------- investimento ---------- */
+.invest{background:var(--branco);overflow:hidden}
+.invest .fundo-aneis{position:absolute;right:-10%;top:-10%;width:80%;height:120%;display:block;pointer-events:none;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+@media (max-width:900px){.invest .fundo-aneis{right:0;width:100%;opacity:.45}}
+.invest .grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 64px;align-items:center}
+.invest h2{font-size:clamp(40px,5.4vw,68px)}
+.de-por{margin-top:34px;font-size:20px;color:var(--suave)}
+.de-por s{position:relative;text-decoration:none;color:var(--suave)}
+.de-por s::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:1.5px;background:var(--noite);transform-origin:0;transform:scaleX(var(--risco,1));transition:transform .8s cubic-bezier(.2,.8,.2,1) .3s}
+.preco{font-size:clamp(68px,10vw,132px);line-height:1;font-weight:200;letter-spacing:-.05em;margin-top:6px;background:var(--grad-dia);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;white-space:nowrap}
+.invest .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.comparativo{padding:30px;display:flex;flex-direction:column;gap:16px}
+.comparativo label,.comparativo .lab{font-size:15px;color:var(--suave)}
+.trilho{position:relative;height:50px;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px var(--linha),inset 0 2px 6px rgba(2,59,66,.06);overflow:hidden}
+.trilho .enche{position:absolute;left:0;top:0;bottom:0;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:20px;font-size:17px;font-variant-numeric:tabular-nums;width:var(--w,100%);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.trilho.cheio .enche{color:var(--noite);background:linear-gradient(90deg,rgba(238,245,247,.0),rgba(238,245,247,.9))}
+.trilho.novo .enche{color:#fff;background:var(--grad-vidro);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 24px rgba(78,150,156,.5)}
+.diferenca{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--spruce);font-weight:500}
+.inclui{margin-top:6px;padding-top:18px;border-top:1px solid var(--linha);display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.inclui span{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tinta)}
+.inclui svg{color:var(--spruce);flex:none}
+.comparativo .btn{justify-content:center;margin-top:8px}
+.etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:72px;position:relative}
+.etapa{padding:26px;display:flex;flex-direction:column;gap:10px}
+.etapa .topo-e{display:flex;align-items:center;gap:12px}
+.etapa .bola{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--spruce);background:#fff;box-shadow:inset 0 0 0 1.5px var(--spruce)}
+.etapa.atual .bola{color:#fff;background:var(--grad-vidro);box-shadow:inset 0 0 0 1px rgba(155,213,219,.7),0 0 20px rgba(78,150,156,.5)}
+.etapa .fio{flex:1;height:1px;background:linear-gradient(90deg,var(--spruce),transparent)}
+.etapa h3{font-size:20px;font-weight:400;color:var(--noite);margin-top:6px}
+.etapa p{font-size:15px;color:var(--suave);line-height:1.5}
+@media (max-width:900px){.invest .grid,.etapas{grid-template-columns:1fr}}
+@media (max-width:420px){.inclui{grid-template-columns:1fr}.comparativo{padding:22px}}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--gelo)}
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 72px}
+.perguntas{display:flex;flex-direction:column;gap:10px}
+.perg{border-radius:18px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px #fff,0 10px 30px -24px rgba(2,59,66,.5);transition:background .3s}
+.perg[open]{background:#fff}
+.perg summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-size:18px;color:var(--noite)}
+.perg summary::-webkit-details-marker{display:none}
+.perg summary .mais{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--linha);color:var(--spruce);transition:transform .4s,background .3s,color .3s}
+.perg[open] summary .mais{transform:rotate(45deg);background:var(--grad-vidro);color:#fff;box-shadow:none}
+.perg .resp{padding:0 24px 24px;color:var(--suave);font-size:16px;line-height:1.6;max-width:62ch}
+@media (max-width:900px){.faq .grid{grid-template-columns:1fr}}
+
+/* ---------- manifesto + fechamento ---------- */
+.manifesto{background:var(--noite-funda);color:var(--gelo);overflow:hidden;padding-block:clamp(110px,14vw,180px)}
+.manifesto .bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.manifesto .wrap{position:relative;text-align:center}
+.manifesto .frase{font-size:clamp(32px,5.2vw,68px);font-weight:300;line-height:1.15;letter-spacing:-.02em;max-width:18ch;margin:22px auto 0}
+.manifesto .frase .w{opacity:.16;transition:opacity .4s,color .4s}
+.manifesto .frase .w.on{opacity:1}
+.manifesto .frase .w.dest.on{color:var(--ciano)}
+.manifesto .apoio{margin:30px auto 0;max-width:56ch;color:#B9D3D6;font-size:18px}
+.manifesto .ctas{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:44px}
+.rodape{background:var(--noite-funda);color:#8FB5BA;border-top:1px solid rgba(155,213,219,.12);padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.rodape img{height:28px;width:auto}
+.rodape .slogan{font-size:15px;color:#CFE2E4}
+.rodape .m{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+
+/* ---------- CTA flutuante (celular) ---------- */
+.flutua{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:12px var(--gutter-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutter-l);background:linear-gradient(180deg,transparent,rgba(1,44,50,.85) 40%);transform:translateY(110%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:none}
+.flutua.on{transform:none}
+.flutua .btn{width:100%;justify-content:center}
+@media (max-width:760px){.flutua{display:block}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .motion [data-r]{opacity:1;transform:none;filter:none}
+}
+</style>
+
+<div class="progresso" aria-hidden="true"><i id="barraLuz"></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Edge 40+, início"><img src="assets/logo-negativa.svg" alt="Edge 40+" width="125" height="30"></a>
+    <ul id="menu">
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#programa">O programa</a></li>
+      <li><a href="#mentor">Mentor</a></li>
+      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-luz" data-mag href="aplicacao.html">Agendar conversa <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<main id="topo">
+<!-- ========== CAPA ========== -->
+<section class="hero" id="hero">
+  <canvas class="hero-cv" id="cvHero" aria-hidden="true"></canvas>
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="rot">Mentoria Edge 40+ · Turma 2027</p>
+    <h1><span class="l"><span style="--d:.15s">Formação médica</span></span><span class="l"><span class="tg-n" style="--d:.32s">em longevidade.</span></span></h1>
+    <p class="sub" data-r style="--d:.5s">Ciência, prática e estratégia para o médico que cuida da saúde 40+.</p>
+    <div class="hero-ctas" data-r style="--d:.65s">
+      <a class="btn btn-luz" data-mag href="aplicacao.html"><span class="btn-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>Agendar minha conversa</a>
+      <a class="btn btn-vidro" href="#programa">Ver o programa</a>
+    </div>
+    <div class="hero-linha" data-r style="--d:.8s">
+      <div class="selo-crm"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Exclusiva para <b>médicos com CRM ativo</b></span></div>
+      <p class="cta-nota"><i></i>Aplicação de 2 minutos · vagas limitadas</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat vidro" data-r style="--d:.9s">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg></span>
+        <div><div class="v" data-count="24">24</div><div class="t">Aulas ao vivo, gravadas</div></div>
+      </div>
+      <div class="stat vidro" data-r style="--d:1s">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        <div><div class="v" data-count="6">6</div><div class="t">Blocos de conteúdo</div></div>
+      </div>
+      <div class="stat vidro" data-r style="--d:1.1s">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <div><div class="v" data-count="15">15</div><div class="t">Dias entre os hot seats</div></div>
+      </div>
+      <div class="stat vidro" data-r style="--d:1.2s">
+        <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8.2 5 2 5 4.9"/></svg></span>
+        <div><div class="v txt">Comunidade</div><div class="t">Rede de médicos 40+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa">
+  <span>Saúde hormonal</span><span>Composição corporal</span><span>Sono e estresse</span><span>Nutrição</span><span>Exercício físico</span><span>Casos clínicos</span><span>Programa 40+</span><span>Raciocínio clínico</span>
+</div></div>
+
+<!-- ========== A VIRADA ========== -->
+<section class="virada escuro" id="virada">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="rot" data-r>A história por trás do nome</p>
+        <h2 data-r style="--d:.1s;margin-top:18px">Toda vida tem <span class="tg-n">uma virada.</span></h2>
+      </div>
+      <div class="col">
+        <p data-r style="--d:.15s">Existe um ponto em que o corpo muda de ritmo: hormônios, músculo, sono e metabolismo pedem outro olhar. O tempo pode levar, ou pode somar.</p>
+        <p data-r style="--d:.25s">Para muitos pacientes, os 40 são o começo da descida. <strong>Com ciência e cuidado, podem ser o começo da força.</strong></p>
+        <p data-r style="--d:.35s">Entre um caminho e outro, existe um médico pronto para conduzir essa passagem, e não só para acompanhar. É esse médico que o Dr. Glaycon Michels forma no Edge 40+, com trinta anos de clínica por trás de cada aula.</p>
+      </div>
+    </div>
+  </div>
+  <div class="horizonte" id="horizonte">
+    <canvas class="horizonte-cv" id="cvVirada" aria-hidden="true"></canvas>
+    <div class="ano">
+      <div class="ano-num" aria-label="40+"><span id="anoNum">40</span><span class="mais" id="anoMais">+</span></div>
+      <p class="rot ano-frase">Força e produtividade não têm idade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== O PROBLEMA ========== -->
+<section class="sec problema" id="problema">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <p class="rot" data-r>O que trava o médico hoje</p>
+        <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px">O paciente 40+ chegou pra você. <span class="ruim">A formação não.</span></h2>
+      </div>
+      <p class="lead" data-r style="--d:.2s">Reposição hormonal, composição corporal e saúde metabólica entraram de vez no consultório. Junto com elas vieram os cursos de protocolo isolado, que ensinam a prescrever e deixam o raciocínio de fora.</p>
+    </div>
+
+    <div class="dores">
+      <div class="dor vidro" data-r data-luz>
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+        <div><h3>Insegurança nos casos complexos</h3><p>O paciente com várias frentes abertas, exames que não fecham e expectativa alta. É onde a conduta trava.</p></div>
+      </div>
+      <div class="dor vidro" data-r data-luz style="--d:.08s">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="8" cy="18" r="2.5"/><circle cx="18" cy="17" r="2.5"/></svg></span>
+        <div><h3>Conhecimento em pedaços</h3><p>Hormônio num curso, nutrição em outro, exercício e sono em lugar nenhum. A integração fica por sua conta.</p></div>
+      </div>
+      <div class="dor vidro" data-r data-luz style="--d:.16s">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/></svg></span>
+        <div><h3>Protocolo sem raciocínio</h3><p>Receita pronta funciona até o primeiro paciente que foge do padrão. Aí falta o porquê de cada decisão.</p></div>
+      </div>
+      <div class="dor vidro" data-r data-luz style="--d:.24s">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <div><h3>Um mercado cada vez mais disputado</h3><p>Muita gente falando de longevidade. Poucos médicos com base para conduzir o paciente ao longo dos anos.</p></div>
+      </div>
+    </div>
+
+    <div class="integra">
+      <div class="painel vidro" data-r>
+        <canvas id="canvasIntegra" aria-label="Animação: pontos soltos se organizando numa roda integrada" role="img"></canvas>
+        <div class="legendas"><div id="legSolto" class="on"><b>Conteúdos fragmentados</b><span>Abordagens isoladas, com pouca conexão com o consultório.</span></div><div id="legInteg" style="text-align:right"><b>Formação estruturada</b><span>Uma formação que conecta as áreas e dá a visão do todo.</span></div></div>
+      </div>
+      <div class="painel resposta vidro vidro-petroleo" data-r style="--d:.1s">
+        <p class="rot">A resposta do Edge 40+</p>
+        <p class="grande">Integrar o conhecimento científico à decisão clínica, paciente a paciente.</p>
+        <p class="mini">Hormônios, composição corporal, nutrição, sono, estresse e exercício estudados juntos, do jeito que aparecem no consultório. E discutidos em casos reais da turma.</p>
+        <div><a class="btn btn-vidro" href="aplicacao.html" style="background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)">Quero essa formação <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PARA QUEM ========== -->
+<section class="sec para" id="para-quem">
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <p class="rot" data-r>Para quem é</p>
+        <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px">Feito para médicos.<br>Só para médicos.</h2>
+      </div>
+      <div class="alavanca" role="tablist" aria-label="Para quem é o Edge 40+" data-r style="--d:.2s">
+        <span class="bolha" id="bolha"></span>
+        <button role="tab" id="abaSim" aria-selected="true" aria-controls="painelSim">É para você se…</button>
+        <button role="tab" id="abaNao" aria-selected="false" aria-controls="painelNao">Não é para você se…</button>
+      </div>
+    </div>
+
+    <div class="aviso-medico vidro-petroleo" data-r>
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span>
+      <p><b>Pré-requisito: registro ativo no CRM.</b> A turma é formada só por médicos, e é isso que permite discutir conduta, prescrição e casos reais com profundidade.</p>
+    </div>
+
+    <div id="painelSim" class="painel-aba" role="tabpanel" aria-labelledby="abaSim">
+      <div class="publicos">
+        <div class="publico vidro" data-luz data-tilt><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><h3>Em transição de especialidade</h3><p>Quer mudar o foco da carreira para a saúde 40+ e procura uma nova forma de trabalhar no consultório.</p></div>
+        <div class="publico vidro" data-luz data-tilt><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1 4 4 6.5t3 5.5a7 7 0 0 1-14 0q0-2 1-3"/><path d="M9 14a3 3 0 0 0 6 0"/></svg></span><h3>Nutrólogo</h3><p>Quer ampliar a abordagem sobre nutrição, saúde metabólica e preservação muscular com estratégias integradas.</p></div>
+        <div class="publico vidro" data-luz data-tilt><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><h3>Medicina integrativa</h3><p>Quer aprofundar o conhecimento científico sobre os fatores que influenciam a saúde e o envelhecimento.</p></div>
+        <div class="publico vidro" data-luz data-tilt><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Médico do esporte</h3><p>Quer entender melhor a relação entre exercício, composição corporal, hormônios e longevidade.</p></div>
+      </div>
+    </div>
+
+    <div id="painelNao" class="painel-aba" role="tabpanel" aria-labelledby="abaNao" hidden>
+      <div class="nao-e">
+        <div class="item vidro"><span class="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><div><h3>Você não é médico</h3><p>Nutricionistas, educadores físicos e outros profissionais da saúde não entram nesta turma.</p></div></div>
+        <div class="item vidro"><span class="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><div><h3>Você quer um protocolo pronto</h3><p>Aqui se forma raciocínio clínico. Não existe fórmula para copiar e colar em todo paciente.</p></div></div>
+        <div class="item vidro"><span class="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><div><h3>Você busca promessa de rejuvenescimento</h3><p>O foco é saúde, força e capacidade funcional. Estética e anti-aging não são o assunto.</p></div></div>
+        <div class="item vidro"><span class="x"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><div><h3>Você não tem tempo nos próximos 6 meses</h3><p>São aulas semanais e hot seats a cada 15 dias. Quem só assiste de longe aproveita pouco.</p></div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:40px" data-r>
+      <a class="btn btn-luz" data-mag href="aplicacao.html">Ver se tenho o perfil <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="cta-nota"><i></i>A aplicação mostra na hora se a turma combina com você</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== O PROGRAMA ========== -->
+<section class="sec programa" id="programa">
+  <canvas class="fundo-aneis" id="cvAneisProg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="topo">
+      <div>
+        <p class="rot" data-r>O programa · 6 blocos, 24 aulas</p>
+        <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px">Do fundamento ao consultório.</h2>
+      </div>
+      <p class="lead" data-r style="--d:.2s">Uma sequência pensada para o raciocínio se construir aula a aula: da fisiologia hormonal à rotina do consultório. Toque em cada bloco para ver o que ele cobre.</p>
+    </div>
+
+    <div class="blocos">
+      <div class="lista-blocos vidro" role="tablist" aria-label="Blocos do programa" id="listaBlocos" data-r></div>
+      <div class="detalhe vidro vidro-petroleo" id="detalhe" role="tabpanel" aria-live="polite" data-r style="--d:.1s">
+        <div class="cab">
+          <div class="troca"><p class="rot" id="dRot">Bloco 1 de 6</p><h3 id="dTit">Fundamentos</h3></div>
+          <div class="anel" aria-hidden="true"><svg viewBox="0 0 132 132" id="anelSvg"></svg><div class="centro"><div><b id="dAulas">5</b><span>aulas</span></div></div></div>
+        </div>
+        <p class="desc troca" id="dDesc"></p>
+        <ul class="troca" id="dLista"></ul>
+        <div class="barras" id="barras" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="exemplos-aula">
+      <div class="aula-ex vidro" data-r data-luz><span class="num">06</span><div><p class="rot">Aula 06 · Bloco 2 · 25/02</p><h4>Sarcopenia: definições atuais, diagnóstico e impacto clínico</h4></div></div>
+      <div class="aula-ex vidro" data-r data-luz style="--d:.1s"><span class="num">12</span><div><p class="rot">Aula 12 · Bloco 3 · 08/04</p><h4>Terapia de reposição de testosterona no homem maduro</h4></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section class="sec funciona" id="como-funciona">
+  <div class="wrap">
+    <p class="rot" data-r>Como funciona</p>
+    <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px;max-width:16ch">Seis meses ao vivo. Doze de acesso.</h2>
+
+    <div class="linha-tempo vidro" data-r id="linhaTempo">
+      <div class="lt-topo">
+        <span class="lt-data"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>21/01/2027 → 01/07/2027</span>
+        <span class="rot" id="ltContador">Aula 24 de 24</span>
+      </div>
+      <div class="lt-trilho"><div class="lt-tracos" id="ltTracos"></div><span class="lt-ponto" id="ltPonto"></span></div>
+      <div class="lt-leg"><span><b>21/01</b> · Início</span><span>Traço alto = semana com hot seat</span><span><b>01/07</b> · Última aula</span></div>
+    </div>
+
+    <div class="entregas">
+      <div class="entrega g vidro" data-r data-luz>
+        <p class="rot">Aulas ao vivo</p>
+        <div class="val"><span class="num" data-count="24">24</span><small>aulas semanais</small></div>
+        <h3>Uma aula por semana, com o Dr. Glaycon</h3>
+        <p>Ao vivo para tirar dúvidas na hora. Todas ficam gravadas e liberadas na área de membros para você rever quando precisar.</p>
+      </div>
+      <div class="entrega g vidro vidro-petroleo" data-r data-luz style="--d:.08s">
+        <p class="rot">Hot seats</p>
+        <div class="val"><span class="num" data-count="15">15</span><small>dias entre um e outro</small></div>
+        <h3>Seu caso clínico, discutido entre médicos</h3>
+        <p>Encontros quinzenais para levar o paciente que está travando no seu consultório e decidir a conduta junto com o mentor e a turma.</p>
+      </div>
+      <div class="entrega m vidro vidro-petroleo" data-r data-luz style="--d:.04s">
+        <p class="rot">Acesso e comunidade</p>
+        <div class="val"><span class="num" data-count="12">12</span><small>meses</small></div>
+        <p>Grupo de médicos no WhatsApp e área de membros abertos por um ano inteiro.</p>
+        <div class="medidor" id="medidor" aria-hidden="true"></div>
+        <div class="medidor-leg"><span>6 ao vivo</span><span>+ 6 de acesso</span></div>
+      </div>
+      <div class="entrega m vidro" data-r data-luz style="--d:.12s">
+        <p class="rot">E mais</p>
+        <ul class="checks">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Certificado de conclusão</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>PDFs de apoio de cada aula</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Desconto com fornecedores</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Grupo no WhatsApp</li>
+        </ul>
+      </div>
+      <div class="entrega m vidro" data-r data-luz style="--d:.2s">
+        <p class="rot">Programa 40+</p>
+        <h3>Você sai com um modelo de acompanhamento</h3>
+        <p>Estruturação de um programa longitudinal para o paciente 40+ no seu consultório, do primeiro atendimento às revisões.</p>
+        <div class="pontos-luz" id="pontosLuz" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.12s"></i><i style="--d:.24s"></i><i style="--d:.36s"></i><i style="--d:.48s"></i><i style="--d:.6s"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PILARES E DIFERENCIAIS ========== -->
+<section class="sec pilares" id="pilares">
+  <div class="wrap">
+    <p class="rot" data-r>O que a mentoria entrega</p>
+    <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px">Quatro pilares.</h2>
+    <div class="pilares-grid">
+      <div class="pilar" data-r><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span><h3>Ciência de precisão</h3><p>Medir músculo, gordura e osso, e não só o peso. Conduta apoiada em evidência e em dado.</p></div>
+      <div class="pilar" data-r style="--d:.08s"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Performance</h3><p>Força e energia como meta clínica. O paciente 40+ quer viver bem, com capacidade funcional.</p></div>
+      <div class="pilar" data-r style="--d:.16s"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2a5 5 0 0 0 10 0v-1"/><circle cx="19" cy="11" r="2"/></svg></span><h3>De médico para médico</h3><p>Seu caso discutido entre os encontros, numa turma que fala a mesma língua que você.</p></div>
+      <div class="pilar" data-r style="--d:.24s"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span><h3>Prática no consultório</h3><p>Do fundamento ao Programa 40+. Cada bloco termina em algo que você aplica na segunda-feira.</p></div>
+    </div>
+
+    <div class="diferenciais">
+      <div class="proposta vidro vidro-petroleo" data-r data-luz>
+        <p class="rot">Proposta única de valor</p>
+        <p class="grande">Uma formação médica em longevidade que reúne 30 anos de experiência clínica, conhecimento científico e discussão de casos reais para desenvolver uma atuação mais completa no cuidado de pacientes 40+.</p>
+        <div><a class="btn btn-vidro" href="aplicacao.html" style="background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)">Aplicar para a turma 2027 <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="vocab vidro" data-r style="--d:.1s">
+        <div class="col">
+          <h4>Aqui se fala de</h4>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Longevidade saudável</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Raciocínio clínico</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Capacidade funcional</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Conduta individualizada</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Cuidado integral</li>
+          </ul>
+        </div>
+        <div class="col riscado">
+          <h4 class="n">Aqui não se promete</h4>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Rejuvenescimento garantido</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Fórmula revolucionária</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Protocolo milagroso</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Reverter o envelhecimento</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Segredo que ninguém revela</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MENTOR ========== -->
+<section class="sec mentor escuro" id="mentor">
+  <div class="wrap">
+    <figure class="curva" id="curva" data-r>
+      <div class="curva-cab">
+        <div>
+          <p class="rot">A curva depois dos 40</p>
+          <p class="curva-tit">Envelhecer pode ser <span class="tg-n">uma curva que sobe.</span></p>
+        </div>
+        <p class="curva-sub">Quem decide a direção é a conduta. E a conduta é de um médico preparado. <strong>Pode ser você.</strong></p>
+      </div>
+      <svg class="curva-svg" viewBox="0 0 1000 400" role="img" aria-labelledby="curvaDesc">
+        <desc id="curvaDesc">Gráfico ilustrativo: até os 40 anos a capacidade funcional cai devagar. Depois dos 40, sem acompanhamento a curva desce; com um médico preparado, ela sobe.</desc>
+        <defs>
+          <linearGradient id="gSobe" x1="280" y1="0" x2="940" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4E969C"/><stop offset=".6" stop-color="#9BD5DB"/><stop offset="1" stop-color="#EEF5F7"/></linearGradient>
+          <linearGradient id="gArea" x1="0" y1="90" x2="0" y2="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9BD5DB" stop-opacity=".28"/><stop offset="1" stop-color="#9BD5DB" stop-opacity="0"/></linearGradient>
+          <filter id="brilho" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="clipArea"><rect id="clipRect" x="280" y="0" width="0" height="400"/></clipPath>
+        </defs>
+        <g class="grade">
+          <line x1="60" y1="340" x2="940" y2="340"/>
+          <line x1="500" y1="60" x2="500" y2="340"/><line x1="720" y1="60" x2="720" y2="340"/><line x1="940" y1="60" x2="940" y2="340"/><line x1="60" y1="60" x2="60" y2="340"/>
+        </g>
+        <g class="eixo">
+          <text x="60" y="372">30</text><text x="280" y="372">40</text><text x="500" y="372">50</text><text x="720" y="372">60</text><text x="940" y="372" text-anchor="end">70 anos</text>
+        </g>
+        <line class="marco" x1="280" y1="40" x2="280" y2="340"/>
+        <g class="marco-rot"><rect x="218" y="16" width="124" height="30" rx="15"/><text x="280" y="37" text-anchor="middle">A virada</text></g>
+        <path class="area" clip-path="url(#clipArea)" d="M280 150 C 380 146, 520 110, 940 96 L 940 340 L 280 340 Z"/>
+        <path id="pAntes" class="linha antes" d="M60 138 C 150 140, 220 146, 280 150"/>
+        <path id="pDesce" class="linha desce" d="M280 150 C 430 158, 650 232, 940 278"/>
+        <path id="pSobe" class="linha sobe" d="M280 150 C 380 146, 520 110, 940 96"/>
+        <circle class="no40" cx="280" cy="150" r="7"/>
+        <circle id="ponto" class="ponto" cx="280" cy="150" r="8" filter="url(#brilho)"/>
+        <g class="fim fim-desce"><circle cx="940" cy="278" r="5"/><text x="925" y="308" text-anchor="end">Sem acompanhamento</text></g>
+        <g class="fim fim-sobe"><text x="925" y="72" text-anchor="end" class="forte">Com o médico preparado</text></g>
+      </svg>
+      <figcaption>Representação ilustrativa da capacidade funcional ao longo da idade. Não é dado clínico.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="fotos" id="fotos" data-r>
+        <div class="f f3"><img src="assets/glaycon-consultorio.webp" alt="Dr. Glaycon Michels no consultório" loading="lazy" width="1000" height="1501"></div>
+        <div class="f f1" data-tilt><img src="assets/glaycon-retrato.webp" alt="Retrato do Dr. Glaycon Michels" loading="lazy" width="1000" height="1501"></div>
+        <div class="f f2"><img src="assets/glaycon-palestra.webp" alt="Dr. Glaycon Michels em palestra" loading="lazy" width="1000" height="1501"></div>
+        <div class="tarja vidro"><b>Dr. Glaycon Michels</b><span>Médico do esporte · Doutor pela Universidade de Córdoba</span></div>
+      </div>
+      <div>
+        <p class="rot" data-r>Quem conduz</p>
+        <h2 data-r style="--d:.1s;margin-top:18px">Trinta anos de clínica <span class="tg-n">por trás de cada aula.</span></h2>
+        <div class="bio">
+          <p data-r style="--d:.15s">O Dr. Glaycon Michels construiu a carreira entre consultório, sala de aula e pesquisa. Doutor pela Universidade de Córdoba, na Espanha, é referência em medicina do esporte e em educação médica.</p>
+          <p data-r style="--d:.22s">No Edge 40+ ele transforma essa trajetória numa formação que valoriza ciência, experiência e aplicação. Você aprende com quem já atendeu o paciente que vai chegar ao seu consultório.</p>
+        </div>
+        <div class="numeros">
+          <div class="n vidro" data-r data-luz><div class="v">+<span data-count="70">70</span><small>mil</small></div><div class="t">atendimentos</div></div>
+          <div class="n vidro" data-r data-luz style="--d:.08s"><div class="v">+<span data-count="1000" data-fmt="milhar">1.000</span></div><div class="t">alunos formados</div></div>
+          <div class="n vidro" data-r data-luz style="--d:.16s"><div class="v">~<span data-count="30">30</span><small>anos</small></div><div class="t">de experiência clínica</div></div>
+          <div class="n vidro" data-r data-luz style="--d:.24s"><div class="v" style="font-size:clamp(24px,2.4vw,30px);font-weight:300;line-height:1.15">Doutorado</div><div class="t">Universidade de Córdoba, Espanha</div></div>
+        </div>
+        <div class="citacao vidro" data-r>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M10 7H6a3 3 0 0 0-3 3v4h4v-1H5v-3a1 1 0 0 1 1-1h3zM21 7h-4a3 3 0 0 0-3 3v4h4v-1h-2v-3a1 1 0 0 1 1-1h3z" opacity=".9"/><path d="M3 14h6v5H3zM14 14h6v5h-6z"/></svg>
+          <p>Trinta anos de prática clínica ensinam que compreender o paciente exige olhar além de um exame ou de uma prescrição.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INVESTIMENTO ========== -->
+<section class="sec invest" id="investimento">
+  <canvas class="fundo-aneis" id="cvAneisInv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="rot" data-r>Condição da turma 2027</p>
+        <h2 class="tg" data-r style="--d:.1s;margin-top:18px">Seu lugar na turma 2027.</h2>
+        <p class="de-por" data-r style="--d:.15s">De <s id="risco">R$ 48.000</s> por</p>
+        <p class="preco" data-r style="--d:.2s" aria-label="R$ 35.000">R$ <span id="preco">35.000</span></p>
+        <div class="chips" data-r style="--d:.3s">
+          <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Cartão de crédito ou Pix</span>
+          <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 7 dias</span>
+          <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/></svg>Vagas limitadas por turma</span>
+        </div>
+        <p class="lead" data-r style="--d:.35s;margin-top:28px;font-size:16px">A matrícula acontece depois de uma conversa com a equipe. Assim a turma fica só com quem tem o perfil, e os hot seats rendem para todos.</p>
+      </div>
+      <div class="comparativo vidro" data-r style="--d:.15s" id="comparativo">
+        <p class="rot">Comparativo</p>
+        <span class="lab">Valor da mentoria</span>
+        <div class="trilho cheio"><span class="enche" style="--w:100%">R$ 48.000</span></div>
+        <span class="lab">Condição da turma 2027</span>
+        <div class="trilho novo"><span class="enche" id="barraNova" style="--w:73%">R$ 35.000</span></div>
+        <p class="diferenca">Diferença de R$ <span id="dif">13.000</span></p>
+        <div class="inclui">
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>24 aulas ao vivo</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Hot seats quinzenais</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>12 meses de acesso</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Comunidade de médicos</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Certificado e PDFs</span>
+          <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Desconto com fornecedores</span>
+        </div>
+        <a class="btn btn-luz" data-mag href="aplicacao.html">Garantir minha vaga <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="etapas">
+      <div class="etapa vidro atual" data-r><div class="topo-e"><span class="bola">01</span><span class="fio"></span></div><h3>Aplicação</h3><p>Oito perguntas rápidas sobre sua atuação e seus objetivos. No fim, você já vê se a turma combina com você.</p></div>
+      <div class="etapa vidro" data-r style="--d:.1s"><div class="topo-e"><span class="bola">02</span><span class="fio"></span></div><h3>Conversa com a equipe</h3><p>Você fala direto com a nossa equipe pelo WhatsApp e agenda uma call para tirar todas as dúvidas.</p></div>
+      <div class="etapa vidro" data-r style="--d:.2s"><div class="topo-e"><span class="bola">03</span></div><h3>Matrícula na turma 2027</h3><p>Com o perfil confirmado, você garante a condição de R$ 35.000 e começa em 21 de janeiro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DÚVIDAS ========== -->
+<section class="sec faq" id="duvidas">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="rot" data-r>Dúvidas frequentes</p>
+        <h2 class="h2 tg" data-r style="--d:.1s;margin-top:18px">Antes de aplicar.</h2>
+        <p class="lead" data-r style="--d:.2s;margin-top:20px">Se a sua dúvida não estiver aqui, a equipe responde na conversa depois da aplicação.</p>
+        <div data-r style="--d:.3s;margin-top:30px"><a class="btn btn-luz" data-mag href="aplicacao.html">Fazer minha aplicação <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="perguntas" id="perguntas">
+        <details class="perg" data-r open><summary>Preciso ser médico para participar?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">Sim. A formação é exclusiva para médicos com registro ativo no CRM. É essa condição que permite discutir prescrição, conduta e casos reais com a profundidade que o tema pede.</div></details>
+        <details class="perg" data-r><summary>Preciso ter uma especialidade específica?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">Não. A turma reúne nutrólogos, médicos do esporte, médicos de medicina integrativa e quem está em transição de especialidade. O que une todos é o interesse em cuidar do paciente 40+ no consultório.</div></details>
+        <details class="perg" data-r><summary>E se eu não puder assistir às aulas ao vivo?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">Todas as aulas ficam gravadas na área de membros. Ainda assim, o ao vivo e os hot seats são onde a formação mais rende, porque é ali que você leva os seus casos.</div></details>
+        <details class="perg" data-r><summary>Quando começa e por quanto tempo tenho acesso?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">As aulas ao vivo vão de 21/01/2027 a 01/07/2027. O acesso à área de membros e ao grupo de médicos fica aberto por 12 meses.</div></details>
+        <details class="perg" data-r><summary>Como funciona o pagamento?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">A condição da turma 2027 é de R$ 35.000, no cartão de crédito ou no Pix. A equipe apresenta as opções de parcelamento na conversa.</div></details>
+        <details class="perg" data-r><summary>Tem garantia?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">Sim, 7 dias de garantia a partir da matrícula.</div></details>
+        <details class="perg" data-r><summary>Vou sair com um protocolo pronto?<span class="mais"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="resp">Você sai com raciocínio clínico e com um modelo de acompanhamento para o paciente 40+, o Programa 40+. Cada paciente tem uma história, e a conduta precisa acompanhar essa complexidade.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MANIFESTO ========== -->
+<section class="manifesto" id="manifesto">
+  <canvas class="bg" id="cvHorizonte" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="rot" data-r>Manifesto</p>
+    <p class="frase" id="frase">O tempo passa. O conhecimento transforma a maneira como vivemos cada etapa dele.</p>
+    <p class="apoio" data-r>Acreditamos numa medicina que estuda antes de concluir, compreende antes de intervir e acompanha cada pessoa ao longo do tempo.</p>
+    <div class="ctas" data-r>
+      <a class="btn btn-luz" data-mag href="aplicacao.html"><span class="btn-ico"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>Agendar minha conversa</a>
+      <p class="cta-nota"><i></i>Turma 2027 · início em 21/01</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img src="assets/logo-negativa.svg" alt="Edge 40+" width="117" height="28"><span class="slogan">A ciência de cuidar do tempo.</span></div>
+    <span class="m">Dr. Glaycon Michels · 2027 · edge40mais.com.br</span>
+  </div>
+</footer>
+
+<div class="flutua" id="flutua"><a class="btn btn-luz" href="aplicacao.html">Agendar minha conversa <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+
+<script>/* <texturas> */
+/* Texturas Edge 40+ desenhadas em canvas: cápsulas de vidro (noite), anéis de luz (dia) e horizonte.
+   Fonte única: publicar/embutir-texturas.py copia este arquivo para dentro de index.html e aplicacao.html. */
+window.Textura = (function(){
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fino = matchMedia('(pointer:fine)').matches;
+  let grao = null;
+  function ruido(){
+    if(grao) return grao;
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const x = c.getContext('2d'), d = x.createImageData(180,180);
+    for(let i=0;i<d.data.length;i+=4){ const v = 110 + Math.random()*145; d.data[i]=d.data[i+1]=d.data[i+2]=v; d.data[i+3]=255; }
+    x.putImageData(d,0,0); grao = c; return c;
+  }
+  function rr(ctx,x,y,w,h,r){ r=Math.max(0,Math.min(r,h/2,w/2)); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+  /* Liga um canvas a uma função de desenho: nitidez pela densidade da tela, pausa fora da tela. */
+  function monta(cv, cena, opts={}){
+    const ctx = cv.getContext('2d');
+    const st = { o:opts, W:0, H:0, dpr:1, px:0, py:0, tx:0, ty:0, p:0, tp:0, t:0, cache:{} };
+    let vis = true, raf = 0; const t0 = performance.now();
+    function size(){
+      st.dpr = Math.min(window.devicePixelRatio||1, 2);
+      const r = cv.getBoundingClientRect(); st.W = Math.max(1,r.width); st.H = Math.max(1,r.height);
+      cv.width = Math.round(st.W*st.dpr); cv.height = Math.round(st.H*st.dpr);
+      ctx.setTransform(st.dpr,0,0,st.dpr,0,0); st.cache = {};
+      if(!raf) quadro(performance.now());
+    }
+    function quadro(now){
+      st.t = Math.max(0,(now-t0)/1000); /* o 1º quadro do rAF pode vir antes de t0 */
+      st.px += (st.tx-st.px)*.06; st.py += (st.ty-st.py)*.06; st.p += (st.tp-st.p)*.08;
+      ctx.setTransform(st.dpr,0,0,st.dpr,0,0);
+      ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+      ctx.clearRect(0,0,st.W,st.H);
+      cena(ctx, st);
+      if(opts.grao!==0){ /* grão fino só sobre o que foi pintado: tira o degrau dos gradientes */
+        ctx.globalCompositeOperation='source-atop'; ctx.globalAlpha = opts.grao || .045;
+        ctx.fillStyle = ctx.createPattern(ruido(),'repeat'); ctx.fillRect(0,0,st.W,st.H);
+        ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+      }
+    }
+    function loop(now){ quadro(now); raf = (vis && !reduz) ? requestAnimationFrame(loop) : 0; }
+    if('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else addEventListener('resize', size);
+    new IntersectionObserver(es=>{ vis = es[0].isIntersecting; if(vis && !raf && !reduz) raf = requestAnimationFrame(loop); }).observe(cv);
+    size(); if(!reduz) raf = requestAnimationFrame(loop);
+    if(opts.seguePonteiro && fino && !reduz){
+      (opts.alvo||cv).addEventListener('pointermove', e=>{ const r=cv.getBoundingClientRect(); st.tx=(e.clientX-r.left)/r.width-.5; st.ty=(e.clientY-r.top)/r.height-.5; });
+      (opts.alvo||cv).addEventListener('pointerleave', ()=>{ st.tx=0; st.ty=0; });
+    }
+    if(reduz) st.p = st.tp = 1;
+    return st;
+  }
+
+  /* ---------- noite: cápsulas de vidro com luz no contorno ---------- */
+  const ANG = -38*Math.PI/180;
+  function spriteCapsula(L,T,dpr){
+    const pad = T*.9, cos=Math.abs(Math.cos(ANG)), sin=Math.abs(Math.sin(ANG));
+    const w = L*cos + T*sin + pad*2, h = L*sin + T*cos + pad*2;
+    const c = document.createElement('canvas'); c.width=Math.ceil(w*dpr); c.height=Math.ceil(h*dpr);
+    const x = c.getContext('2d'); x.scale(dpr,dpr); x.translate(w/2,h/2); x.rotate(ANG);
+    const r = T/2;
+    /* halo atrás do vidro */
+    x.save(); x.shadowColor='rgba(78,150,156,.55)'; x.shadowBlur=T*.7;
+    rr(x,-L/2,-T/2,L,T,r); x.fillStyle='rgba(2,59,66,.55)'; x.fill(); x.restore();
+    /* corpo do vidro: claro no alto, fundo escuro */
+    rr(x,-L/2,-T/2,L,T,r);
+    let f = x.createLinearGradient(0,-T/2,0,T/2);
+    f.addColorStop(0,'rgba(116,182,188,.38)'); f.addColorStop(.28,'rgba(39,119,125,.30)'); f.addColorStop(.7,'rgba(1,69,76,.42)'); f.addColorStop(1,'rgba(1,38,43,.62)');
+    x.fillStyle=f; x.fill();
+    /* esmaece na ponta de baixo, como a cápsula cortada pela borda */
+    x.save(); x.globalCompositeOperation='destination-out';
+    let fade = x.createLinearGradient(-L/2,0,L/2,0); fade.addColorStop(0,'rgba(0,0,0,.85)'); fade.addColorStop(.35,'rgba(0,0,0,0)');
+    x.fillStyle=fade; x.fillRect(-L/2-5,-T,L+10,T*2); x.restore();
+    /* reflexo branco no topo */
+    x.save(); rr(x,-L/2,-T/2,L,T,r); x.clip();
+    let hg = x.createLinearGradient(0,-T/2,0,-T/2+T*.45); hg.addColorStop(0,'rgba(238,245,247,.20)'); hg.addColorStop(1,'rgba(238,245,247,0)');
+    x.fillStyle=hg; x.fillRect(-L/2,-T/2,L,T*.45); x.restore();
+    /* fio de luz no contorno */
+    let sg = x.createLinearGradient(-L/2,0,L/2,0);
+    sg.addColorStop(0,'rgba(196,229,233,0)'); sg.addColorStop(.3,'rgba(196,229,233,.35)'); sg.addColorStop(.75,'rgba(196,229,233,.75)'); sg.addColorStop(1,'rgba(196,229,233,.55)');
+    rr(x,-L/2+.75,-T/2+.75,L-1.5,T-1.5,r-.75); x.lineWidth=1.5; x.strokeStyle=sg; x.stroke();
+    const ins = Math.max(6, T*.08);
+    rr(x,-L/2+ins,-T/2+ins,L-ins*2,T-ins*2,r-ins); x.lineWidth=1; x.strokeStyle='rgba(155,213,219,.13)'; x.stroke();
+    return {c, w, h};
+  }
+  const CAPS = [
+    {x:.80, y:.10, L:1250, T:150, dep:.55, ph:0.0, v:.07},
+    {x:.90, y:.48, L:1550, T:200, dep:1.0, ph:2.1, v:.055},
+    {x:.70, y:.92, L:1250, T:140, dep:.8,  ph:4.2, v:.065},
+    {x:1.08,y:.78, L:900,  T:110, dep:.4,  ph:1.3, v:.08}
+  ];
+  function capsulas(ctx, st){
+    const {W,H} = st, s = Math.max(W*.9, H*1.25)/1400;
+    if(!st.cache.fundo){
+      const c=document.createElement('canvas'); c.width=Math.ceil(W*st.dpr); c.height=Math.ceil(H*st.dpr);
+      const x=c.getContext('2d'); x.scale(st.dpr,st.dpr);
+      let g=x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#011F24'); g.addColorStop(.5,'#012F35'); g.addColorStop(1,'#023B42');
+      x.fillStyle=g; x.fillRect(0,0,W,H); st.cache.fundo=c;
+      st.cache.sp = CAPS.map(k=>spriteCapsula(k.L*s,k.T*s,st.dpr));
+    }
+    ctx.drawImage(st.cache.fundo,0,0,W,H);
+    /* aurora que respira e segue o cursor */
+    const gx = W*(.70+st.px*.12), gy = H*(.40+st.py*.12), gr = Math.max(W,H)*(.55+.04*Math.sin(st.t*.5));
+    let rg = ctx.createRadialGradient(gx,gy,0,gx,gy,gr);
+    rg.addColorStop(0,'rgba(78,150,156,.42)'); rg.addColorStop(.35,'rgba(39,119,125,.18)'); rg.addColorStop(1,'rgba(2,59,66,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    CAPS.forEach((k,i)=>{
+      const sp = st.cache.sp[i];
+      const cx = W*k.x + st.px*50*k.dep + Math.sin(st.t*.18+k.ph)*14*s;
+      const cy = H*k.y + st.py*36*k.dep + Math.cos(st.t*.15+k.ph)*12*s;
+      ctx.drawImage(sp.c, cx-sp.w/2, cy-sp.h/2, sp.w, sp.h);
+      /* luz correndo pelo contorno de cima */
+      const L=k.L*s, T=k.T*s, ciclo = ((st.t*k.v + k.ph*.23) % 1.5) - .25;
+      if(ciclo < -.1 || ciclo > 1.1) return;
+      const sx = -L/2 + ciclo*L, len = 150*s + 60;
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(ANG);
+      let lg = ctx.createLinearGradient(sx-len,0,sx+len,0);
+      lg.addColorStop(0,'rgba(238,245,247,0)'); lg.addColorStop(.5,'rgba(238,245,247,.95)'); lg.addColorStop(1,'rgba(238,245,247,0)');
+      ctx.beginPath(); ctx.moveTo(Math.max(-L/2+T/2,sx-len),-T/2+.75); ctx.lineTo(Math.min(L/2-T/2,sx+len),-T/2+.75);
+      ctx.lineCap='round'; ctx.lineWidth=2; ctx.strokeStyle=lg; ctx.shadowColor='rgba(155,213,219,.9)'; ctx.shadowBlur=12; ctx.stroke();
+      ctx.restore();
+    });
+    /* poeira de luz */
+    if(!st.cache.pts){ st.cache.pts = Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.3,v:.004+Math.random()*.012,f:Math.random()*6})); }
+    st.cache.pts.forEach(p=>{
+      const y = (p.y - st.t*p.v) % 1, yy = (y<0?y+1:y)*H, xx = p.x*W + Math.sin(st.t*.3+p.f)*8;
+      ctx.globalAlpha = .25 + .35*Math.sin(st.t*.8+p.f)**2;
+      ctx.fillStyle='#C4E5E9'; ctx.beginPath(); ctx.arc(xx,yy,p.r,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+
+  /* ---------- dia: anéis de luz saindo do canto ---------- */
+  function aneis(o){ return function(ctx, st){
+    const {W,H} = st, cx = W*o.cx, cy = H*o.cy, R = Math.hypot(W,H)*(o.alcance||.85), s = Math.min(1.2, Math.max(.6, W/900));
+    let rg = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+    rg.addColorStop(0,'rgba(78,150,156,.75)'); rg.addColorStop(.18,'rgba(116,182,188,.55)'); rg.addColorStop(.42,'rgba(155,213,219,.32)'); rg.addColorStop(.75,'rgba(196,229,233,.10)'); rg.addColorStop(1,'rgba(238,245,247,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+    const gap = 46*s, fase = (st.t*9) % gap;
+    for(let r = fase; r < R; r += gap){
+      const a = Math.max(0, 1 - r/R);
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.lineWidth = 10*s; ctx.strokeStyle = `rgba(238,245,247,${.16*a})`; ctx.stroke();
+      ctx.lineWidth = 1.4; ctx.strokeStyle = `rgba(255,255,255,${.75*a*a})`; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,r+5*s,0,Math.PI*2);
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(39,119,125,${.22*a})`; ctx.stroke();
+    }
+  }; }
+
+  /* ---------- horizonte: a curva da Terra com a luz viva na borda ---------- */
+  function horizonte(ctx, st){
+    const {W,H} = st, o = st.o;
+    if(!o.semFundo){
+      let g = ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#01181C'); g.addColorStop(.6,'#012A30'); g.addColorStop(1,'#023B42');
+      ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    }
+    const sobe = o.sobe ?? .10, base = o.base ?? .80;
+    const R = Math.max(W*1.15, 900), cx = W/2, topo = H*(base - sobe*st.p), cy = topo + R;
+    const acende = o.semFundo ? st.p : 1;          /* o brilho só aparece conforme a rolagem */
+    const resp = .85 + .15*Math.sin(st.t*.7);
+    /* luz que nasce atrás do número */
+    if(o.semFundo && acende > .01){
+      let sol = ctx.createRadialGradient(cx,topo,0,cx,topo,Math.max(W*.5,340));
+      sol.addColorStop(0,`rgba(155,213,219,${.30*acende})`); sol.addColorStop(.4,`rgba(78,150,156,${.14*acende})`); sol.addColorStop(1,'rgba(2,59,66,0)');
+      ctx.fillStyle=sol; ctx.fillRect(0,0,W,H);
+    }
+    /* atmosfera: um brilho largo por toda a curva */
+    if(acende > .01){
+      let at = ctx.createRadialGradient(cx,cy,R*.99,cx,cy,R + Math.max(H*.9, 260));
+      at.addColorStop(0,`rgba(155,213,219,${.55*acende*resp})`); at.addColorStop(.06,`rgba(116,182,188,${.42*acende*resp})`);
+      at.addColorStop(.25,`rgba(39,119,125,${.20*acende})`); at.addColorStop(.6,`rgba(2,59,66,${.06*acende})`); at.addColorStop(1,'rgba(2,59,66,0)');
+      ctx.fillStyle=at; ctx.fillRect(0,0,W,H);
+    }
+    /* o planeta */
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
+    let pl = ctx.createLinearGradient(0,topo,0,H); pl.addColorStop(0,'#012228'); pl.addColorStop(1,'#010F12');
+    ctx.fillStyle=pl; ctx.fill();
+    const arco = ()=>{ ctx.beginPath(); ctx.arc(cx,cy,R,Math.PI*1.05,Math.PI*1.95); };
+    /* fio de luz base, esmaecendo nas pontas */
+    let rim = ctx.createLinearGradient(0,0,W,0);
+    rim.addColorStop(0,'rgba(196,229,233,.05)'); rim.addColorStop(.5,`rgba(196,229,233,${.45+.4*acende})`); rim.addColorStop(1,'rgba(196,229,233,.05)');
+    ctx.save(); arco(); ctx.lineWidth=1.6; ctx.strokeStyle=rim; ctx.shadowColor='rgba(155,213,219,.9)'; ctx.shadowBlur=10+12*acende; ctx.stroke(); ctx.restore();
+    /* luz viva: dois brilhos que correm pela borda, da esquerda para a direita */
+    [0, .62].forEach(k=>{
+      const u = ((st.t*.075 + k) % 1.4) - .2, px = u*W, larg = Math.max(W*.28, 180);
+      let g = ctx.createLinearGradient(px-larg,0,px+larg,0);
+      g.addColorStop(0,'rgba(238,245,247,0)'); g.addColorStop(.5,`rgba(255,255,255,${.65+.35*acende})`); g.addColorStop(1,'rgba(238,245,247,0)');
+      ctx.save(); arco(); ctx.lineWidth=2.6; ctx.strokeStyle=g; ctx.shadowColor='rgba(196,229,233,1)'; ctx.shadowBlur=26; ctx.stroke(); ctx.restore();
+      /* halo do brilho, largo, por cima da curva */
+      const ang = Math.PI*1.5 + Math.asin(Math.max(-1,Math.min(1,(px-cx)/R)));
+      const hx = cx + Math.cos(ang)*R, hy = cy + Math.sin(ang)*R;
+      let hl = ctx.createRadialGradient(hx,hy,0,hx,hy,larg*.9);
+      hl.addColorStop(0,`rgba(196,229,233,${.22*(.35+.65*acende)})`); hl.addColorStop(1,'rgba(196,229,233,0)');
+      ctx.fillStyle=hl; ctx.fillRect(0,0,W,H);
+    });
+  }
+
+  return { monta, capsulas, aneis, horizonte, reduz };
+})();
+/* </texturas> */</script>
+<script>
+(function(){
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+if(!reduz) root.classList.add('motion');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+
+/* ---- reveal ---- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+$$('[data-r]').forEach(el=>io.observe(el));
+setTimeout(()=>$$('[data-r]').forEach(el=>el.classList.add('on')),5000);
+
+/* ---- contadores ---- */
+function conta(el){
+  const alvo = +el.dataset.count, mil = el.dataset.fmt==='milhar';
+  if(reduz){ return; }
+  const t0 = performance.now(), dur = 1600 + Math.min(alvo,100)*6;
+  (function f(t){ const p = clamp((t-t0)/dur,0,1), e = 1-Math.pow(1-p,4), v = alvo*e;
+    el.textContent = mil ? fmt(v) : Math.round(v); if(p<1) requestAnimationFrame(f); })(t0);
+}
+const ioC = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ conta(e.target); ioC.unobserve(e.target);} }),{threshold:.6});
+$$('[data-count]').forEach(el=>ioC.observe(el));
+
+/* ---- nav, barra de luz, CTA flutuante, link ativo ---- */
+const nav = $('#nav'), barra = $('#barraLuz'), flutua = $('#flutua'), hero = $('#hero');
+const secoes = ['para-quem','programa','mentor','investimento','duvidas'].map(id=>document.getElementById(id));
+const links = $$('.nav ul a');
+let ticking=false;
+function onScroll(){
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  barra.style.transform = `scaleX(${h>0?y/h:0})`;
+  nav.classList.toggle('solida', y > 40);
+  const fim = $('#manifesto').getBoundingClientRect().top < innerHeight*.6;
+  flutua.classList.toggle('on', y > hero.offsetHeight*.7 && !fim);
+  let at = null; secoes.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*.4) at=i; });
+  links.forEach((a,i)=>a.classList.toggle('ativo', i===at));
+  cenas.forEach(f=>f());
+  ticking=false;
+}
+addEventListener('scroll',()=>{ if(!ticking){ ticking=true; requestAnimationFrame(onScroll);} },{passive:true});
+addEventListener('resize',()=>requestAnimationFrame(onScroll));
+const menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click',()=>{ const a = nav.classList.toggle('aberta'); menuBtn.setAttribute('aria-expanded',a); });
+$$('.nav ul a').forEach(a=>a.addEventListener('click',()=>{ nav.classList.remove('aberta'); menuBtn.setAttribute('aria-expanded',false); }));
+
+/* progresso de uma seção na tela: 0 quando o topo entra, 1 quando sai */
+const prog = (el, ini=1, fim=0) => { const r = el.getBoundingClientRect(); return clamp((innerHeight*ini - r.top)/(r.height + innerHeight*(ini-fim)),0,1); };
+const cenas = [];
+
+/* ---- capa: luz que segue o cursor + parallax ---- */
+if(!reduz && matchMedia('(pointer:fine)').matches){
+  const luz = $('.hero-luz');
+  hero.addEventListener('pointermove',e=>{
+    const r = hero.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    hero.style.setProperty('--px',(x-.5).toFixed(3)); hero.style.setProperty('--py',(y-.5).toFixed(3));
+    luz.style.setProperty('--lx', (x*100)+'%'); luz.style.setProperty('--ly',(y*100)+'%');
+  });
+  hero.addEventListener('pointerleave',()=>{ hero.style.setProperty('--px',0); hero.style.setProperty('--py',0); });
+}
+
+/* ---- botões magnéticos ---- */
+if(!reduz && matchMedia('(pointer:fine)').matches){
+  $$('[data-mag]').forEach(b=>{
+    b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect(); b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.18)+'px'); b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.3)+'px'); });
+    b.addEventListener('pointerleave',()=>{ b.style.setProperty('--mx','0px'); b.style.setProperty('--my','0px'); });
+  });
+  /* luz que segue o cursor nos cartões de vidro */
+  $$('.vidro').forEach(c=>c.addEventListener('pointermove',e=>{ const r=c.getBoundingClientRect(); c.style.setProperty('--x',(e.clientX-r.left)+'px'); c.style.setProperty('--y',(e.clientY-r.top)+'px'); }));
+  /* inclinação 3D */
+  $$('[data-tilt]').forEach(c=>{
+    c.addEventListener('pointermove',e=>{ const r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateZ(0)`; });
+    c.addEventListener('pointerleave',()=>{ c.style.transform=''; });
+  });
+}
+
+/* ---- faixa: duplica para loop contínuo ---- */
+const faixa = $('#faixa'); faixa.innerHTML += faixa.innerHTML;
+
+/* ---- texturas em canvas ---- */
+const T = window.Textura;
+T.monta($('#cvHero'), T.capsulas, {seguePonteiro:true, alvo:hero});
+T.monta($('#cvAneisProg'), T.aneis({cx:1.0, cy:.12, alcance:.9}));
+T.monta($('#cvAneisInv'), T.aneis({cx:.98, cy:.2, alcance:.85}));
+const stHoriz = T.monta($('#cvHorizonte'), T.horizonte);
+cenas.push(()=>{ stHoriz.tp = prog($('#manifesto'),1,.2); });
+
+/* ---- 40+: a idade sobe até 40, o + acende e o horizonte se ilumina ---- */
+(function(){
+  const box=$('#horizonte'), num=$('#anoNum'), mais=$('#anoMais'), frase=$('.ano-frase');
+  const stV = T.monta($('#cvVirada'), T.horizonte, {semFundo:true, base:.70, sobe:0});
+  let ultimo = 40;
+  function pinta(p){
+    const idade = Math.round(30 + 10*clamp(p/.4,0,1));
+    if(idade!==ultimo){ num.textContent = idade; ultimo = idade; }
+    const m = clamp((p-.4)/.12,0,1), f = clamp((p-.5)/.12,0,1);
+    box.style.setProperty('--m', m.toFixed(3)); box.style.setProperty('--f', f.toFixed(3));
+    stV.tp = clamp(p/.65,0,1);
+  }
+  if(reduz){ pinta(1); return; }
+  pinta(0);
+  cenas.push(()=>pinta(clamp((prog(box,1,.15)-.05)/.6,0,1)));
+})();
+
+/* ---- a curva depois dos 40: desenha com a rolagem ---- */
+(function(){
+  const fig=$('#curva'), antes=$('#pAntes'), desce=$('#pDesce'), sobe=$('#pSobe'), ponto=$('#ponto'), clip=$('#clipRect');
+  const fimD=$('.fim-desce'), fimS=$('.fim-sobe');
+  const LA=antes.getTotalLength(), LD=desce.getTotalLength(), LS=sobe.getTotalLength();
+  antes.style.strokeDasharray=LA; sobe.style.strokeDasharray=LS;
+  const desceDash = '2 9';
+  function pinta(p){
+    const a=clamp(p/.25,0,1), b=clamp((p-.25)/.6,0,1), e=b<.5?2*b*b:1-Math.pow(-2*b+2,2)/2;
+    antes.style.strokeDashoffset = LA*(1-a);
+    sobe.style.strokeDashoffset = LS*(1-e);
+    /* a linha que desce aparece por baixo, apagada */
+    desce.style.opacity = (.25 + .75*e).toFixed(2);
+    desce.style.strokeDasharray = e>0 ? desceDash : '0 9999';
+    desce.style.clipPath = `inset(0 ${(100*(1-e)).toFixed(1)}% 0 0)`;
+    clip.setAttribute('width', (660*e).toFixed(1));
+    const pt = b>0 ? sobe.getPointAtLength(LS*e) : antes.getPointAtLength(LA*a);
+    ponto.setAttribute('cx',pt.x.toFixed(1)); ponto.setAttribute('cy',pt.y.toFixed(1));
+    fimD.classList.toggle('on', e>.92); fimS.classList.toggle('on', e>.92);
+  }
+  if(reduz){ pinta(1); return; }
+  pinta(0);
+  cenas.push(()=>pinta(clamp((prog(fig,1,0)-.12)/.5,0,1)));
+})();
+
+/* ---- canvas: fragmentado -> integrado ---- */
+(function(){
+  const cv = $('#canvasIntegra'), ctx = cv.getContext('2d'), legS=$('#legSolto'), legI=$('#legInteg');
+  let W,H,dpr, pts=[], alvo=0, atual=0;
+  const N = 7;
+  function setup(){
+    dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const sementes=[[.12,.25],[.3,.7],[.22,.48],[.42,.2],[.08,.78],[.38,.45],[.18,.9],[.46,.82],[.05,.5],[.33,.12],[.27,.32],[.44,.62]];
+    pts = sementes.map((s,i)=>({sx:s[0]*W*.95, sy:s[1]*H*.9+H*.05, r: i<N ? 4.5 : 3, ring:i<N}));
+  }
+  function draw(t){
+    atual += (alvo-atual)*.08;
+    const p = atual, e = p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    ctx.clearRect(0,0,W,H);
+    const cx = W*.72, cy = H*.5, R = Math.min(W*.22,H*.38);
+    pts.forEach((pt,i)=>{
+      let tx,ty; if(pt.ring){ const a = -Math.PI/2 + i*2*Math.PI/N; tx = cx+Math.cos(a)*R; ty = cy+Math.sin(a)*R; } else { tx = cx; ty = cy; }
+      const wob = (1-e)*Math.sin(t/900+i)*4;
+      pt.x = pt.sx + (tx-pt.sx)*e + wob; pt.y = pt.sy + (ty-pt.sy)*e + wob*.6;
+    });
+    // raios do centro
+    ctx.lineWidth = 1.2;
+    pts.forEach(pt=>{ if(!pt.ring) return; ctx.strokeStyle = `rgba(39,119,125,${.55*e})`; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(pt.x,pt.y); ctx.stroke(); });
+    // aro
+    if(e>.02){ ctx.strokeStyle=`rgba(78,150,156,${.45*e})`; ctx.beginPath(); ctx.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*e); ctx.stroke(); }
+    // traços soltos (fragmentos)
+    ctx.strokeStyle = `rgba(72,72,73,${.35*(1-e)})`;
+    pts.forEach((pt,i)=>{ if(i%2) return; ctx.beginPath(); ctx.moveTo(pt.x+8,pt.y-6); ctx.lineTo(pt.x+18,pt.y-14); ctx.stroke(); });
+    // pontos
+    pts.forEach(pt=>{
+      const vis = pt.ring ? 1 : (1-e);
+      if(vis<=0.01) return;
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r+ (pt.ring?e*1.5:0),0,Math.PI*2);
+      ctx.fillStyle = pt.ring ? `rgba(39,119,125,${.35+.65*e})` : `rgba(120,135,137,${.5*vis})`;
+      if(pt.ring && e>.5){ ctx.shadowColor='rgba(78,150,156,.7)'; ctx.shadowBlur=12*e; }
+      ctx.fill(); ctx.shadowBlur=0;
+      if(!pt.ring || e<.3){ ctx.strokeStyle=`rgba(72,72,73,${.4*vis})`; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(pt.x,pt.y,pt.r+6,0,Math.PI*2); ctx.stroke(); }
+    });
+    // núcleo
+    if(e>.05){ const g = ctx.createRadialGradient(cx,cy,0,cx,cy,30*e); g.addColorStop(0,`rgba(155,213,219,${.6*e})`); g.addColorStop(1,'rgba(155,213,219,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,30*e,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#023B42'; ctx.beginPath(); ctx.arc(cx,cy,8*e,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='rgba(155,213,219,.9)'; ctx.lineWidth=2; ctx.stroke(); }
+    legS.classList.toggle('on',e<.5); legI.classList.toggle('on',e>=.5);
+    requestAnimationFrame(draw);
+  }
+  setup(); addEventListener('resize',setup);
+  cenas.push(()=>{ alvo = reduz ? 1 : clamp((prog(cv,1,0)-.15)/.45,0,1); });
+  if(reduz) alvo = atual = 1;
+  requestAnimationFrame(draw);
+})();
+
+/* ---- para quem: alavanca ---- */
+(function(){
+  const sim=$('#abaSim'), nao=$('#abaNao'), bolha=$('#bolha'), pS=$('#painelSim'), pN=$('#painelNao');
+  function sel(b){ [sim,nao].forEach(x=>x.setAttribute('aria-selected', x===b)); pS.hidden = b!==sim; pN.hidden = b!==nao;
+    bolha.style.width = b.offsetWidth+'px'; bolha.style.transform = `translateX(${b.offsetLeft-5}px)`; }
+  [sim,nao].forEach(b=>{ b.addEventListener('click',()=>sel(b)); b.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const o = b===sim?nao:sim; sel(o); o.focus(); } }); });
+  addEventListener('resize',()=>sel(sim.getAttribute('aria-selected')==='true'?sim:nao));
+  requestAnimationFrame(()=>sel(sim)); document.fonts && document.fonts.ready.then(()=>sel(sim.getAttribute('aria-selected')==='true'?sim:nao));
+})();
+
+/* ---- os 6 blocos ---- */
+(function(){
+  const B = [
+    {n:'Fundamentos', a:5, d:'A base de tudo: a fisiologia do envelhecimento e o eixo hormonal lidos com olhar clínico, para que cada decisão posterior tenha um porquê.', l:['Fisiologia hormonal do adulto 40+','Como ler exames além do valor de referência','Avaliação inicial do paciente que quer envelhecer bem']},
+    {n:'Composição corporal', a:5, d:'Músculo, gordura e osso medidos e acompanhados. A preservação muscular como meta clínica, e não como detalhe estético.', l:['Sarcopenia: diagnóstico e impacto clínico','Métodos de avaliação da composição corporal','Exercício e nutrição para preservar massa magra']},
+    {n:'O homem 40+', a:4, d:'O paciente masculino maduro, com indicação, segurança e acompanhamento das condutas hormonais.', l:['Terapia de reposição de testosterona no homem maduro','Indicações, riscos e monitorização','Casos clínicos do consultório']},
+    {n:'A mulher 40+', a:4, d:'Perimenopausa, menopausa e o que muda no metabolismo, no músculo e no osso da paciente 40+.', l:['Transição hormonal feminina','Conduta individualizada na menopausa','Saúde óssea, metabólica e muscular']},
+    {n:'Os mais mal prescritos', a:2, d:'As prescrições mais frequentes e mais erradas na área, discutidas com evidência para você revisar a própria prática.', l:['Onde a prescrição costuma errar','O que a evidência sustenta e o que não sustenta']},
+    {n:'Estilo de vida e consultório', a:4, d:'Sono, estresse, nutrição e exercício como alavancas de tratamento, e a estrutura do Programa 40+ para o seu consultório.', l:['Sono e estresse como alavancas clínicas','Estruturação do Programa 40+','Acompanhamento longitudinal do paciente']}
+  ];
+  const lista=$('#listaBlocos'), det=$('#detalhe'), anel=$('#anelSvg'), barras=$('#barras');
+  B.forEach((b,i)=>{
+    const bt=document.createElement('button'); bt.className='bloco-bt'; bt.setAttribute('role','tab'); bt.id='bloco'+i;
+    bt.innerHTML=`<span class="n">0${i+1}</span><span class="nome">${b.n}</span><span class="q">${b.a} aulas</span><span class="barra"><i></i></span>`;
+    lista.appendChild(bt);
+    const col=document.createElement('div'); col.innerHTML=`<i style="height:${18+b.a*16}%"></i><span>0${i+1}</span>`; barras.appendChild(col);
+  });
+  // anel de 24 pontos
+  const ns='http://www.w3.org/2000/svg'; let k=0; const dots=[];
+  B.forEach((b,bi)=>{ for(let j=0;j<b.a;j++,k++){ const a=-Math.PI/2+k*2*Math.PI/24; const c=document.createElementNS(ns,'circle'); c.setAttribute('cx',66+Math.cos(a)*56); c.setAttribute('cy',66+Math.sin(a)*56); c.setAttribute('r',4.2); c.dataset.b=bi; c.style.transition='fill .4s, r .4s, opacity .4s'; anel.appendChild(c); dots.push(c);} });
+  const bts=$$('.bloco-bt'), cols=[...barras.children];
+  let atual=0, timer=null, auto=true;
+  function mostra(i,deAuto){
+    atual=i; const b=B[i];
+    bts.forEach((x,j)=>{ x.setAttribute('aria-selected',j===i); x.classList.toggle('auto',deAuto&&j===i); x.tabIndex = j===i?0:-1; });
+    bts[i].querySelector('.barra i').style.animation='none'; void bts[i].offsetWidth; bts[i].querySelector('.barra i').style.animation='';
+    cols.forEach((c,j)=>c.classList.toggle('on',j===i));
+    dots.forEach(c=>{ const on=+c.dataset.b===i, antes=+c.dataset.b<i; c.setAttribute('fill', on?'#C4E5E9':antes?'rgba(155,213,219,.55)':'rgba(155,213,219,.18)'); c.setAttribute('r', on?5.4:4.2); });
+    det.classList.add('saindo');
+    setTimeout(()=>{
+      $('#dRot').textContent=`Bloco ${i+1} de 6`; $('#dTit').textContent=b.n; $('#dDesc').textContent=b.d;
+      $('#dLista').innerHTML=b.l.map(x=>`<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>${x}</li>`).join('');
+      animaNum($('#dAulas'), b.a);
+      det.classList.remove('saindo');
+    }, reduz?0:220);
+  }
+  function animaNum(el,v){ const de=+el.textContent||0; if(reduz){el.textContent=v;return;} const t0=performance.now(); (function f(t){ const p=clamp((t-t0)/450,0,1); el.textContent=Math.round(de+(v-de)*p); if(p<1) requestAnimationFrame(f); })(t0); }
+  function loop(){ clearInterval(timer); if(!auto||reduz) return; timer=setInterval(()=>mostra((atual+1)%6,true),6000); }
+  bts.forEach((bt,i)=>{
+    bt.addEventListener('click',()=>{ auto=false; clearInterval(timer); mostra(i,false); });
+    bt.addEventListener('mouseenter',()=>{ if(matchMedia('(pointer:fine)').matches){ auto=false; clearInterval(timer); mostra(i,false);} });
+    bt.addEventListener('keydown',e=>{ let j=null; if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(i+1)%6; if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(i+5)%6; if(j!==null){ e.preventDefault(); auto=false; clearInterval(timer); mostra(j,false); bts[j].focus(); } });
+  });
+  mostra(0,true);
+  const ioB=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) loop(); else clearInterval(timer); }),{threshold:.3});
+  ioB.observe(lista);
+})();
+
+/* ---- linha do tempo: 24 traços que acendem com a rolagem ---- */
+(function(){
+  const tr=$('#ltTracos'), ponto=$('#ltPonto'), cont=$('#ltContador'), lt=$('#linhaTempo');
+  for(let i=0;i<24;i++){ const t=document.createElement('i'); if(i%2===1) t.className='hs'; tr.appendChild(t); }
+  const ts=[...tr.children];
+  cenas.push(()=>{
+    const p = reduz?1:clamp((prog(lt,1,0)-.1)/.5,0,1), n=Math.max(1,Math.round(p*24));
+    ts.forEach((t,i)=>t.classList.toggle('on',i<n));
+    ponto.style.left = `calc(${((n-1)/23*100).toFixed(2)}% )`;
+    cont.textContent = `Aula ${n} de 24`;
+  });
+})();
+
+/* ---- medidor 6 + 6 ---- */
+(function(){
+  const m=$('#medidor'); for(let i=0;i<12;i++){ const t=document.createElement('i'); m.appendChild(t); }
+  const ts=[...m.children];
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ ts.forEach((t,i)=>setTimeout(()=>t.classList.toggle('on',i<6),reduz?0:i*90)); io2.disconnect(); } }),{threshold:.5});
+  io2.observe(m);
+  const pl=$('#pontosLuz'); const io3=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ pl.classList.add('on'); io3.disconnect(); } }),{threshold:.6}); io3.observe(pl);
+})();
+
+/* ---- fotos do mentor: parallax ---- */
+const fotos=$('#fotos');
+cenas.push(()=>{ if(reduz) return; fotos.style.setProperty('--par',(prog(fotos)-.5).toFixed(3)); });
+
+/* ---- investimento: 48.000 desce até 35.000 ---- */
+(function(){
+  const preco=$('#preco'), risco=$('#risco'), barra=$('#barraNova'), dif=$('#dif'), comp=$('#comparativo');
+  if(reduz) return;
+  let feito=false;
+  risco.style.setProperty('--risco',0);
+  const io4=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting||feito) return; feito=true; io4.disconnect();
+    preco.textContent='48.000'; barra.style.setProperty('--w','100%'); dif.textContent='0';
+    setTimeout(()=>{
+      risco.style.setProperty('--risco',1);
+      barra.style.setProperty('--w','73%');
+      const t0=performance.now();
+      (function f(t){ const p=clamp((t-t0)/1600,0,1), e=1-Math.pow(1-p,3), v=48000-13000*e;
+        preco.textContent=fmt(Math.round(v/100)*100); dif.textContent=fmt(Math.round((48000-v)/100)*100); if(p<1) requestAnimationFrame(f); })(t0);
+    },500);
+  }),{threshold:.45});
+  io4.observe(comp);
+})();
+
+/* ---- FAQ: abre um por vez ---- */
+$$('.perg').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) $$('.perg').forEach(o=>{ if(o!==d) o.open=false; }); }));
+
+/* ---- manifesto: palavras acendem com a rolagem ---- */
+(function(){
+  const fr=$('#frase'); const dest=['conhecimento','transforma','etapa'];
+  fr.innerHTML = fr.textContent.split(' ').map(w=>`<span class="w${dest.some(d=>w.toLowerCase().startsWith(d))?' dest':''}">${w}</span>`).join(' ');
+  const ws=[...fr.children];
+  cenas.push(()=>{ const p = reduz?1:clamp((prog(fr,.95,.2)-.05)/.55,0,1); const n=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<n)); });
+})();
+
+onScroll();
+})();
+</script>

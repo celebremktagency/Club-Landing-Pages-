@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aplicação · Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Josefin+Sans:wght@300;400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Formulário BANT da Excellence: uma pergunta por tela, mesmo papel preto e foil rosé da capa */
+:root{color-scheme:dark;--k:#111;--g:#1F1C1B;--r:#C8937B;--rl:#E7BBA5;--rd:#8E5A47;--p:#F4EDE7;--mut:#B9AEA8;--line:#2f2826}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--k);color:var(--p);font:300 16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--renda) 0 0/260px;opacity:.3;-webkit-mask:linear-gradient(90deg,#000,transparent 26%,transparent 74%,#000);mask:linear-gradient(90deg,#000,transparent 26%,transparent 74%,#000)}
+.frame{position:fixed;inset:clamp(10px,2vw,28px);border:1px solid color-mix(in srgb,var(--r) 35%,transparent);pointer-events:none}
+.orn{position:fixed;pointer-events:none;width:clamp(360px,48vw,760px);right:clamp(-380px,-18vw,-140px);bottom:clamp(-420px,-22vw,-180px);opacity:.32}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(clamp(26px,4vw,50px) + env(safe-area-inset-top,0px)) max(6vw,30px) 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--p);font:400 20px/1 "Tenor Sans",serif;letter-spacing:.06em}
+.brand svg{width:28px}
+.back{font:300 12px/1 "Josefin Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);text-decoration:none}
+.back:hover{color:var(--rl)}
+@media(max-width:480px){.back .long{display:none}}
+main{position:relative;max-width:720px;margin:0 auto;padding:clamp(36px,7vh,80px) max(6vw,30px) calc(80px + env(safe-area-inset-bottom,0px))}
+.sig{font:300 12px/1.6 "Josefin Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--r)}
+h1,h2{font-family:"Tenor Sans",serif;font-weight:400;margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12}
+h2{font-size:clamp(26px,3.6vw,36px);line-height:1.2}
+p{margin:0}
+.muted{color:var(--mut)}
+.progress{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.track{flex:1;height:2px;background:var(--line);position:relative}
+.track i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#a8705b,#ecc2ad);transition:width .35s}
+.count{font:300 12px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;color:var(--mut);white-space:nowrap}
+.step h2{margin-top:12px}
+.step .help{margin-top:12px;color:var(--mut)}
+.opts{display:grid;gap:12px;margin-top:30px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:16px;align-items:start;width:100%;text-align:left;padding:18px 20px;border-radius:2px;background:rgba(255,255,255,.015);border:1px solid var(--line);color:var(--p);font:300 16px/1.5 Poppins,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt::before{content:"";width:10px;height:10px;margin:7px 0 0 4px;transform:rotate(45deg);border:1px solid #7a6a63}
+.opt:hover{border-color:color-mix(in srgb,var(--r) 60%,transparent)}
+.opt:focus-visible{outline:2px solid var(--rl);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--r);background:color-mix(in srgb,var(--r) 10%,transparent)}
+.opt[aria-pressed=true]::before{background:var(--r);border-color:var(--r)}
+.opt small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+.fields{display:grid;gap:18px;margin-top:30px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:8px;font:300 12px/1.4 "Josefin Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+input,select{width:100%;min-height:52px;padding:12px 16px;background:#161312;border:1px solid #3a312d;color:var(--p);font:300 16px/1.4 Poppins,sans-serif;border-radius:0;letter-spacing:0;text-transform:none}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#C8937B 50%),linear-gradient(135deg,#C8937B 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus{outline:none;border-color:var(--r)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#d07a6a}
+.err{min-height:22px;margin-top:12px;color:#e39a8a;font-size:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 30px 0 34px;border:0;border-radius:2px;font:600 13.5px/1.3 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none;color:#22130e;cursor:pointer;background:linear-gradient(115deg,#a86f59 0%,#e8b9a2 22%,#f8dccd 34%,#d4a088 48%,#b67c65 64%,#ecc4af 82%,#b98069 100%);box-shadow:inset 0 1px 0 rgba(255,240,230,.75),inset 0 -2px 0 rgba(90,48,34,.35),0 0 0 1px rgba(255,220,200,.25),0 18px 40px -16px rgba(200,147,123,.8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,translate .2s}
+.btn::before{content:"";position:absolute;inset:-6px;border:1px solid rgba(200,147,123,.55);border-radius:2px;pointer-events:none;transition:inset .3s,border-color .3s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:shine 4.5s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes shine{0%,62%{background-position:160% 0}100%{background-position:-60% 0}}
+.btn .gem{width:13px;height:13px;flex:none;transform:rotate(45deg);background:#22130e;box-shadow:inset 0 0 0 3px #e9bca5;transition:transform .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,240,230,.8),inset 0 -2px 0 rgba(90,48,34,.35),0 0 0 1px rgba(255,220,200,.35),0 24px 50px -14px rgba(220,160,130,.95),0 0 40px rgba(200,147,123,.35)}
+.btn:hover::before{inset:-9px;border-color:rgba(237,193,170,.85)}
+.btn:hover .gem{transform:rotate(225deg)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--rl);outline-offset:12px}
+.btn:focus-visible,.link:focus-visible,.ghost:focus-visible{outline:2px solid var(--rl);outline-offset:10px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border:1px solid var(--r);border-radius:2px;font:600 13px/1.3 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--rl);background:rgba(200,147,123,.06);cursor:pointer;transition:transform .2s,background .2s}
+.ghost:hover{transform:translateY(-2px);background:rgba(200,147,123,.16)}
+.ghost:active{transform:translateY(1px)}
+.link{background:none;border:0;color:var(--mut);font:300 12px/1 "Josefin Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:12px 0}
+.link:hover{color:var(--rl)}
+.intro .mark{width:72px;margin-bottom:28px}
+.intro ul{list-style:none;padding:0;margin:28px 0 34px;display:grid;gap:12px;color:var(--mut)}
+.intro li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.intro li::before{content:"";width:8px;height:8px;margin-top:9px;transform:rotate(45deg);background:var(--r)}
+.result .mark{width:84px;margin-bottom:26px}
+.result .foil{background:linear-gradient(100deg,#9c6450,#e9bda6 30%,#c8937b 52%,#f1cdb9 70%,#a86f5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.summary{margin:28px 0;border-top:1px solid var(--line)}
+.summary div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.summary dt{color:var(--mut)}
+.summary dd{margin:0}
+.gaps{display:grid;gap:14px;margin:28px 0}
+.gap{padding:20px 22px;border:1px solid var(--line);border-left:2px solid var(--r);background:rgba(255,255,255,.015)}
+.gap .sig{font-size:11px}
+.gap p{margin-top:6px}
+.gap p b{font-weight:400;color:var(--p)}
+.gap .we{color:var(--mut);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.fine{margin-top:18px;font-size:13.5px;color:var(--mut)}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.actions .btn,.actions .ghost{width:100%}.summary div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c9b4"/><stop offset=".35" stop-color="#c8937b"/><stop offset=".62" stop-color="#e6b8a2"/><stop offset="1" stop-color="#8e5a47"/></linearGradient>
+ <symbol id="ex" viewBox="0 0 100 100"><path d="M50 1.6 98.4 50 50 98.4 1.6 50Z" fill="none" stroke="url(#rg)" stroke-width=".9"/><path fill="url(#rg)" fill-rule="evenodd" d="M50 7.5 92.5 50 50 92.5 7.5 50ZM50 16.5Q53.6 46.4 83.5 50 53.6 53.6 50 83.5 46.4 53.6 16.5 50 46.4 46.4 50 16.5ZM50 44.2 55.8 50 50 55.8 44.2 50Z"/></symbol>
+ <symbol id="big" viewBox="0 0 100 100"><path d="M50 1 99 50 50 99 1 50Z" fill="none" stroke="#C8937B" stroke-width=".6" opacity=".7"/><path fill="#3a2a24" fill-rule="evenodd" d="M50 7.5 92.5 50 50 92.5 7.5 50ZM50 16.5Q53.6 46.4 83.5 50 53.6 53.6 50 83.5 46.4 53.6 16.5 50 46.4 46.4 50 16.5ZM50 44.2 55.8 50 50 55.8 44.2 50Z"/></symbol>
+</defs></svg>
+<script>
+/* Texturas da Excellence geradas em vetor (sem imagens).
+   Renda: malha de losangos em fio duplo com picô, sobre tule, rosáceas e o símbolo com rosas.
+   Arabesco: folhagens rosé e volutas pretas em volta do símbolo, sobre pérola.
+   Cada função devolve um tile SVG que se repete sem emenda; o resultado vira
+   variáveis CSS: --renda, --renda-clara e --arabesco. Este arquivo é a fonte;
+   o mesmo código está colado dentro de index.html e aplicacao.html. */
+{
+ const leaf = (l, w) => `M0 0C${l*.28} ${-w} ${l*.72} ${-w} ${l} 0C${l*.72} ${w} ${l*.28} ${w} 0 0Z`;
+ const rot = (n, f, off = 0) => Array.from({length: n}, (_, i) => `<g transform="rotate(${off + i*360/n})">${f(i)}</g>`).join('');
+ const at = (pts, s) => pts.map(([x, y]) => `<g transform="translate(${x} ${y})">${s}</g>`).join('');
+
+ function renda(c) {
+  const T = 240, h = T/2;
+  const rail = (x1, y1, x2, y2) => {
+   const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy), nx = -dy/L*3, ny = dx/L*3;
+   let s = `<path d="M${x1+nx} ${y1+ny}L${x2+nx} ${y2+ny}M${x1-nx} ${y1-ny}L${x2-nx} ${y2-ny}" stroke="${c.line}" stroke-width=".9" fill="none"/>`;
+   const n = Math.round(L/10);
+   for (let i = 1; i < n; i++) { const t = i/n; s += `<circle cx="${(x1+dx*t+nx*2.2).toFixed(2)}" cy="${(y1+dy*t+ny*2.2).toFixed(2)}" r="1.4" fill="none" stroke="${c.line}" stroke-width=".6"/>`; }
+   return s;
+  };
+  const cross = rot(4, () => `<path d="${leaf(10,3.6)}" transform="translate(3 0)" fill="${c.fill}" stroke="${c.hi}" stroke-width=".7"/>`) + `<circle r="2.3" fill="${c.hi}"/>`;
+  const mandala =
+   rot(16, () => `<circle cx="25" r="4.2" fill="none" stroke="${c.line}" stroke-width=".7"/>`) +
+   `<circle r="21" fill="${c.bg}" stroke="${c.line}" stroke-width=".8"/>` +
+   rot(8, () => `<path d="${leaf(18,5.6)}" transform="translate(2 0)" fill="${c.fill}" stroke="${c.hi}" stroke-width=".7"/><path d="M4 0H17" stroke="${c.line}" stroke-width=".4"/>`) +
+   `<circle r="3.4" fill="none" stroke="${c.hi}" stroke-width=".8"/><circle r="1.2" fill="${c.hi}"/>` +
+   rot(8, () => `<path d="${leaf(24,6.5)}" transform="translate(31 0)" fill="${c.fill}" stroke="${c.line}" stroke-width=".8"/><path d="M33 0H52" stroke="${c.line}" stroke-width=".45"/>`) +
+   rot(8, () => `<path d="${leaf(13,4)}" transform="translate(32 0) rotate(-18)" fill="none" stroke="${c.line}" stroke-width=".7"/><path d="${leaf(13,4)}" transform="translate(32 0) rotate(18)" fill="none" stroke="${c.line}" stroke-width=".7"/>`, 22.5) +
+   rot(16, () => `<circle cx="62" r="1.3" fill="${c.line}"/>`, 11.25);
+  const rose = `<circle r="7.5" fill="${c.bg}" stroke="${c.line}" stroke-width=".8"/>` + rot(5, () => `<circle cx="4.6" r="3.4" fill="none" stroke="${c.line}" stroke-width=".6"/>`) + `<circle r="2.4" fill="none" stroke="${c.hi}" stroke-width=".7"/>`;
+  const symbol =
+   rot(4, () => `<path d="${leaf(30,5)}" transform="translate(38 0)" fill="${c.fill}" stroke="${c.line}" stroke-width=".8"/>`) +
+   rot(4, () => `<g transform="translate(42 0)"><path d="M0 0C6 -12 18 -14 22 -6" fill="none" stroke="${c.line}" stroke-width=".8"/><path d="${leaf(11,3.5)}" transform="translate(9 -10) rotate(-60)" fill="none" stroke="${c.line}" stroke-width=".6"/><path d="M0 0C6 12 18 14 22 6" fill="none" stroke="${c.line}" stroke-width=".8"/><path d="${leaf(11,3.5)}" transform="translate(9 10) rotate(60)" fill="none" stroke="${c.line}" stroke-width=".6"/></g>`, 45) +
+   rot(4, () => `<g transform="translate(36 0)">${rose}</g>`, 45) +
+   `<path d="M0 -36 36 0 0 36 -36 0Z" fill="${c.bg}" stroke="${c.line}" stroke-width=".9"/><path d="M0 -30 30 0 0 30 -30 0Z" fill="${c.fill}" stroke="${c.hi}" stroke-width=".8"/>` +
+   `<path d="M0 -22Q2.6 -2.6 22 0 2.6 2.6 0 22 -2.6 2.6 -22 0 -2.6 -2.6 0 -22Z" fill="${c.bg}" stroke="${c.hi}" stroke-width=".8"/><path d="M0 -4.5 4.5 0 0 4.5 -4.5 0Z" fill="${c.hi}"/>`;
+  const net = `<pattern id="tl" width="8" height="${(T/35).toFixed(4)}" patternUnits="userSpaceOnUse"><path d="M0 ${T/70} 2 0H6L8 ${T/70} 6 ${T/35}H2Z" fill="none" stroke="${c.net}" stroke-width=".55"/></pattern>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}"><defs>${net}</defs>` +
+   (c.bg === 'none' ? '' : `<rect width="${T}" height="${T}" fill="${c.bg}"/>`) + `<rect width="${T}" height="${T}" fill="url(#tl)"/>` +
+   rail(0, 0, T, T) + rail(T, 0, 0, T) +
+   at([[h, 0], [h, T]], mandala) + at([[0, h], [T, h]], symbol) +
+   at([[0, 0], [T, 0], [0, T], [T, T], [h, h]], cross) + `</svg>`;
+ }
+
+ function arabesco(c) {
+  const T = 320, h = T/2;
+  const scroll = `<path d="M7 9C21 12 33 25 29 40C26 51 13 52 13 42" fill="none" stroke="${c.ink}" stroke-width="5.5" stroke-linecap="round"/><circle cx="16" cy="40" r="5.4" fill="${c.ink}"/>`;
+  const cluster =
+   rot(4, () => `<g transform="scale(1.25)">${scroll}</g><g transform="scale(1.25 -1.25)">${scroll}</g>`) +
+   rot(4, () => `<path d="${leaf(64,15)}" transform="translate(8 0)" fill="url(#rg)"/><path d="M14 0H62" stroke="${c.vein}" stroke-width="1"/>`, 45) +
+   rot(8, () => `<path d="${leaf(34,9)}" transform="translate(30 0) rotate(34)" fill="url(#rg)" opacity=".9"/>`, 45 + 22.5) +
+   `<circle r="9" fill="url(#rg)"/><circle r="3.2" fill="${c.ink}"/>`;
+  const symbol =
+   `<path d="M0 -58 38 0 0 58 -38 0Z" fill="none" stroke="${c.ink}" stroke-width="5"/>` +
+   `<path d="M0 -49 31 0 0 49 -31 0Z" fill="${c.ground}"/><path d="M0 -45 28 0 0 45 -28 0Z" fill="url(#rg)"/>` +
+   `<path d="M0 -38Q4.5 -4.5 22 0 4.5 4.5 0 38 -4.5 4.5 -22 0 -4.5 -4.5 0 -38Z" fill="${c.ink}"/>` +
+   `<path d="M0 -12Q1.6 -1.6 8 0 1.6 1.6 0 12 -1.6 1.6 -8 0 -1.6 -1.6 0 -12Z" fill="${c.ground}"/>` +
+   rot(4, () => `<path d="M0 -66C26 -64 50 -40 58 -14" fill="none" stroke="url(#rg)" stroke-width="1.4"/>`);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${T}" height="${T}" viewBox="0 0 ${T} ${T}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eebfa6"/><stop offset=".55" stop-color="#c8937b"/><stop offset="1" stop-color="#a86b55"/></linearGradient></defs>` +
+   `<rect width="${T}" height="${T}" fill="${c.ground}"/>` +
+   at([[h, 0], [h, T], [0, h], [T, h]], cluster) + at([[h, h], [0, 0], [T, 0], [0, T], [T, T]], symbol) + `</svg>`;
+ }
+
+ const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+ const root = document.documentElement.style;
+ root.setProperty('--renda', uri(renda({bg: '#141010', line: '#C8937B', hi: '#E7BBA5', fill: 'rgba(200,147,123,.16)', net: '#2b2220'})));
+ root.setProperty('--renda-clara', uri(renda({bg: '#F4EDE7', line: '#D7AC97', hi: '#C8937B', fill: 'rgba(200,147,123,.12)', net: '#eaddd4'})));
+ root.setProperty('--arabesco', uri(arabesco({ground: '#F2E6DD', ink: '#151111', vein: '#f6e3d8'})));
+}
+</script>
+<div class="frame" aria-hidden="true"></div>
+<svg class="orn" viewBox="0 0 100 100" aria-hidden="true"><use href="#big"/></svg>
+
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg>EXCELLENCE</a>
+ <a class="back" href="index.html">Voltar<span class="long"> à página</span></a>
+</header>
+
+<main id="app" aria-live="polite">
+ <section class="intro">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg>
+  <p class="sig">Aplicação · Mentoria Excellence</p>
+  <h1 style="margin-top:14px">Vamos ver se a Excellence é o próximo passo para você.</h1>
+  <p class="muted" style="margin-top:16px">São 7 perguntas rápidas. No final, você vê na hora se o seu perfil está alinhado com o que entregamos e fala direto com a nossa equipe.</p>
+  <ul><li>Cerca de 2 minutos</li><li>Exclusiva para médicos com CRM ativo</li><li><span>Investimento a partir de <b data-preco>R$ 00.000,00</b></span></li></ul>
+  <button class="btn" type="button" id="start">Começar aplicação <span class="gem"></span></button>
+ </section>
+</main>
+
+<script>
+{
+ // ===== CONFIGURAÇÃO: troque aqui =====
+ const INVESTIMENTO_MINIMO = 'R$ 00.000,00';
+ const WHATSAPP_SDR = ''; // PENDENTE: DDI + DDD + número, só dígitos (ex.: '5511999999999'). Vazio = o WhatsApp abre para o lead escolher o contato.
+ // =====================================
+
+ // Cada opção: fit=true se combina com o que a Excellence entrega.
+ // gap = o que dizer quando não combina (você indicou X / nós entregamos Y).
+ const Q = [
+  {id:'medico', bant:'Requisito', title:'Você é médico(a) com CRM ativo?', help:'A Excellence é exclusiva para médicos.', opts:[
+   {v:'Sim, sou médico(a) com CRM ativo', fit:true},
+   {v:'Sou estudante de Medicina', fit:false, gap:'A mentoria é exclusiva para médicos já formados, com CRM ativo. Estudantes ainda não podem participar.'},
+   {v:'Não sou médico(a): atuo em outra área da saúde', fit:false, gap:'A Excellence é exclusiva para médicos e respeita as habilitações profissionais e as normas aplicáveis. Outras profissões da saúde não são aceitas.'}
+  ]},
+  {id:'dados', bant:'Seus dados', title:'Como devemos chamar você?', help:'Usamos esses dados só para o contato da nossa equipe.', form:true},
+  {id:'momento', bant:'Necessidade', title:'Qual é o seu momento na estética hoje?', opts:[
+   {v:'Ainda não atuo e quero começar com segurança', fit:true},
+   {v:'Já fiz cursos, mas não me sinto seguro(a) para conduzir sozinho(a)', fit:true},
+   {v:'Já atuo e quero aperfeiçoar e ganhar autonomia', fit:true},
+   {v:'Já domino a área e só quero aprender uma técnica específica', fit:false, gap:'A Excellence não é um curso de técnica isolada. É uma formação completa em raciocínio clínico, prática supervisionada e autonomia em facial, corporal e capilar.'}
+  ]},
+  {id:'expectativa', bant:'Necessidade', title:'O que você mais espera da mentoria?', opts:[
+   {v:'Raciocínio clínico para avaliar, indicar e planejar cada caso', fit:true},
+   {v:'Prática supervisionada com acompanhamento próximo', fit:true},
+   {v:'Um protocolo pronto para replicar no consultório', fit:false, gap:'Não entregamos protocolos prontos para copiar. O método ensina você a construir a conduta de cada paciente com critério científico.'},
+   {v:'Um certificado rápido para começar a atender logo', fit:false, gap:'A Excellence não é uma formação rápida nem focada em certificado. O foco é desenvolver segurança real na prática, com supervisão, no tempo que isso exige.'},
+   {v:'Marketing e captação de pacientes', fit:false, gap:'A mentoria é de formação médica: técnica, raciocínio clínico e autonomia. Marketing e captação de pacientes não fazem parte do conteúdo.'}
+  ]},
+  {id:'investimento', bant:'Investimento', title:'O investimento na Excellence começa em ' + INVESTIMENTO_MINIMO + '. Como isso se encaixa no seu planejamento?', help:'Formas de pagamento e condições são apresentadas na conversa com a equipe.', opts:[
+   {v:'Está dentro do que planejei investir', fit:true},
+   {v:'Consigo, dependendo das condições de parcelamento', fit:true},
+   {v:'Hoje meu limite é menor que esse valor', fit:false, gap:'O investimento mínimo da Excellence é ' + INVESTIMENTO_MINIMO + '. Por ser uma formação premium e individualizada, não competimos por preço.'},
+   {v:'Ainda não tenho reserva para investir em formação agora', fit:false, gap:'A mentoria pede um investimento a partir de ' + INVESTIMENTO_MINIMO + ', e a vaga é confirmada com a matrícula.'}
+  ]},
+  {id:'decisao', bant:'Autoridade', title:'Quem participa da decisão de investir na sua formação?', opts:[
+   {v:'Eu decido sozinho(a)', fit:true},
+   {v:'Decido junto com cônjuge ou sócio(a)', fit:true},
+   {v:'Depende de outra pessoa (clínica, empregador ou família)', fit:false, gap:'A decisão não está com você hoje. A conversa com a equipe rende mais quando quem decide participa dela.'}
+  ]},
+  {id:'quando', bant:'Momento', title:'Quando você quer começar?', opts:[
+   {v:'O quanto antes, na próxima turma', fit:true},
+   {v:'Nos próximos 3 meses', fit:true},
+   {v:'Entre 3 e 6 meses', fit:true},
+   {v:'Sem previsão, estou só pesquisando', fit:false, gap:'As vagas são abertas por turma e a equipe reserva as conversas para quem pretende começar nos próximos meses.'}
+  ]}
+ ];
+ const AREAS = ['Clínica médica / clínica geral','Dermatologia','Nutrologia','Endocrinologia','Medicina integrativa','Medicina do esporte','Cirurgia plástica','Ginecologia','Medicina da família','Outra especialidade','Ainda sem especialidade'];
+
+ const LBL = {medico:'Médico(a)', momento:'Momento', expectativa:'Expectativa', investimento:'Investimento', decisao:'Decisão', quando:'Início'};
+ const app = document.getElementById('app');
+ let i = -1, A = {}, D = {nome:'', whats:'', crm:'', area:''};
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.querySelectorAll('[data-preco]').forEach(el => el.textContent = INVESTIMENTO_MINIMO);
+ try { const s = JSON.parse(sessionStorage.getItem('exc-apl') || 'null'); if (s) { A = s.A || {}; D = Object.assign(D, s.D || {}); } } catch (e) {}
+ const save = () => { try { sessionStorage.setItem('exc-apl', JSON.stringify({A, D})); } catch (e) {} };
+
+ function progress() {
+  const pct = Math.round((i + 1) / Q.length * 100);
+  return `<div class="progress"><div class="track"><i style="width:${pct}%"></i></div><span class="count">${i + 1} / ${Q.length}</span></div>`;
+ }
+ function render() {
+  const q = Q[i];
+  let body;
+  if (q.form) {
+   body = `<div class="fields">
+    <label for="f-nome">Nome completo<input id="f-nome" autocomplete="name" value="${esc(D.nome)}" required></label>
+    <div class="row2">
+     <label for="f-whats">WhatsApp com DDD<input id="f-whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="${esc(D.whats)}" required></label>
+     <label for="f-crm">CRM / UF<input id="f-crm" placeholder="123456/SP" value="${esc(D.crm)}"></label>
+    </div>
+    <label for="f-area">Área de atuação<select id="f-area"><option value="">Selecione</option>${AREAS.map(a => `<option${a === D.area ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+   </div>`;
+  } else {
+   body = `<div class="opts" role="group" aria-label="${esc(q.title)}">${q.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}" aria-pressed="${A[q.id] === k}">${esc(o.v)}</button>`).join('')}</div>`;
+  }
+  app.innerHTML = `${progress()}<section class="step"><p class="sig">${esc(q.bant)}</p><h2>${esc(q.title)}</h2>${q.help ? `<p class="help">${esc(q.help)}</p>` : ''}${body}<p class="err" id="err"></p>
+   <div class="nav"><button type="button" class="link" id="prev">← Voltar</button>${q.form ? '<button type="button" class="btn" id="next">Continuar <span class="gem"></span></button>' : ''}</div></section>`;
+  document.getElementById('prev').onclick = () => { i--; i < 0 ? location.reload() : render(); };
+  if (q.form) {
+   document.getElementById('next').onclick = submitData;
+   app.querySelectorAll('input').forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submitData(); } }));
+   const n = document.getElementById('f-nome'); if (!n.value) n.focus();
+  } else {
+   app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    A[q.id] = +b.dataset.k; save();
+    app.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+    setTimeout(() => { i++; i < Q.length ? render() : result(); }, 220);
+   });
+  }
+  window.scrollTo({top: 0});
+ }
+ function submitData() {
+  const g = id => document.getElementById(id);
+  D.nome = g('f-nome').value.trim(); D.whats = g('f-whats').value.trim(); D.crm = g('f-crm').value.trim(); D.area = g('f-area').value;
+  const digits = D.whats.replace(/\D/g, '');
+  const bad = [];
+  g('f-nome').setAttribute('aria-invalid', D.nome.length < 3); if (D.nome.length < 3) bad.push('seu nome');
+  g('f-whats').setAttribute('aria-invalid', digits.length < 10); if (digits.length < 10) bad.push('um WhatsApp com DDD');
+  g('f-area').setAttribute('aria-invalid', !D.area); if (!D.area) bad.push('sua área de atuação');
+  if (bad.length) { g('err').textContent = 'Preencha ' + bad.join(', ') + '.'; return; }
+  save(); i++; render();
+ }
+ const ans = id => Q.find(q => q.id === id).opts[A[id]];
+ function waLink(text) { return 'https://wa.me/' + WHATSAPP_SDR.replace(/\D/g, '') + '?text=' + encodeURIComponent(text); }
+ function profile() {
+  return `Nome: ${D.nome}\nWhatsApp: ${D.whats}` + (D.crm ? `\nCRM: ${D.crm}` : '') + `\nÁrea: ${D.area}\n` +
+   Q.filter(q => !q.form).map(q => `${LBL[q.id]}: ${ans(q.id).v}`).join('\n');
+ }
+ function result() {
+  save();
+  const gaps = Q.filter(q => !q.form && !ans(q.id).fit);
+  const first = D.nome.split(' ')[0];
+  const rows = Q.filter(q => !q.form).map(q => `<div><dt>${esc(LBL[q.id])}</dt><dd>${esc(ans(q.id).v)}</dd></div>`).join('');
+  if (!gaps.length) {
+   const msg = `Olá! Sou ${D.nome}${D.crm ? ', CRM ' + D.crm : ''}, ${D.area}. Acabei de fazer a aplicação para a mentoria Excellence e meu perfil foi aprovado na pré-análise. Gostaria de agendar minha call com a equipe.\n\n` + profile();
+   app.innerHTML = `<section class="result"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg>
+    <p class="sig">Pré-análise concluída</p>
+    <h1 style="margin-top:14px">${esc(first)}, o seu perfil está <span class="foil">alinhado com a Excellence.</span></h1>
+    <p class="muted" style="margin-top:16px">O seu momento, as suas expectativas e o seu planejamento combinam com o que a mentoria entrega. O próximo passo é uma conversa com a nossa equipe para agendar sua call e conhecer formato, turmas e condições.</p>
+    <div class="actions"><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Falar com nossa equipe <span class="gem"></span></a><button type="button" class="link" id="edit">Revisar respostas</button></div>
+    <p class="fine">Você será levado(a) ao WhatsApp da equipe com uma mensagem pronta e as suas respostas. É só enviar.</p>
+    <dl class="summary">${rows}</dl></section>`;
+  } else {
+   const list = gaps.map(q => `• ${LBL[q.id]}: ${ans(q.id).v}`).join('\n');
+   const msg = `Olá! Sou ${D.nome}${D.crm ? ', CRM ' + D.crm : ''}, ${D.area}. Fiz a aplicação para a mentoria Excellence e alguns pontos da minha expectativa não estavam de acordo com o que vocês entregam:\n${list}\n\nMesmo assim, gostaria de saber mais e entender melhor a mentoria.\n\n` + profile();
+   app.innerHTML = `<section class="result"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg>
+    <p class="sig">Pré-análise concluída</p>
+    <h1 style="margin-top:14px">${esc(first)}, ${gaps.length === 1 ? 'um ponto da sua expectativa não está' : 'alguns pontos da sua expectativa não estão'} de acordo com o que entregamos.</h1>
+    <p class="muted" style="margin-top:16px">Preferimos ser transparentes antes de qualquer conversa. Veja onde a sua resposta e a Excellence não se encontram:</p>
+    <div class="gaps">${gaps.map(q => `<div class="gap"><span class="sig">${esc(q.bant)}</span><p><b>Você indicou:</b> ${esc(ans(q.id).v)}</p><p class="we">${esc(ans(q.id).gap)}</p></div>`).join('')}</div>
+    <h2>Quer falar com a nossa equipe mesmo assim?</h2>
+    <p class="muted" style="margin-top:10px">Se quiser entender melhor a mentoria, a equipe conversa com você pelo WhatsApp. A mensagem já vai com esses pontos, para a conversa ser objetiva.</p>
+    <div class="actions"><a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">Sim, quero entender melhor <span class="gem"></span></a><button type="button" class="ghost" id="no">Não, obrigado(a)</button></div>
+    <p style="margin-top:14px"><button type="button" class="link" id="edit">Revisar respostas</button></p></section>`;
+   document.getElementById('no').onclick = () => {
+    app.innerHTML = `<section class="result"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ex"/></svg><p class="sig">Obrigado pela aplicação</p><h1 style="margin-top:14px">Quando for o momento, a Excellence estará aqui.</h1><p class="muted" style="margin-top:16px">Se o seu cenário mudar, é só refazer a aplicação.</p><div class="actions"><a class="ghost" href="index.html">Voltar à página</a></div></section>`;
+    window.scrollTo({top: 0});
+   };
+  }
+  document.getElementById('edit').onclick = () => { i = 0; render(); };
+  window.scrollTo({top: 0});
+ }
+ document.getElementById('start').onclick = () => { i = 0; render(); };
+}
+</script>
+</body>
+</html>

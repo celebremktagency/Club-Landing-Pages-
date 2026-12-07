@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fem Horm Academy · Mentoria em saúde hormonal feminina</title>
+<meta name="description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Além dos protocolos: a ciência por trás de cada decisão. Turma de fundação, entrada por aplicação.">
+<meta name="theme-color" content="#490B1A">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Fem Horm Academy">
+<meta property="og:title" content="Fem Horm Academy · Mentoria em saúde hormonal feminina">
+<meta property="og:description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Além dos protocolos: a ciência por trás de cada decisão. Turma de fundação, entrada por aplicação.">
+<meta property="og:image" content="assets/og-fem-horm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: uma fita vinho atravessa a página; seções alternam vinho e um claro neutro, costuradas por um fio dourado. O creme fica só nos elementos. */
+:root{
+  --vinho:#490B1A; --vinho-2:#5F1428; --vinho-3:#7A2238; --vinho-fundo:#2B0610;
+  --creme:#FFEED2; --papel:#F6F4F1; --papel-2:#ECE8E3; --branco:#FFFFFF;
+  --marinho:#142841; --nevoa:#798DA6;
+  --ouro:#D8B46A; --ouro-claro:#F1DDAE; --bronze:#A9824A;
+  --texto:#3A2A2D; --texto-suave:#6E5C5F; --linha:rgba(73,11,26,.14);
+  --linha-escura:rgba(255,238,210,.16);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --gold:linear-gradient(115deg,#F3E2B8 0%,#D8B46A 42%,#B48C4F 78%,#E6CB8E 100%);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --largura:1240px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--vinho-fundo)}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--vinho);color:var(--creme)}
+.wrap{max-width:var(--largura);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:520px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+
+/* tipografia */
+.eyebrow{font:600 11px/1.2 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--vinho);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.dark .eyebrow,.eyebrow.claro{color:var(--ouro)}
+@media (max-width:520px){.eyebrow{font-size:10px;letter-spacing:.2em;gap:10px}.eyebrow::before{width:20px;flex:none}}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.02;color:var(--vinho)}
+h2 em,h1 em{font-style:italic;font-weight:300}
+.dark h2{color:var(--creme)}
+.dark h2 em{color:var(--ouro-claro)}
+h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
+.lead{font-size:1.06rem;color:var(--texto-suave);max-width:58ch}
+.dark .lead{color:rgba(255,238,210,.72)}
+.num{font-family:var(--serif);font-weight:300;font-variant-numeric:lining-nums tabular-nums}
+
+/* botões */
+.btn{--h:56px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:var(--h);padding:0 24px;border-radius:3px;border:0;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;will-change:transform;overflow:hidden;white-space:nowrap}
+.btn .seta{transition:transform .35s var(--ease)}
+.btn:hover .seta{transform:translateX(5px)}
+.btn-ouro{background:var(--gold);background-size:200% 100%;color:var(--vinho-fundo);box-shadow:0 14px 34px -12px rgba(216,180,106,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ouro::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+.btn-ouro:hover::after{transform:translateX(120%)}
+.btn-vinho{background:var(--vinho);color:var(--creme);box-shadow:0 14px 30px -14px rgba(73,11,26,.7)}
+.btn-vinho:hover{background:var(--vinho-2)}
+.btn-linha{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1px rgba(255,238,210,.35)}
+.btn-linha:hover{box-shadow:inset 0 0 0 1px var(--ouro);color:var(--ouro-claro)}
+
+/* faixa de aviso */
+.aviso{background:var(--vinho-fundo);color:rgba(255,238,210,.78);font:500 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;overflow:hidden;white-space:nowrap;height:36px;display:flex;align-items:center;border-bottom:1px solid rgba(216,180,106,.18);position:relative;z-index:51}
+.aviso .trilho{display:inline-flex;gap:48px;padding-left:48px;animation:corre 38s linear infinite}
+.aviso b{color:var(--ouro);font-weight:600}
+.aviso i{font-style:normal;color:var(--ouro);opacity:.7}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* navegação */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.nav .marca{display:block;width:210px;height:38px;flex:none}
+.nav .marca img{width:100%;height:100%;object-fit:contain;object-position:left center;transition:opacity .4s}
+.nav .marca .m-vinho{position:absolute;inset:0;opacity:0}
+.nav .marca{position:relative}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:rgba(255,238,210,.8);position:relative;padding:6px 0;transition:color .3s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ouro);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{--h:44px;padding:0 20px;font-size:10.5px}
+.nav.rolou{background:rgba(43,6,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(216,180,106,.18)}
+.nav.solida{background:rgba(247,241,231,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--linha)}
+.nav.solida ul a{color:var(--vinho)}
+.nav.solida .m-creme{opacity:0}
+.nav.solida .m-vinho{opacity:1}
+.nav.solida .btn-ouro{background:var(--vinho);color:var(--creme);box-shadow:none}
+.progresso{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+@media (max-width:900px){.nav ul{display:none}.nav .marca{width:170px}}
+
+/* HERO */
+.hero{position:relative;background:radial-gradient(120% 90% at 78% 10%,#6A1730 0%,var(--vinho) 42%,var(--vinho-fundo) 100%);color:var(--creme);margin-top:-76px;padding-top:76px;overflow:hidden;isolation:isolate}
+.hero .fundo{position:absolute;inset:0;background:url(assets/fios-vinho.webp) center/cover no-repeat;opacity:.55;mix-blend-mode:screen;z-index:-2}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 40%,#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 40%,#000 70%)}
+.hero .grade{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-block:64px 88px;min-height:min(820px,calc(100svh - 36px))}
+.hero h1{font-size:clamp(2.9rem,6.4vw,5.7rem);line-height:.96;color:var(--creme);margin-top:26px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l>span{display:inline-block;animation:sobe 1.3s var(--ease) both}
+.hero h1 .l:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .l:nth-child(3)>span{animation-delay:.24s}
+.hero h1 em{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+@keyframes sobe{from{transform:translateY(105%)}to{transform:none}}
+.hero .lead{margin-top:26px;font-size:1.1rem;color:rgba(255,238,210,.9);text-shadow:0 1px 14px rgba(43,6,16,.85),0 0 2px rgba(43,6,16,.6);animation:aparece 1.2s .5s var(--ease) both}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;animation:aparece 1.2s .65s var(--ease) both}
+@keyframes aparece{from{transform:translateY(18px)}to{transform:none}}
+.selos{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;padding-top:26px;border-top:1px solid var(--linha-escura);font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,238,210,.66)}
+.selos span{display:inline-flex;align-items:center;gap:9px}
+.selos span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ouro);box-shadow:0 0 12px var(--ouro)}
+
+.retrato{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:.78;max-width:100%}
+.retrato .arco{position:absolute;inset:0;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(216,180,106,.35);transform:translateZ(0)}
+.retrato .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.retrato:hover .arco img{transform:scale(1.02)}
+.retrato .arco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,6,16,.75))}
+.retrato .contorno{position:absolute;inset:-14px;border-radius:999px 999px 10px 10px;border:1px solid rgba(216,180,106,.45);pointer-events:none}
+.retrato .contorno.dois{inset:-28px;border-color:rgba(216,180,106,.18)}
+.retrato .mono{position:absolute;width:42%;left:-16%;bottom:8%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:flutua 7s ease-in-out infinite}
+.retrato .selo{position:absolute;width:30%;right:-9%;top:6%;animation:gira 40s linear infinite;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.retrato .nome{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:2}
+.retrato .nome strong{display:block;font:400 1.7rem/1 var(--serif);color:var(--creme)}
+.retrato .nome small{display:block;margin-top:8px;font:600 9.5px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+
+.contagem{display:flex;align-items:center;gap:20px;margin-top:28px;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,238,210,.6)}
+.contagem .cx{display:flex;gap:14px}
+.contagem .cx div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+.contagem .cx b{font:300 2rem/1 var(--serif);letter-spacing:0;color:var(--creme);font-variant-numeric:tabular-nums}
+.contagem .cx small{font-size:8.5px;letter-spacing:.2em}
+@media (max-width:900px){
+  .hero .grade{grid-template-columns:1fr;padding-block:40px 72px;min-height:0}
+  .retrato{width:min(330px,78%);margin-top:20px}
+  .retrato .mono{width:34%;left:-10%;bottom:24%}
+}
+@media (max-width:520px){.nuvem .chip{font-size:9.5px;padding:7px 11px;letter-spacing:.1em}}
+
+/* FITA */
+.fita{position:relative;z-index:3;margin-top:-34px;margin-bottom:-34px;transform:rotate(-2.2deg);pointer-events:none}
+.fita .banda{background:linear-gradient(180deg,#5d1428,#490B1A 55%,#3a0815);border-block:1px solid rgba(216,180,106,.55);box-shadow:0 20px 40px -18px rgba(43,6,16,.6);height:68px;display:flex;align-items:center;overflow:hidden;width:110vw;margin-left:-5vw}
+.fita .banda.sobre{position:absolute;inset:0;background:linear-gradient(180deg,#F1DDAE 0%,#D8B46A 45%,#B48C4F 100%);border-block-color:rgba(255,255,255,.35);transform:rotate(4.2deg);z-index:-1;opacity:.95}
+.fita .t{display:flex;gap:44px;white-space:nowrap;animation:corre 30s linear infinite;padding-left:44px}
+.fita .t span{font:500 13px/1 var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--creme);display:inline-flex;align-items:center;gap:44px}
+.fita .t span::after{content:"";width:22px;height:1px;background:var(--ouro)}
+.fita .banda.sobre .t{animation-direction:reverse;animation-duration:44s}
+.fita .banda.sobre .t span{color:rgba(43,6,16,.72)}
+.fita .banda.sobre .t span::after{background:var(--vinho)}
+
+/* seções */
+section{position:relative}
+main{overflow-x:clip}
+.secao{padding-block:clamp(88px,11vw,150px)}
+.dark{background:var(--vinho);color:var(--creme)}
+.cabeca{display:grid;gap:22px;max-width:760px}
+.cabeca.centro{margin-inline:auto;text-align:center;justify-items:center}
+.sobe-in{transition:transform 1.1s var(--ease)}
+.js .sobe-in:not(.in){transform:translateY(34px)}
+
+/* PROBLEMA */
+.problema .grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,6vw,96px);align-items:start}
+.nuvem{position:relative;margin-top:44px;height:340px;border-radius:14px;background:var(--branco);overflow:hidden;box-shadow:inset 0 0 0 1px var(--linha)}
+.nuvem svg{position:absolute;inset:0;width:100%;height:100%}
+.nuvem .chip{position:absolute;padding:9px 15px;border-radius:999px;background:var(--papel);box-shadow:0 0 0 1px var(--linha),0 10px 20px -14px rgba(73,11,26,.5);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--vinho);transform:translate(-50%,-50%);white-space:nowrap;transition:left 1.4s var(--ease),top 1.4s var(--ease),opacity .8s,background .6s,color .6s;cursor:grab;touch-action:none;user-select:none}
+.nuvem .chip:active{cursor:grabbing}
+.nuvem .decisao{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:14px 22px;border-radius:4px;background:var(--vinho);color:var(--creme);font:400 1.2rem/1.1 var(--serif);white-space:nowrap;box-shadow:0 18px 30px -16px rgba(73,11,26,.8);transition:transform .8s var(--ease),box-shadow .8s}
+.nuvem .decisao small{display:block;font:600 9px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro);margin-bottom:6px}
+.nuvem.organizada .decisao{transform:translateX(-50%) scale(1.06);box-shadow:0 0 0 6px rgba(216,180,106,.25),0 22px 40px -16px rgba(73,11,26,.9)}
+.nuvem .ctrl{position:absolute;top:14px;right:14px;z-index:3}
+.mini{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:var(--papel);font:600 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--vinho);cursor:pointer;transition:background .3s,color .3s}
+.mini:hover{background:var(--vinho);color:var(--creme)}
+.legenda{margin-top:14px;font-size:.82rem;color:var(--texto-suave)}
+.desafios{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.desafios li{border-bottom:1px solid var(--linha)}
+.desafios button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:56px 1fr 28px;align-items:center;gap:12px;padding:26px 0;cursor:pointer}
+.desafios .n{font:600 11px/1 var(--sans);letter-spacing:.14em;color:var(--bronze);font-variant-numeric:tabular-nums}
+.desafios .t{font:500 clamp(1.05rem,1.6vw,1.25rem)/1.3 var(--sans);color:var(--vinho);transition:transform .5s var(--ease)}
+.desafios button:hover .t{transform:translateX(8px)}
+.desafios .mais{width:28px;height:28px;border-radius:50%;border:1px solid var(--linha);position:relative;transition:transform .5s var(--ease),background .3s}
+.desafios .mais::before,.desafios .mais::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--vinho);transform:translate(-50%,-50%)}
+.desafios .mais::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.desafios li.aberto .mais{background:var(--vinho)}
+.desafios li.aberto .mais::before,.desafios li.aberto .mais::after{background:var(--creme)}
+.desafios li.aberto .mais::after{transform:translate(-50%,-50%) rotate(0)}
+.desafios .corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.desafios li.aberto .corpo{grid-template-rows:1fr}
+.desafios .corpo>div{overflow:hidden}
+.desafios .corpo p{margin:0 0 26px 68px;max-width:48ch;color:var(--texto-suave)}
+@media (max-width:900px){.problema .grade{grid-template-columns:1fr}.desafios .corpo p{margin-left:0}.desafios button{grid-template-columns:44px 1fr 28px}}
+
+/* PARA QUEM: DOIS LADOS */
+.transicao{background:var(--branco);overflow:hidden}
+.transicao .grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:end}
+.transicao .grade .lead{margin-top:0}
+.pilula{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(73,11,26,.08);font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--vinho)}
+.dark .pilula,.pilula.clara{background:rgba(216,180,106,.16);color:var(--ouro-claro)}
+.travessia{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px);align-items:stretch;margin-top:clamp(40px,6vw,72px)}
+.lado{position:relative;border-radius:18px;overflow:hidden;background:var(--branco);box-shadow:0 0 0 1px var(--linha),0 30px 60px -40px rgba(73,11,26,.4);display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s}
+.lado .painel{position:relative;padding:22px 24px 26px;background:var(--papel);display:grid;justify-items:center;text-align:center;gap:4px}
+.lado .painel .pilula{justify-self:start}
+.ic-grande{width:96px;height:96px;margin:8px 0 6px;overflow:visible}
+.ic-grande *{transition:stroke .8s,fill .8s}
+.lado h3{font:600 1.15rem/1.2 var(--sans);letter-spacing:.01em;color:var(--vinho);transition:color .8s}
+.lado ul{list-style:none;margin:0;padding:18px 26px 26px;display:grid}
+.lado li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:.94rem;line-height:1.5;color:var(--texto);transition:color .8s}
+.lado li:last-child{border-bottom:0}
+.lado li::before{content:"";width:9px;height:9px;margin-top:7px;border-radius:50%;transition:background .6s,box-shadow .8s,border-color .6s}
+.lado.hoje li::before{border:1px solid var(--nevoa)}
+.lado.hoje .ic-grande{filter:grayscale(1) opacity(.65)}
+.lado.depois{background:var(--vinho);box-shadow:0 0 0 1px rgba(216,180,106,.3),0 40px 70px -36px rgba(43,6,16,.75);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lado.depois:hover{transform:translateY(-4px)}
+.lado.depois:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+.lado.depois .painel{background:linear-gradient(160deg,var(--vinho-2),var(--vinho));overflow:hidden}
+.lado.depois .painel::after{content:"";position:absolute;inset:0;background:url(assets/fios-vinho-suave.webp) center/cover;opacity:.22;mix-blend-mode:screen;pointer-events:none}
+.lado.depois .painel>*{position:relative;z-index:1}
+.lado.depois .pilula{background:rgba(255,238,210,.1);color:rgba(255,238,210,.8);transition:background .8s,color .8s}
+.lado.depois h3{color:var(--creme)}
+.lado.depois .ic-grande{filter:saturate(.2) brightness(1.4) opacity(.6);transition:filter 1s var(--ease)}
+.lado.depois li{color:rgba(255,238,210,.75);border-color:rgba(255,238,210,.1)}
+.lado.depois li::before{border:1px solid rgba(255,238,210,.4)}
+.lado.depois .painel>.dica-toque{position:absolute;top:22px;right:22px;font:600 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,238,210,.55);animation:pisca 2.4s ease-in-out infinite;transition:opacity .5s}
+@keyframes pisca{50%{opacity:.35}}
+/* aceso: o consultório fica dourado e brilha */
+.lado.depois::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(241,221,174,.28) 50%,transparent 65%);transform:translateX(-120%)}
+.lado.depois.aceso::before{animation:varre 1.4s var(--ease) forwards}
+@keyframes varre{to{transform:translateX(120%)}}
+.lado.depois.aceso{box-shadow:0 0 0 1px var(--ouro),0 0 50px -10px rgba(216,180,106,.55),0 40px 70px -36px rgba(43,6,16,.75)}
+.lado.depois.aceso .ic-grande{filter:drop-shadow(0 0 10px rgba(216,180,106,.75)) drop-shadow(0 0 2px rgba(241,221,174,.9))}
+.lado.depois.aceso h3{color:var(--ouro-claro);text-shadow:0 0 18px rgba(216,180,106,.55)}
+.lado.depois.aceso .pilula{background:var(--gold);color:var(--vinho-fundo)}
+.lado.depois.aceso .dica-toque{opacity:0;animation:none}
+.lado.depois.aceso li{color:var(--creme)}
+.lado.depois.aceso li::before{border-color:transparent;background:var(--gold);box-shadow:0 0 10px 2px rgba(216,180,106,.6)}
+.lado.depois.aceso li:nth-child(1)::before{transition-delay:.15s}.lado.depois.aceso li:nth-child(2)::before{transition-delay:.3s}
+.lado.depois.aceso li:nth-child(3)::before{transition-delay:.45s}.lado.depois.aceso li:nth-child(4)::before{transition-delay:.6s}
+.especialidades{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.especialidades span{padding:9px 14px;border-radius:999px;border:1px solid var(--linha);font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--vinho);background:var(--papel);transition:background .3s,color .3s,transform .3s var(--ease)}
+.especialidades span:hover{background:var(--vinho);color:var(--creme);transform:translateY(-2px)}
+@media (max-width:900px){.transicao .grade{grid-template-columns:1fr;align-items:start}}
+@media (max-width:720px){.travessia{grid-template-columns:1fr}.ic-grande{width:80px;height:80px}.lado ul{padding:10px 22px 20px}}
+
+/* CASO CLÍNICO */
+.caso{background:radial-gradient(120% 90% at 85% 0%,#6A1730 0%,var(--vinho) 45%,var(--vinho-fundo) 100%);color:var(--creme);overflow:hidden}
+.caso .fundo{position:absolute;inset:0;background:url(assets/fios-vinho-suave.webp) center/cover;opacity:.2;mix-blend-mode:screen;pointer-events:none}
+.caso .grade{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4vw,56px);align-items:start;margin-top:28px}
+.ficha{background:rgba(255,238,210,.05);border:1px solid rgba(255,238,210,.14);border-radius:14px;padding:30px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:sticky;top:110px}
+.ficha .rot{font:600 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.ficha h3{color:var(--creme);font-size:2rem;margin-top:14px}
+.ficha p{color:rgba(255,238,210,.75);font-size:.96rem;margin:14px 0 0}
+.ficha .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ficha .tags span{padding:7px 12px;border-radius:999px;background:rgba(255,238,210,.08);font:500 10.5px/1 var(--sans);letter-spacing:.08em;color:var(--creme)}
+.ficha .aviso-etico{margin-top:22px;font-size:.75rem;color:rgba(255,238,210,.5)}
+.linha-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.porques{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.porques li{display:flex;gap:14px;align-items:baseline;padding:18px 20px;border-radius:12px;border:1px solid rgba(255,238,210,.12);background:rgba(255,238,210,.04);font-size:.92rem;line-height:1.5;color:rgba(255,238,210,.82)}
+.porques b{font:600 11px/1 var(--sans);letter-spacing:.14em;color:var(--ouro)}
+.quiz{border-radius:18px;background:rgba(255,238,210,.06);border:1px solid rgba(255,238,210,.16);padding:30px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.quiz-topo{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(255,238,210,.12)}
+.etapa-q{font:600 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.pontos{display:flex;gap:6px}
+.pontos i{width:22px;height:3px;border-radius:3px;background:rgba(255,238,210,.18);transition:background .5s}
+.pontos i.on{background:var(--ouro)}
+.q-entra{animation:qEntra .6s var(--ease) both}
+@keyframes qEntra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.perg{margin:22px 0 20px;font:600 1.12rem/1.45 var(--sans);letter-spacing:0;color:var(--creme)}
+.opcoes{display:grid;gap:10px}
+.op{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;padding:15px 18px;border-radius:12px;border:1px solid rgba(255,238,210,.18);cursor:pointer;color:rgba(255,238,210,.88);font:400 .93rem/1.5 var(--sans);transition:border-color .3s,background .3s,opacity .4s,transform .3s var(--ease)}
+.op .letra{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,238,210,.3);display:grid;place-items:center;font:600 10.5px/1 var(--sans);color:var(--creme);transition:background .3s,color .3s,border-color .3s}
+.op:hover{border-color:var(--ouro);background:rgba(216,180,106,.08);transform:translateX(4px)}
+.op:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.respondida .op{cursor:default;transform:none}
+.respondida .op:not(.certa):not(.errada){opacity:.38}
+.op.certa{border-color:var(--ouro);background:rgba(216,180,106,.12)}
+.op.certa .letra{background:var(--gold);border-color:transparent;color:var(--vinho-fundo)}
+.op.errada{border-color:rgba(255,238,210,.35);opacity:.7}
+.op.errada .letra{background:rgba(255,238,210,.16)}
+.retorno{margin-top:18px;padding:18px 20px;border-left:2px solid var(--ouro);border-radius:0 12px 12px 0;background:rgba(43,6,16,.45);font-size:.92rem;line-height:1.55;color:rgba(255,238,210,.85)}
+.retorno b{display:block;margin-bottom:8px;font:600 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+.q-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.q-acoes .btn{--h:50px}
+.placar{display:flex;align-items:baseline;gap:14px;margin-top:22px}
+.placar b{font:300 4.6rem/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.placar span{font:600 10px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,238,210,.6)}
+.res-titulo{margin:14px 0 8px;font:600 1.2rem/1.35 var(--sans);color:var(--creme)}
+.res-texto{margin:0;color:rgba(255,238,210,.78);font-size:.95rem;max-width:52ch}
+.res-etapas{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.res-etapas li{display:flex;align-items:center;gap:12px;font:500 .9rem/1.3 var(--sans);color:rgba(255,238,210,.85)}
+.res-etapas i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px}
+.res-etapas .ok i{background:var(--gold);color:var(--vinho-fundo)}
+.res-etapas .rever i{border:1px solid rgba(255,238,210,.35);color:rgba(255,238,210,.7)}
+.selo-ex{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:10px 14px;border-radius:10px;background:rgba(216,180,106,.12);border:1px solid rgba(216,180,106,.35);font:500 12px/1.4 var(--sans);color:var(--ouro-claro)}
+.selo-ex[hidden]{display:none}
+.selo-ex::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--vinho-fundo);font-size:11px;font-weight:700}
+.numeros{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(72px,9vw,120px);border-top:1px solid rgba(255,238,210,.16)}
+.numeros div{padding:34px 10px 0;text-align:center;border-left:1px solid rgba(255,238,210,.1)}
+.numeros div:first-child{border-left:0}
+.numeros b{display:block;font:300 clamp(3.2rem,6vw,5.2rem)/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums}
+.numeros span{display:block;margin-top:10px;font:500 10.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,238,210,.66)}
+@media (max-width:900px){.caso .grade{grid-template-columns:1fr}.ficha{position:relative;top:0}.porques{grid-template-columns:1fr}.quiz{padding:22px}.numeros{grid-template-columns:repeat(2,1fr)}.numeros div:nth-child(3){border-left:0}.numeros div{padding-bottom:28px}}
+
+/* MÉTODO + FORM */
+.metodo .grade{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,90px);align-items:start;margin-top:60px}
+.pilares{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pilar{position:relative;border-radius:16px;background:var(--branco);box-shadow:0 0 0 1px var(--linha),0 22px 44px -34px rgba(73,11,26,.45);overflow:hidden;display:flex;flex-direction:column;transition:transform .55s var(--ease),box-shadow .55s}
+.pilar:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(216,180,106,.65),0 34px 60px -36px rgba(73,11,26,.55)}
+.pilar .painel{position:relative;height:132px;background:var(--papel);display:grid;place-items:center;overflow:hidden}
+.pilar .painel .pilula{position:absolute;top:14px;left:14px;padding:6px 10px;font-size:8.5px;background:rgba(73,11,26,.07)}
+.pilar .ic{position:relative;width:60px;height:60px;color:#B8935A;stroke:#B48C4F;stroke-width:1.7;transition:transform .7s var(--ease)}
+.pilar:hover .ic{transform:translateY(-3px)}
+.pilar .txt{padding:20px 22px 24px;flex:1}
+.pilar h3{font:600 1.02rem/1.3 var(--sans);letter-spacing:0;color:var(--vinho)}
+.pilar p{margin:8px 0 0;font-size:.86rem;line-height:1.55;color:var(--texto-suave)}
+.temas{margin-top:44px}
+.temas h4{margin:0 0 18px;font:600 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--vinho)}
+.temas ol{list-style:none;margin:0;padding:0;columns:2;column-gap:30px}
+.temas li{break-inside:avoid;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--linha);font:500 .95rem/1.35 var(--sans);color:var(--vinho);transition:padding .4s var(--ease),color .3s}
+.temas li:hover{padding-left:8px;color:var(--vinho-3)}
+.temas li span{font:500 10px/1 var(--sans);letter-spacing:.14em;color:var(--bronze);font-variant-numeric:tabular-nums}
+@media (max-width:1000px){.metodo .grade{grid-template-columns:1fr}}
+@media (max-width:760px){.pilar .painel{height:110px}}
+@media (max-width:480px){.pilares{grid-template-columns:1fr;gap:10px}.temas ol{columns:1}.pilar{flex-direction:row}.pilar .painel{flex:none;width:104px;height:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:14px 8px}.pilar .painel .pilula{position:static;padding:5px 7px;font-size:7.5px;letter-spacing:.1em;white-space:nowrap}.pilar .ic{width:42px;height:42px}.pilar .txt{padding:16px 16px 18px}.pilar p{font-size:.84rem}}
+
+.form-card{position:sticky;top:104px;background:linear-gradient(170deg,var(--vinho-2),var(--vinho) 40%,var(--vinho-fundo));color:var(--creme);border-radius:16px;padding:34px 34px 100px;box-shadow:0 50px 90px -40px rgba(43,6,16,.8),0 0 0 1px rgba(216,180,106,.3);overflow:hidden}
+.form-card .canto{position:absolute;opacity:.85;pointer-events:none}
+.form-card .canto.a{top:18px;right:16px;width:64px}
+.form-card .canto.b{bottom:16px;left:18px;width:32px}
+.form-card h3{padding-right:64px}
+@media (max-width:520px){.form-card .canto.a{width:50px;top:14px;right:12px}.form-card h3{padding-right:48px}}
+.form-card h3{color:var(--creme);font-size:2.1rem;line-height:1.02}
+.form-card h3 em{color:var(--ouro-claro);font-weight:300}
+.form-card>p{margin:10px 0 0;font-size:.88rem;color:rgba(255,238,210,.7)}
+.etapas{display:flex;gap:6px;margin:22px 0 6px}
+.etapas i{flex:1;height:2px;border-radius:2px;background:rgba(255,238,210,.18);overflow:hidden;position:relative}
+.etapas i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.etapas i.ok::after{transform:scaleX(1)}
+form{display:grid;gap:14px;margin-top:16px}
+.campo{position:relative}
+.campo input,.campo select{width:100%;height:56px;border-radius:6px;border:1px solid rgba(255,238,210,.22);background:rgba(255,238,210,.05);color:var(--creme);font:400 15px/1 var(--sans);padding:22px 16px 8px;outline:none;transition:border-color .3s,background .3s;appearance:none;-webkit-appearance:none}
+.campo select{padding-top:20px;cursor:pointer}
+.campo select option{color:#222;background:#fff}
+.campo label{position:absolute;left:16px;top:19px;font:400 14px/1 var(--sans);color:rgba(255,238,210,.55);pointer-events:none;transition:all .25s var(--ease)}
+.campo input:focus,.campo select:focus{border-color:var(--ouro);background:rgba(255,238,210,.08)}
+.campo input:focus+label,.campo input:not(:placeholder-shown)+label,.campo select+label{top:10px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro)}
+.campo .seta-sel{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ouro)}
+.campo.erro input{border-color:#E7A39A}
+.momento{border:0;padding:0;margin:4px 0 0;display:grid;gap:10px}
+.momento legend{font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px;padding:0}
+.momento .ops{display:flex;flex-wrap:wrap;gap:8px}
+.momento input{position:absolute;opacity:0;pointer-events:none}
+.momento label{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,238,210,.22);font:500 12px/1 var(--sans);color:rgba(255,238,210,.8);cursor:pointer;transition:all .3s}
+.momento input:checked+label{background:var(--creme);color:var(--vinho);border-color:var(--creme)}
+.momento input:focus-visible+label{outline:2px solid var(--ouro);outline-offset:2px}
+form .btn{width:100%;margin-top:8px}
+.letra-miuda{font-size:.72rem;color:rgba(255,238,210,.5);margin:4px 0 0;text-align:center}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.erro-envio{margin:0;padding:12px 14px;border-radius:6px;background:rgba(231,163,154,.14);border:1px solid rgba(231,163,154,.5);font-size:.85rem;color:var(--creme)}
+.nota-previa{margin-top:6px!important;font-size:.75rem!important;color:rgba(255,238,210,.5)!important}
+form .btn[disabled]{opacity:.7;cursor:wait}
+.sucesso{display:grid;justify-items:center;text-align:center;gap:14px;padding:20px 0 64px}
+.sucesso .cera{width:150px;height:150px;animation:carimbo .9s var(--ease) both}
+@keyframes carimbo{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{transform:scale(.92) rotate(3deg);opacity:1}100%{transform:none}}
+.sucesso h3{font-size:2rem}
+.sucesso p{margin:0;color:rgba(255,238,210,.75);font-size:.92rem;max-width:32ch}
+
+/* JORNADA */
+.jornada{background:var(--vinho-fundo);color:var(--creme);overflow:hidden}
+.jornada .fundo{position:absolute;inset:0;background:url(assets/fios-vinho.webp) center/cover;opacity:.25}
+.linha-tempo{position:relative;margin-top:70px}
+.linha-tempo svg{position:absolute;left:0;top:0;width:100%;height:120px;overflow:visible}
+.meses{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.mes{padding:110px 18px 0 0;position:relative}
+.mes .ponto{position:absolute;top:52px;left:0;width:16px;height:16px;border-radius:50%;background:var(--vinho-fundo);border:1px solid var(--ouro);transition:background .5s,box-shadow .5s}
+.mes.on .ponto{background:var(--ouro);box-shadow:0 0 0 6px rgba(216,180,106,.18),0 0 24px var(--ouro)}
+.mes small{font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro)}
+.mes h4{margin:12px 0 0;font:600 1.05rem/1.2 var(--sans);color:var(--creme)}
+.mes p{margin:12px 0 0;font-size:.85rem;color:rgba(255,238,210,.65);max-width:22ch}
+@media (max-width:900px){
+  .linha-tempo svg{display:none}
+  .meses{grid-template-columns:1fr;border-left:1px solid rgba(216,180,106,.4);margin-left:8px}
+  .mes{padding:0 0 34px 34px}
+  .mes .ponto{top:2px;left:-8.5px}
+}
+
+/* COMPARAÇÃO */
+.compara{background:var(--papel)}
+.duelo{display:grid;grid-template-columns:.75fr 1.6fr;gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,56px);align-items:stretch}
+.lado-trad{padding:28px;border-radius:18px;background:var(--branco);box-shadow:0 0 0 1px var(--linha)}
+.lado-trad .pilula{background:var(--papel-2);color:var(--texto-suave)}
+.lado-trad ul{list-style:none;margin:22px 0 0;padding:0}
+.lado-trad li{position:relative;padding:16px 0 16px 30px;border-bottom:1px solid var(--linha);font-size:.95rem;line-height:1.5;color:var(--texto-suave)}
+.lado-trad li:last-child{border-bottom:0}
+.lado-trad li::before{content:"";position:absolute;left:2px;top:26px;width:14px;height:1px;background:var(--nevoa)}
+.lado-fem{position:relative;padding:clamp(24px,3vw,36px);border-radius:18px;overflow:hidden;color:var(--creme);background:radial-gradient(120% 120% at 100% 0%,#6A1730 0%,var(--vinho) 45%,var(--vinho-fundo) 100%);box-shadow:0 0 0 1px rgba(216,180,106,.35),0 50px 90px -50px rgba(43,6,16,.9)}
+.lado-fem::after{content:"";position:absolute;inset:0;background:url(assets/fios-vinho-suave.webp) center/cover;opacity:.16;mix-blend-mode:screen;pointer-events:none}
+.lado-fem>*{position:relative;z-index:1}
+.lado-fem-topo{display:flex;justify-content:space-between;align-items:center}
+.lado-fem-topo img{width:40px;height:auto}
+.ganhos{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.ganhos li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:18px 0;border-top:1px solid rgba(255,238,210,.12);transition:transform .5s var(--ease)}
+.ganhos li:hover{transform:translateX(4px)}
+.ic-g{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ouro);background:rgba(216,180,106,.1);box-shadow:inset 0 0 0 1px rgba(216,180,106,.35);transition:background .4s,color .4s,box-shadow .4s}
+.ic-g svg{width:22px;height:22px}
+.ganhos li:hover .ic-g{background:var(--gold);color:var(--vinho-fundo);box-shadow:0 0 22px -4px rgba(216,180,106,.7)}
+.ganhos b{display:block;font:600 .98rem/1.3 var(--sans);color:var(--creme)}
+.ganhos p{margin:4px 0 0;font-size:.86rem;line-height:1.5;color:rgba(255,238,210,.7)}
+@media (max-width:1000px){.duelo{grid-template-columns:1fr}}
+@media (max-width:600px){.ganhos{grid-template-columns:1fr}.lado-trad{padding:22px}}
+
+/* MENTOR */
+.mentor{background:var(--branco)}
+.mentor .grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,96px);align-items:start}
+.foto-mentor{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 50px 80px -50px rgba(73,11,26,.7)}
+.foto-mentor img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.03);will-change:transform}
+.foto-mentor::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,6,16,.75) 0%,rgba(43,6,16,.15) 38%,transparent 60%);pointer-events:none}
+.foto-mentor .cred{z-index:1}
+.foto-mentor .cred{position:absolute;left:18px;right:18px;bottom:18px;padding:18px 20px;border-radius:10px;background:rgba(43,6,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--creme);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.foto-mentor .cred b{font:400 1.4rem/1 var(--serif)}
+.foto-mentor .cred span{font:600 9.5px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.historia{display:grid;gap:0;margin-top:34px;border-left:1px solid var(--linha)}
+.historia div{padding:0 0 26px 26px;position:relative}
+.historia div::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--creme);border:1px solid var(--bronze)}
+.historia small{font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+.historia p{margin:8px 0 0;color:var(--texto);font-size:.96rem;max-width:56ch}
+.citacao{margin:10px 0 0;padding:28px 0 0;border-top:1px solid var(--linha);font:300 italic clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--serif);color:var(--vinho)}
+.citacao footer{margin-top:14px;font:600 10px/1 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+@media (max-width:900px){.mentor .grade{grid-template-columns:1fr}.foto-mentor{max-width:520px;aspect-ratio:4/5}}
+@media (max-width:560px){.foto-mentor{aspect-ratio:1/1.1}.foto-mentor .cred{left:12px;right:12px;bottom:12px;padding:14px 16px}}
+
+/* MANIFESTO */
+.manifesto{background:var(--vinho);color:var(--creme);overflow:hidden}
+.manifesto .coluna{position:absolute;right:-60px;top:50%;width:min(420px,46vw);transform:translateY(-50%);opacity:.14;pointer-events:none}
+.manifesto p.grande{position:relative;margin:34px 0 0;font:300 clamp(1.9rem,3.8vw,3.3rem)/1.18 var(--serif);max-width:24ch;letter-spacing:-.005em}
+.manifesto p.grande .w{opacity:.28;transition:opacity .5s,color .5s}
+.manifesto p.grande .w.on{opacity:1}
+.manifesto p.grande .w.ouro.on{color:var(--ouro-claro);font-style:italic}
+
+/* FAQ */
+.faq .grade{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(40px,6vw,90px)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;cursor:pointer;font:500 1.04rem/1.4 var(--sans);color:var(--vinho)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .x{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--linha);position:relative;transition:transform .5s var(--ease),background .3s}
+.faq summary .x::before,.faq summary .x::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--vinho);transform:translate(-50%,-50%)}
+.faq summary .x::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary .x{transform:rotate(45deg);background:var(--vinho)}
+.faq details[open] summary .x::before,.faq details[open] summary .x::after{background:var(--creme)}
+.faq .resp{overflow:hidden}
+.faq .resp p{margin:0 0 24px;max-width:62ch;color:var(--texto-suave)}
+@media (max-width:900px){.faq .grade{grid-template-columns:1fr}}
+
+/* CTA FINAL */
+.final{background:radial-gradient(90% 120% at 50% 0%,#6A1730,var(--vinho) 45%,var(--vinho-fundo));color:var(--creme);text-align:center;overflow:hidden;isolation:isolate}
+.final canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.final .emblema{width:150px;margin:0 auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.final h2{font-size:clamp(3rem,7vw,6.2rem);margin-top:30px;line-height:.95}
+.final .lead{margin:24px auto 0}
+.final .acoes{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:38px}
+.tres{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px;margin-top:56px;font:500 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--ouro)}
+footer.rodape{background:var(--vinho-fundo);color:rgba(255,238,210,.55);font-size:.8rem;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+footer.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:left}
+
+/* barra fixa mobile */
+.barra-mobile{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(43,6,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(216,180,106,.3);display:none;transform:translateY(110%);transition:transform .5s var(--ease)}
+.barra-mobile.on{transform:none}
+.barra-mobile .btn{width:100%;--h:50px}
+@media (max-width:760px){.barra-mobile{display:block}}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid var(--ouro);pointer-events:none;z-index:100;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,opacity .3s;mix-blend-mode:normal;opacity:0}
+.cursor.ponto{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--ouro);border:0}
+.cursor.grande{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(216,180,106,.14)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .js .sobe-in:not(.in){transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CB8E"/><stop offset=".5" stop-color="#C9A25E"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs></svg>
+<div class="aviso" aria-label="Avisos da turma">
+  <div class="trilho" aria-hidden="true">
+    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 04 de dezembro</span><span><i>◆</i></span><span>20 aulas · 40 temas · 5 meses</span><span><i>◆</i></span><span>Entrada por aplicação</span><span><i>◆</i></span><span>Saúde hormonal feminina</span><span><i>◆</i></span>
+    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 04 de dezembro</span><span><i>◆</i></span><span>20 aulas · 40 temas · 5 meses</span><span><i>◆</i></span><span>Entrada por aplicação</span><span><i>◆</i></span><span>Saúde hormonal feminina</span><span><i>◆</i></span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Fem Horm Academy, início">
+      <img class="m-creme" src="assets/assinatura-creme.svg" alt="">
+      <img class="m-vinho" src="assets/assinatura-vinho.svg" alt="">
+    </a>
+    <ul>
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#caso">O método</a></li>
+      <li><a href="#entrega">A mentoria</a></li>
+      <li><a href="#mentor">O mentor</a></li>
+      <li><a href="#perguntas">Perguntas</a></li>
+    </ul>
+    <a class="btn btn-ouro magnetico" href="#aplicar">Aplicar <span class="seta">→</span></a>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="fundo"></div>
+  <canvas id="fios-hero" aria-hidden="true"></canvas>
+  <div class="wrap grade">
+    <div>
+      <span class="eyebrow claro">Mentoria em saúde hormonal feminina</span>
+      <h1 id="h-hero">
+        <span class="l"><span>Além dos</span></span>
+        <span class="l"><span>protocolos.</span></span>
+        <span class="l"><span><em>A ciência por trás<br>de cada decisão.</em></span></span>
+      </h1>
+      <p class="lead">Uma formação médica de alto padrão com o Dr. Heitor Matos: aulas, discussão de casos reais e acompanhamento próximo para você conduzir suas pacientes com segurança no consultório particular.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro magnetico" href="#aplicar">Quero aplicar para a turma <span class="seta">→</span></a>
+        <a class="btn btn-linha magnetico" href="#caso">Ver o método na prática</a>
+      </div>
+      <div class="contagem" aria-live="off">
+        <span>A turma começa em</span>
+        <div class="cx" id="contagem">
+          <div><b data-u="d">07</b><small>dias</small></div>
+          <div><b data-u="h">00</b><small>horas</small></div>
+          <div><b data-u="m">00</b><small>min</small></div>
+          <div><b data-u="s">00</b><small>seg</small></div>
+        </div>
+      </div>
+      <div class="selos">
+        <span>CRM 21.244</span>
+        <span>Certificação MSCP · The Menopause Society</span>
+      </div>
+    </div>
+    <div class="retrato" id="retrato">
+      <div class="contorno dois"></div>
+      <div class="contorno"></div>
+      <div class="arco"><img src="assets/heitor-retrato-editorial.webp" alt="Dr. Heitor Matos" width="900" height="1200"></div>
+      <img class="selo" src="assets/selo-dourado.svg" alt="" data-par="-0.05">
+      <img class="mono" src="assets/monograma-dourado.webp" alt="" data-par="0.08">
+      <div class="nome"><strong>Dr. Heitor Matos</strong><small>Idealizador da Fem Horm Academy</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FITA -->
+<div class="fita" aria-hidden="true">
+  <div class="banda sobre"><div class="t"><span>Fundamentos científicos</span><span>Discussões clínicas</span><span>Mais segurança</span><span>Análise de casos</span><span>Autonomia</span><span>Fundamentos científicos</span><span>Discussões clínicas</span><span>Mais segurança</span><span>Análise de casos</span><span>Autonomia</span></div></div>
+  <div class="banda"><div class="t"><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span></div></div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="secao problema" aria-labelledby="h-prob">
+  <div class="wrap grade">
+    <div class="sobe-in">
+      <span class="eyebrow">Contexto</span>
+      <h2 id="h-prob" style="margin-top:22px">Ter acesso à informação <em>não significa saber aplicá-la.</em></h2>
+      <p class="lead" style="margin-top:22px">Cursos, congressos, estudos e protocolos ampliaram o que se sabe. O desafio agora é interpretar abordagens diferentes e transformar tudo isso em decisões aplicáveis à paciente que está na sua frente.</p>
+      <div class="nuvem" id="nuvem">
+        <div class="ctrl"><button class="mini" id="organizar" type="button">Organizar o raciocínio</button></div>
+        <svg id="nuvem-fios" aria-hidden="true"></svg>
+        <span class="chip" data-x="18" data-y="24">Cursos</span>
+        <span class="chip" data-x="58" data-y="26">Congressos</span>
+        <span class="chip" data-x="40" data-y="42">Estudos</span>
+        <span class="chip" data-x="80" data-y="46">Protocolos</span>
+        <span class="chip" data-x="20" data-y="60">Atualizações</span>
+        <div class="decisao"><small>A saída</small>Decisões aplicáveis à realidade clínica</div>
+      </div>
+      <p class="legenda">Arraste as informações ou toque em “Organizar o raciocínio”.</p>
+    </div>
+    <div class="sobe-in">
+      <span class="eyebrow">O que trava a maioria dos médicos</span>
+      <ul class="desafios" style="margin-top:26px">
+        <li class="aberto"><button type="button" aria-expanded="true"><span class="n">01</span><span class="t">Insegurança clínica</span><span class="mais"></span></button>
+          <div class="corpo"><div><p>Dificuldade em transformar conhecimento teórico em decisões fundamentadas diante de situações clínicas complexas.</p></div></div></li>
+        <li><button type="button" aria-expanded="false"><span class="n">02</span><span class="t">Excesso de informações</span><span class="mais"></span></button>
+          <div class="corpo"><div><p>Diferentes protocolos, estudos e abordagens que exigem capacidade crítica de interpretação.</p></div></div></li>
+        <li><button type="button" aria-expanded="false"><span class="n">03</span><span class="t">Falta de direcionamento</span><span class="mais"></span></button>
+          <div class="corpo"><div><p>Faltam espaços qualificados para discutir casos, esclarecer dúvidas e compartilhar experiências com quem já conduz pacientes há anos.</p></div></div></li>
+        <li><button type="button" aria-expanded="false"><span class="n">04</span><span class="t">Busca por diferenciação</span><span class="mais"></span></button>
+          <div class="corpo"><div><p>O desejo de construir uma atuação mais especializada, segura e reconhecida profissionalmente.</p></div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="secao transicao" id="para-quem" aria-labelledby="h-quem">
+  <div class="wrap">
+    <div class="grade">
+    <div class="sobe-in">
+      <span class="eyebrow">Para quem é</span>
+      <h2 id="h-quem" style="margin-top:22px">Dos plantões <em>ao consultório particular.</em></h2>
+    </div>
+    <div class="sobe-in">
+      <p class="lead">Para médicos que querem deixar a rotina de plantões e construir uma carreira sólida no consultório, com segurança clínica e autonomia profissional na saúde hormonal feminina.</p>
+      <div class="especialidades" aria-label="Áreas de atuação">
+        <span>Nutrologia</span><span>Endocrinologia</span><span>Medicina do Emagrecimento</span><span>Medicina Integrativa</span><span>Ginecologia</span>
+      </div>
+    </div>
+    </div>
+    <div class="travessia" id="travessia">
+      <article class="lado hoje sobe-in">
+        <div class="painel">
+          <span class="pilula">Hoje</span>
+          <svg class="ic-grande" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <circle cx="46" cy="48" r="24" stroke="url(#g-ouro)" stroke-width="2"/>
+            <path d="M46 34v14l9 6" stroke="url(#g-ouro)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M74 18a9 9 0 1 0 8 12 7 7 0 0 1-8-12z" fill="url(#g-ouro)"/>
+          </svg>
+          <h3>Nos plantões</h3>
+        </div>
+        <ul>
+          <li>Cansaço físico e emocional da rotina de plantões.</li>
+          <li>Renda que depende de mais plantões.</li>
+          <li>Insegurança para começar a atender em consultório.</li>
+          <li>Dificuldade em transformar teoria em decisão clínica.</li>
+        </ul>
+      </article>
+      <article class="lado depois sobe-in" id="consultorio" role="button" tabindex="0" aria-pressed="false" aria-label="No consultório: toque para iluminar">
+        <div class="painel">
+          <span class="pilula">Aonde quer chegar</span><span class="dica-toque" aria-hidden="true">✦ Toque</span>
+          <svg class="ic-grande" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M28 80V40a18 18 0 0 1 36 0v40" stroke="url(#g-ouro)" stroke-width="2"/>
+            <path d="M20 80h56" stroke="url(#g-ouro)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="56" cy="60" r="2.4" fill="url(#g-ouro)"/>
+            <path d="M38 32h16" stroke="url(#g-ouro)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>No consultório</h3>
+        </div>
+        <ul>
+          <li>Agenda própria no consultório particular.</li>
+          <li>Segurança e autonomia nas decisões clínicas.</li>
+          <li>Reconhecimento pela qualidade do atendimento.</li>
+          <li>Previsibilidade financeira e qualidade de vida.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASO -->
+<section class="secao caso dark" id="caso" aria-labelledby="h-caso">
+  <div class="fundo"></div>
+  <div class="wrap">
+    <div class="cabeca sobe-in">
+      <div class="linha-eyebrow"><span class="eyebrow">Exercício clínico</span><span class="pilula clara">3 perguntas · 2 minutos</span></div>
+      <h2 id="h-caso">Antes de aplicar, <em>teste seu raciocínio.</em></h2>
+      <p class="lead">Um caso como os que discutimos toda semana na mentoria, com uma pergunta para cada etapa da decisão. É opcional, mas vale a pena: o seu resultado segue junto com a sua aplicação.</p>
+    </div>
+    <ol class="porques sobe-in" aria-label="Por que responder">
+      <li><b>01</b><span>Veja como você conduz esse caso hoje.</span></li>
+      <li><b>02</b><span>Compare com o raciocínio discutido na mentoria.</span></li>
+      <li><b>03</b><span>Leve o resultado para a aplicação e mostre seu ponto de partida.</span></li>
+    </ol>
+    <div class="grade">
+      <aside class="ficha sobe-in">
+        <span class="rot">O caso</span>
+        <h3>Paciente de 49 anos</h3>
+        <p>Ciclos irregulares há oito meses, fogachos noturnos, insônia e queda de libido. Chega com exames de outro serviço e pergunta se já pode “começar o hormônio”.</p>
+        <div class="tags"><span>Transição menopausal</span><span>Sono</span><span>Sexualidade</span><span>Exames prévios</span></div>
+        <p class="aviso-etico">Caso ilustrativo, para fins educacionais. Nas aulas, as simulações são feitas sem dados identificáveis de pacientes.</p>
+      </aside>
+      <div class="quiz sobe-in" id="quiz" aria-live="polite">
+        <div class="quiz-topo">
+          <span class="etapa-q" id="q-etapa">Pergunta 1 de 3 · Ouvir a história</span>
+          <span class="pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+        </div>
+        <div id="q-corpo"></div>
+      </div>
+    </div>
+    <div class="numeros" id="numeros">
+      <div><b class="num" data-alvo="20">0</b><span>Aulas ao vivo</span></div>
+      <div><b class="num" data-alvo="40">0</b><span>Temas, dois por aula</span></div>
+      <div><b class="num" data-alvo="6">0</b><span>Módulos</span></div>
+      <div><b class="num" data-alvo="5">0</b><span>Hotseats clínicos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO + FORM -->
+<section class="secao metodo" id="entrega" aria-labelledby="h-met">
+  <div class="wrap">
+    <div class="cabeca sobe-in">
+      <span class="eyebrow">A mentoria</span>
+      <h2 id="h-met">Profundidade de formação, <em>proximidade de mentoria.</em></h2>
+      <p class="lead">A profundidade científica de uma formação avançada com a proximidade de quem acompanha o seu raciocínio caso a caso.</p>
+    </div>
+    <div class="grade">
+      <div>
+        <div class="pilares">
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">Semanal</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M14 33h12M20 28v5"/><path d="M17 14l7 4-7 4z" fill="currentColor"/></svg></div>
+            <div class="txt"><h3>Aulas ao vivo</h3>
+            <p>Dois temas por aula, duas horas de encontro. Os últimos 20 minutos são sempre de casos clínicos. Tudo fica gravado na plataforma.</p></div>
+          </article>
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">Mensal</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="15" r="6"/><path d="M9 34c1.5-6 6-9 11-9s9.5 3 11 9"/><path d="M30 6l2 3 3 .5-2.2 2 .6 3-2.4-1.4-2.6 1.4.6-3L26.8 9.5l3-.5z" fill="currentColor" stroke="none"/></svg></div>
+            <div class="txt"><h3>Hotseats clínicos</h3>
+            <p>No fim de cada mês, um encontro bônus para levar seus casos e dúvidas e ver diferentes possibilidades de raciocínio.</p></div>
+          </article>
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">Aplicado</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 30V12a3 3 0 013-3h18a3 3 0 013 3v10a3 3 0 01-3 3H15l-7 5z"/><path d="M14 15h12M14 20h8"/></svg></div>
+            <div class="txt"><h3>Simulações de atendimento</h3>
+            <p>Consultas simuladas para acompanhar a avaliação das queixas, a interpretação do contexto e a discussão das decisões.</p></div>
+          </article>
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">A confirmar</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 32L26 14"/><path d="M24 10l6 6M22 12l6 6"/><path d="M30 8l2 2"/><circle cx="10" cy="30" r="1.5" fill="currentColor"/></svg></div>
+            <div class="txt"><h3>Hands-on</h3>
+            <p>Encontros práticos previstos para implantes hormonais, com inserção e retirada. Programação e requisitos sujeitos à confirmação.</p></div>
+          </article>
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">Contínuo</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="13" cy="16" r="4.5"/><circle cx="27" cy="16" r="4.5"/><path d="M4 31c1-4.5 4.5-7 9-7s8 2.5 9 7M18 31c1-4.5 4.5-7 9-7s8 2.5 9 7"/></svg></div>
+            <div class="txt"><h3>Comunidade médica</h3>
+            <p>Grupo exclusivo entre mentorados para trocar experiências e manter a discussão educacional entre os encontros.</p></div>
+          </article>
+          <article class="pilar sobe-in">
+            <div class="painel"><span class="pilula">Direto</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 20c4-8 24-8 28 0-4 8-24 8-28 0z"/><circle cx="20" cy="20" r="4"/><path d="M20 6v3M20 31v3"/></svg></div>
+            <div class="txt"><h3>Acesso ao mentor</h3>
+            <p>Canal direto para dúvidas e discussões educacionais com o Dr. Heitor, complementando os encontros.</p></div>
+          </article>
+        </div>
+        <div class="temas sobe-in">
+          <h4>Os eixos dos 40 temas</h4>
+          <ol>
+            <li><span>01</span>Transição menopausal</li>
+            <li><span>02</span>Sintomas e avaliação clínica</li>
+            <li><span>03</span>Terapias hormonais</li>
+            <li><span>04</span>Doenças ginecológicas</li>
+            <li><span>05</span>Lipedema e condições associadas</li>
+            <li><span>06</span>Intercorrências e acompanhamento</li>
+            <li><span>07</span>Implantes hormonais</li>
+            <li><span>08</span>Discussão de casos clínicos</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside class="form-card" id="aplicar" aria-labelledby="h-form">
+        <img class="canto a" src="assets/coluna-capitel.svg" alt="">
+        <img class="canto b" src="assets/coluna-base.svg" alt="">
+        <div id="form-area">
+          <h3 id="h-form">Aplique para a <em>turma de fundação.</em></h3>
+          <p>Leva um minuto. O time da Fem Horm Academy lê cada aplicação e fala com você pelo WhatsApp.</p>
+          <p class="selo-ex" id="selo-ex" hidden><span>Exercício clínico: <b>0 de 3</b>. O resultado vai junto com a aplicação.</span></p>
+          <div class="etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <form id="form" novalidate>
+            <div class="campo"><input id="f-nome" name="nome" type="text" placeholder=" " autocomplete="name" required><label for="f-nome">Nome completo</label></div>
+            <div class="campo"><input id="f-whats" name="whatsapp" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="f-whats">WhatsApp com DDD</label></div>
+            <div class="campo"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">E-mail</label></div>
+            <div class="campo">
+              <select id="f-area" name="area" required>
+                <option value="">Escolha</option>
+                <option>Nutrologia</option><option>Endocrinologia</option><option>Medicina do Emagrecimento</option><option>Medicina Integrativa</option><option>Ginecologia</option><option>Outra área</option>
+              </select>
+              <label for="f-area">Área de atuação</label><span class="seta-sel">⌄</span>
+            </div>
+            <fieldset class="momento">
+              <legend>Seu momento hoje</legend>
+              <div class="ops">
+                <input type="radio" name="momento" id="m1" value="plantoes"><label for="m1">Faço plantões</label>
+                <input type="radio" name="momento" id="m2" value="transicao"><label for="m2">Em transição</label>
+                <input type="radio" name="momento" id="m3" value="consultorio"><label for="m3">Já atendo em consultório</label>
+              </div>
+            </fieldset>
+            <div class="isca" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="erro-envio" id="erro-envio" role="alert" hidden>Não conseguimos enviar agora. Confira sua conexão e tente de novo.</p>
+            <button class="btn btn-ouro" type="submit">Enviar minha aplicação <span class="seta">→</span></button>
+            <p class="letra-miuda">Seus dados ficam só com o time da Fem Horm Academy.</p>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section class="secao jornada dark" aria-labelledby="h-jor">
+  <div class="fundo"></div>
+  <div class="wrap" style="position:relative">
+    <div class="cabeca sobe-in">
+      <span class="eyebrow">A jornada</span>
+      <h2 id="h-jor">Cinco meses, <em>um fio condutor.</em></h2>
+      <p class="lead">O fio liga a evidência à decisão. A cada mês, o mesmo ritmo: aulas semanais, casos em toda aula e um hotseat para fechar o ciclo.</p>
+    </div>
+    <div class="linha-tempo" id="linha-tempo">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="g-fio" x1="0" x2="1"><stop offset="0" stop-color="#F1DDAE"/><stop offset=".5" stop-color="#D8B46A"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs>
+        <path d="M0 60 C 120 20, 180 100, 300 60 S 480 20, 600 60 S 780 100, 900 60 S 1080 20, 1200 60" fill="none" stroke="rgba(216,180,106,.2)" stroke-width="1"/>
+        <path id="fio-jornada" d="M0 60 C 120 20, 180 100, 300 60 S 480 20, 600 60 S 780 100, 900 60 S 1080 20, 1200 60" fill="none" stroke="url(#g-fio)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="meses">
+        <div class="mes"><span class="ponto"></span><small>04 dez</small><h4>Início</h4><p>Aula inaugural, acesso à plataforma e entrada no grupo.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 1</small><h4>4 aulas</h4><p>8 temas, casos em toda aula e o primeiro hotseat.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 2</small><h4>4 aulas</h4><p>8 temas e um hotseat para levar seus casos.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 3</small><h4>4 aulas</h4><p>8 temas e simulações de atendimento.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 4</small><h4>4 aulas</h4><p>8 temas e mais um hotseat clínico.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 5</small><h4>4 aulas</h4><p>Os últimos 8 temas e o hotseat de fechamento.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAÇÃO -->
+<section class="secao compara" aria-labelledby="h-comp">
+  <div class="wrap">
+    <div class="cabeca sobe-in">
+      <span class="eyebrow">Além do ensino tradicional</span>
+      <h2 id="h-comp">O diferencial está <em>no que você desenvolve.</em></h2>
+    </div>
+    <div class="duelo">
+      <div class="lado-trad sobe-in">
+        <span class="pilula">Ensino tradicional</span>
+        <ul>
+          <li>Transmissão de conteúdo e aulas expositivas.</li>
+          <li>Atualização teórica, sem discussão do seu caso.</li>
+          <li>Protocolos prontos para memorizar.</li>
+        </ul>
+      </div>
+      <div class="lado-fem sobe-in">
+        <div class="lado-fem-topo"><span class="pilula clara">Fem Horm Academy</span><img src="assets/monograma-dourado.webp" alt="" width="40" height="40"></div>
+        <ul class="ganhos">
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M11 3v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-6-10V3"/><path d="M7.5 15h9"/></svg></span><div><b>Ciência aplicada</b><p>Conhecimento científico aplicado à prática clínica.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3z"/><path d="M20 9v9l-3-2h-5"/></svg></span><div><b>Mentor por perto</b><p>Acompanhamento próximo e interação direta com o mentor.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/></svg></span><div><b>Casos reais</b><p>Discussão de casos e situações clínicas reais.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg></span><div><b>Leitura crítica</b><p>Interpretação de evidências e pensamento crítico.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Autonomia</b><p>Fortalecimento da autonomia profissional.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M7 20c.6-3.4 2.6-5 5-5s4.4 1.6 5 5M2.5 18c.4-2 1.5-3 3-3M21.5 18c-.4-2-1.5-3-3-3"/></svg></span><div><b>Comunidade</b><p>Comunidade médica orientada à troca e ao aprendizado contínuo.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTOR -->
+<section class="secao mentor" id="mentor" aria-labelledby="h-mentor">
+  <div class="wrap grade">
+    <div class="foto-mentor sobe-in">
+      <img id="foto-mentor" src="assets/heitor-autoridade.jpg" alt="Retrato do Dr. Heitor Matos, de braços cruzados" width="900" height="1406" loading="lazy">
+      <div class="cred"><b>Dr. Heitor Matos</b><span>CRM 21.244 · MSCP</span></div>
+    </div>
+    <div class="sobe-in">
+      <span class="eyebrow">Quem conduz</span>
+      <h2 id="h-mentor" style="margin-top:22px">A origem <em>de uma visão.</em></h2>
+      <div class="historia">
+        <div><small>A trajetória</small><p>Ao longo da prática clínica, o Dr. Heitor Matos passou a ser procurado por outros médicos para discutir casos, interpretar informações e entender diferentes abordagens da saúde hormonal feminina.</p></div>
+        <div><small>A necessidade</small><p>As conversas revelavam o mesmo ponto: mesmo com cursos, congressos e protocolos, muitos médicos tinham dificuldade de conectar os fundamentos científicos às particularidades de cada paciente.</p></div>
+        <div><small>A resposta</small><p>Daí nasceu a Fem Horm Academy: conhecimento científico, experiência prática e acompanhamento próximo, com o raciocínio clínico no centro. Certificado internacionalmente em menopausa pela The Menopause Society (MSCP).</p></div>
+      </div>
+      <blockquote class="citacao">Ensinar medicina exige mais do que compartilhar informações. Exige desenvolver a capacidade de pensar.<footer>Dr. Heitor Matos</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="secao manifesto" aria-labelledby="h-man">
+  <img class="coluna" src="assets/coluna-ionica.svg" alt="">
+  <div class="wrap">
+    <span class="eyebrow claro" id="h-man">Manifesto</span>
+    <p class="grande" id="manifesto">Acreditamos na medicina que respeita a *individualidade.* No conhecimento que exige *responsabilidade.* Na ciência que sustenta *decisões* *conscientes.* E no desenvolvimento profissional que amplia a capacidade de *cuidar.*</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="secao faq" id="perguntas" aria-labelledby="h-faq">
+  <div class="wrap grade">
+    <div class="sobe-in">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 id="h-faq" style="margin-top:22px">Antes de <em>aplicar.</em></h2>
+      <p class="lead" style="margin-top:18px">Ficou alguma dúvida? Envie sua aplicação e o time responde pelo WhatsApp.</p>
+    </div>
+    <div class="sobe-in" id="faq">
+      <details open><summary>Para quem é a mentoria?<span class="x"></span></summary><div class="resp"><p>Para médicos com atuação ou interesse em Nutrologia, Endocrinologia, Medicina do Emagrecimento, Medicina Integrativa e Ginecologia que querem aprofundar a saúde hormonal feminina e ganhar segurança para atender em consultório particular.</p></div></details>
+      <details><summary>Quando começa e quanto tempo dura?<span class="x"></span></summary><div class="resp"><p>A turma de fundação começa em 04 de dezembro. São cinco meses, com 20 aulas ao vivo, 40 temas e um hotseat clínico no fim de cada mês.</p></div></details>
+      <details><summary>Como funcionam as aulas?<span class="x"></span></summary><div class="resp"><p>Encontros online de duas horas, com dois temas por aula. Os últimos 20 minutos são dedicados a casos clínicos. As gravações ficam disponíveis em plataforma exclusiva.</p></div></details>
+      <details><summary>Vou poder discutir os meus casos?<span class="x"></span></summary><div class="resp"><p>Sim. Os hotseats mensais existem para isso, e o grupo de mentorados e o canal direto com o mentor complementam os encontros. As discussões são educacionais e sem dados identificáveis de pacientes.</p></div></details>
+      <details><summary>Como funciona o hands-on?<span class="x"></span></summary><div class="resp"><p>Estão previstos encontros práticos de implantes hormonais, com inserção e retirada. Programação, condições e requisitos ainda serão confirmados.</p></div></details>
+      <details><summary>Qual é o investimento?<span class="x"></span></summary><div class="resp"><p>O investimento e as condições da turma de fundação são apresentados pelo time depois da sua aplicação.</p></div></details>
+      <details><summary>Existe algum protocolo pronto?<span class="x"></span></summary><div class="resp"><p>Não. A proposta é o contrário: entender o raciocínio por trás de cada conduta para individualizar a decisão. Não prometemos fórmulas nem resultados garantidos.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="secao final dark" aria-labelledby="h-final">
+  <canvas id="fios-final" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="emblema sobe-in" src="assets/emblema-dourado.svg" alt="Emblema da Fem Horm Academy">
+    <h2 id="h-final" class="sobe-in">Da dúvida <em>à conduta.</em></h2>
+    <p class="lead sobe-in">A turma de fundação começa em 04 de dezembro, com entrada por aplicação.</p>
+    <div class="acoes sobe-in">
+      <a class="btn btn-ouro magnetico" href="#aplicar">Quero aplicar para a turma <span class="seta">→</span></a>
+    </div>
+    <div class="tres" aria-hidden="true"><span>Ciência</span><span>Raciocínio</span><span>Individualização</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="assets/assinatura-creme.svg" alt="Fem Horm Academy">
+    <span>Educação médica continuada em saúde hormonal feminina · Dr. Heitor Matos · CRM 21.244</span>
+    <span>© 2026 Fem Horm Academy</span>
+  </div>
+</footer>
+
+<div class="barra-mobile" id="barra-mobile"><a class="btn btn-ouro" href="#aplicar">Aplicar para a turma <span class="seta">→</span></a></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script>
+(function(){
+  /* Endereço que recebe as aplicações: a URL do Apps Script da planilha (termina em /exec).
+     Vazio = modo prévia, nada é enviado. Passo a passo em integracao/COMO-CONECTAR.md */
+  const DESTINO = '';
+
+  document.documentElement.classList.add('js');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+  /* ---------- fios dourados (canvas) ---------- */
+  function fios(canvas, opts){
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w=0,h=0,dpr=Math.min(devicePixelRatio||1,2), mx=.7, my=.4, tmx=.7, tmy=.4, t=0, visivel=true;
+    function tam(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+    tam(); addEventListener('resize',tam);
+    canvas.parentElement.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width;tmy=(e.clientY-r.top)/r.height});
+    new IntersectionObserver(es=>{visivel=es[0].isIntersecting}).observe(canvas);
+    const N = opts.n||14;
+    function quadro(){
+      if(visivel){
+        t+= reduz?0:0.0045; mx+=(tmx-mx)*.04; my+=(tmy-my)*.04;
+        ctx.clearRect(0,0,w,h);
+        for(let i=0;i<N;i++){
+          const k=i/(N-1);
+          const g=ctx.createLinearGradient(0,0,w,h);
+          g.addColorStop(0,'rgba(241,221,174,0)');g.addColorStop(.35,`rgba(241,221,174,${.10+.22*(1-Math.abs(k-.5)*2)})`);g.addColorStop(.7,`rgba(216,180,106,${.18+.25*(1-Math.abs(k-.5)*2)})`);g.addColorStop(1,'rgba(169,130,74,0)');
+          ctx.strokeStyle=g; ctx.lineWidth=opts.lw||1; ctx.globalAlpha=opts.alpha||1;
+          ctx.beginPath();
+          const base=h*(opts.y0||.15)+k*h*(opts.spread||.75);
+          const amp=h*.12;
+          for(let x=-20;x<=w+20;x+=18){
+            const u=x/w;
+            const d=Math.exp(-((u-mx)**2)*6);
+            const y=base+Math.sin(u*3.2+t*2+k*.55)*amp*(.6+.4*Math.sin(t+k))+ (my*h-base)*d*.35 - u*h*.18*(opts.tilt||1);
+            x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);
+          }
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(quadro);
+    }
+    quadro();
+  }
+  fios($('#fios-hero'),{n:16,y0:.28,spread:.6,lw:1,alpha:.75});
+  fios($('#fios-final'),{n:12,y0:.35,spread:.5,lw:1,tilt:.4});
+
+  /* ---------- nav, progresso, barra mobile ---------- */
+  const nav=$('#nav'), prog=$('#progresso'), hero=$('.hero'), bm=$('#barra-mobile');
+  function rolar(){
+    const y=scrollY, H=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform=`scaleX(${H>0?y/H:0})`;
+    const hb=hero.getBoundingClientRect().bottom;
+    nav.classList.toggle('solida', hb<80); nav.classList.toggle('rolou', y>10 && hb>=80);
+    bm.classList.toggle('on', hb<0 && $('#aplicar').getBoundingClientRect().top>innerHeight*0.9 || (hb<0 && $('#aplicar').getBoundingClientRect().bottom<0));
+  }
+  addEventListener('scroll',rolar,{passive:true}); rolar();
+
+  /* ---------- reveal (só transform: o conteúdo já está visível) ---------- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  $$('.sobe-in').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>2? (([...el.parentElement.children].indexOf(el))%6)*70:0)+'ms';io.observe(el)});
+
+  /* ---------- contagem regressiva ---------- */
+  const alvo=new Date('2026-12-04T19:00:00-03:00').getTime();
+  const cx=$('#contagem');
+  function conta(){
+    let d=Math.max(0,alvo-Date.now());
+    const v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+    $$('b',cx).forEach(b=>{const n=String(v[b.dataset.u]).padStart(2,'0'); if(b.textContent!==n)b.textContent=n});
+    if(d===0) cx.parentElement.querySelector('span').textContent='A turma já começou';
+  }
+  conta(); setInterval(conta,1000);
+
+  /* ---------- parallax hero ---------- */
+  const ret=$('#retrato');
+  if(!reduz && matchMedia('(pointer:fine)').matches){
+    hero.addEventListener('pointermove',e=>{
+      const r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      $$('[data-par]',ret).forEach(el=>{const k=+el.dataset.par*100; el.style.translate=`${x*k}px ${y*k}px`});
+      $('.arco',ret).style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+    });
+    hero.addEventListener('pointerleave',()=>{$$('[data-par]',ret).forEach(el=>el.style.translate='');$('.arco',ret).style.transform=''});
+  }
+
+  /* ---------- nuvem de informações ---------- */
+  const nuvem=$('#nuvem'), svg=$('#nuvem-fios'), chips=$$('.chip',nuvem), dec=$('.decisao',nuvem);
+  chips.forEach(c=>{c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%'});
+  function desenhaFios(){
+    const r=nuvem.getBoundingClientRect(), dr=dec.getBoundingClientRect();
+    const tx=dr.left-r.left+dr.width/2, ty=dr.top-r.top;
+    svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+    svg.innerHTML=chips.map(c=>{const cr=c.getBoundingClientRect();const x=cr.left-r.left+cr.width/2,y=cr.top-r.top+cr.height/2;
+      return `<path d="M${x} ${y} C ${x} ${(y+ty)/2}, ${tx} ${(y+ty)/2-20}, ${tx} ${ty}" fill="none" stroke="${nuvem.classList.contains('organizada')?'#B48C4F':'rgba(73,11,26,.18)'}" stroke-width="${nuvem.classList.contains('organizada')?1.4:1}" stroke-dasharray="${nuvem.classList.contains('organizada')?'0':'3 5'}"/>`}).join('');
+  }
+  let organizada=false;
+  function organizar(on){
+    organizada=on; nuvem.classList.toggle('organizada',on);
+    $('#organizar').textContent=on?'Voltar ao excesso':'Organizar o raciocínio';
+    chips.forEach((c,i)=>{
+      if(on){const P=(nuvem.clientWidth<520?[[27,24],[73,24],[27,40],[73,40],[50,56]]:[[22,26],[50,26],[78,26],[34,46],[66,46]])[i];c.style.left=P[0]+'%';c.style.top=P[1]+'%';c.style.background='#490B1A';c.style.color='#FFEED2'}
+      else{c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%';c.style.background='';c.style.color=''}
+    });
+    anima(1500);
+  }
+  function anima(ms){const fim=performance.now()+ms;(function f(){desenhaFios();if(performance.now()<fim)requestAnimationFrame(f)})()}
+  $('#organizar').addEventListener('click',()=>organizar(!organizada));
+  // arrastar
+  chips.forEach(c=>{
+    c.addEventListener('pointerdown',e=>{
+      e.preventDefault(); c.setPointerCapture(e.pointerId); c.style.transition='none';
+      const mv=ev=>{const r=nuvem.getBoundingClientRect();
+        const x=Math.min(92,Math.max(8,(ev.clientX-r.left)/r.width*100)), y=Math.min(70,Math.max(10,(ev.clientY-r.top)/r.height*100));
+        c.style.left=x+'%';c.style.top=y+'%';c.dataset.x=x;c.dataset.y=y;desenhaFios()};
+      const up=()=>{c.style.transition='';c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
+      c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);
+    });
+  });
+  // flutuar suave
+  if(!reduz){let tt=0;(function boia(){tt+=.012;if(!organizada){chips.forEach((c,i)=>{c.style.translate=`${Math.sin(tt+i*1.7)*6}px ${Math.cos(tt*1.2+i)*5}px`})}else chips.forEach(c=>c.style.translate='');desenhaFios();requestAnimationFrame(boia)})()}
+  addEventListener('resize',desenhaFios); desenhaFios();
+  // organiza sozinho quando entra na tela pela primeira vez
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>organizar(true),1400);setTimeout(()=>{},0);o.disconnect()}},{threshold:.6}).observe(nuvem);
+
+  /* ---------- acordeões ---------- */
+  $$('.desafios li').forEach(li=>{
+    const b=$('button',li);
+    b.addEventListener('click',()=>{const on=!li.classList.contains('aberto');$$('.desafios li').forEach(o=>{o.classList.remove('aberto');$('button',o).setAttribute('aria-expanded','false')});if(on){li.classList.add('aberto');b.setAttribute('aria-expanded','true')}});
+  });
+
+  /* ---------- plantões -> consultório: o fio entre os dois cards ---------- */
+  const cons=$('#consultorio');
+  function acende(){const on=!cons.classList.contains('aceso');cons.classList.toggle('aceso',on);cons.setAttribute('aria-pressed',on)}
+  cons.addEventListener('click',acende);
+  cons.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();acende()}});
+
+  /* ---------- exercício clínico ---------- */
+  const PERG=[
+    {etapa:'Ouvir a história', q:'Ela quer saber se já pode “começar o hormônio”. Qual é o seu primeiro passo?',
+     ops:['Iniciar a terapia hormonal: os sintomas são típicos da transição.',
+          'Pedir novas dosagens hormonais para confirmar a menopausa.',
+          'Aprofundar a história: evolução dos sintomas, impacto no dia a dia, antecedentes de mama, trombose e doença cardiovascular, e o que ela espera do tratamento.'],
+     certa:2, expl:'A decisão começa na história. É ela que mostra o que pesa para essa paciente e o que pode contraindicar cada opção, antes de qualquer exame ou prescrição.'},
+    {etapa:'Ler o conjunto', q:'Os exames que ela trouxe mostram FSH dentro da faixa normal. Como você lê esse resultado?',
+     ops:['Ela ainda não está na transição; os sintomas devem ter outra causa.',
+          'Na transição os hormônios oscilam: um exame isolado não confirma nem exclui. O diagnóstico é clínico, olhando também tireoide, humor e medicações.',
+          'É preciso repetir a dosagem algumas vezes antes de decidir qualquer coisa.'],
+     certa:1, expl:'Um exame isolado não conta a história. Sintomas, idade, histórico e diagnósticos diferenciais são lidos em conjunto.'},
+    {etapa:'Decidir e ajustar', q:'A história não mostra contraindicações. Como você define a conduta?',
+     ops:['Um esquema padrão, que funciona para a maioria das pacientes.',
+          'Esperar 12 meses sem menstruar para confirmar a menopausa e só então tratar.',
+          'Discutir com ela opções hormonais e não hormonais, com prós e contras, individualizar via, esquema e metas, e planejar a reavaliação.'],
+     certa:2, expl:'Não existe receita universal. A conduta é construída com a paciente e ajustada ao longo do acompanhamento.'}
+  ];
+  const PARTIDA=['Um ótimo ponto de partida.','Saber onde está a dúvida já é meio caminho. A mentoria constrói esse raciocínio do começo, com casos clínicos em toda aula.'];
+  const RES=[PARTIDA, PARTIDA,
+    ['Você está perto.','Uma das etapas ainda pede mais base. É exatamente esse tipo de lacuna que as aulas e os hotseats trabalham, caso a caso.'],
+    ['Seu raciocínio já segue o caminho.','Você conduziu o caso como discutimos na mentoria. Aqui o foco vai ser ganhar profundidade nos casos que fogem do padrão.']
+  ];
+  const quiz=$('#quiz'), corpoQ=$('#q-corpo'), etapaQ=$('#q-etapa'), pontosQ=$$('.pontos i',quiz);
+  let qi=0, resp=[];
+  window.exercicio='';
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function pergunta(){
+    const P=PERG[qi];
+    etapaQ.textContent=`Pergunta ${qi+1} de 3 · ${P.etapa}`;
+    pontosQ.forEach((d,i)=>d.classList.toggle('on',i<=qi));
+    corpoQ.innerHTML=`<div class="q-entra"><h3 class="perg">${esc(P.q)}</h3><div class="opcoes" role="group" aria-label="Alternativas">${
+      P.ops.map((o,i)=>`<button type="button" class="op" data-i="${i}"><span class="letra">${'ABC'[i]}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="q-volta"></div></div>`;
+    $$('.op',corpoQ).forEach(b=>b.addEventListener('click',()=>escolhe(+b.dataset.i)));
+  }
+  function escolhe(i){
+    const P=PERG[qi]; if(resp.length>qi) return;
+    resp.push(i);
+    const box=$('.opcoes',corpoQ); box.classList.add('respondida');
+    $$('.op',box).forEach((b,k)=>{b.disabled=true; if(k===P.certa)b.classList.add('certa'); else if(k===i)b.classList.add('errada')});
+    const acertou=i===P.certa, ultimo=qi===PERG.length-1;
+    $('#q-volta').innerHTML=`<div class="retorno q-entra"><b>${acertou?'Isso mesmo · na mentoria':'Como discutimos na mentoria'}</b>${esc(P.expl)}</div>
+      <div class="q-acoes"><button type="button" class="btn btn-ouro" id="q-prox">${ultimo?'Ver meu resultado':'Próxima pergunta'} <span class="seta">→</span></button></div>`;
+    $('#q-prox').addEventListener('click',()=>{ if(ultimo) resultado(); else {qi++; pergunta(); quiz.scrollIntoView({block:'nearest',behavior:reduz?'auto':'smooth'})} });
+  }
+  function resultado(){
+    const ac=resp.filter((r,i)=>r===PERG[i].certa).length, [t,txt]=RES[ac];
+    window.exercicio=`${ac}/3 · `+resp.map((r,i)=>`${i+1}${'ABC'[r]}`).join(' ');
+    etapaQ.textContent='Seu resultado'; pontosQ.forEach(d=>d.classList.add('on'));
+    corpoQ.innerHTML=`<div class="q-entra"><div class="placar"><b>${ac}/3</b><span>etapas conduzidas<br>como na mentoria</span></div>
+      <p class="res-titulo">${t}</p><p class="res-texto">${txt}</p>
+      <ul class="res-etapas">${PERG.map((P,i)=>{const ok=resp[i]===P.certa;return `<li class="${ok?'ok':'rever'}"><i>${ok?'✓':'·'}</i>${P.etapa}${ok?'':' · para aprofundar'}</li>`}).join('')}</ul>
+      <div class="q-acoes"><a class="btn btn-ouro" href="#aplicar">Levar o resultado para a aplicação <span class="seta">→</span></a><button type="button" class="btn btn-linha" id="q-refaz">Refazer</button></div></div>`;
+    $('#q-refaz').addEventListener('click',()=>{qi=0;resp=[];window.exercicio='';$('#selo-ex').hidden=true;pergunta()});
+    const selo=$('#selo-ex'); $('b',selo).textContent=`${ac} de 3`; selo.hidden=false;
+  }
+  pergunta();
+
+  /* ---------- contadores ---------- */
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+    $$('[data-alvo]').forEach(b=>{const a=+b.dataset.alvo, t0=performance.now(), dur=reduz?1:1600;
+      (function f(n){const k=Math.min(1,(n-t0)/dur), e=1-Math.pow(1-k,4);b.textContent=Math.round(a*e);if(k<1)requestAnimationFrame(f)})(t0);setTimeout(()=>b.textContent=a,dur+400)})
+  },{threshold:.4}).observe($('#numeros'));
+  $$('[data-alvo]').forEach(b=>b.textContent=b.dataset.alvo); // valor final já visível em repouso
+
+  /* ---------- formulário ---------- */
+  const form=$('#form'), etapas=$$('.etapas i');
+  function progresso(){
+    const ok=[ $('#f-nome').value.trim().length>2, $('#f-whats').value.replace(/\D/g,'').length>=10, /\S+@\S+\.\S+/.test($('#f-email').value), !!$('#f-area').value, !!form.querySelector('[name=momento]:checked') ];
+    etapas.forEach((e,i)=>e.classList.toggle('ok',ok[i])); return ok;
+  }
+  $('#f-whats').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
+    e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d; });
+  form.addEventListener('input',progresso); form.addEventListener('change',progresso);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const ok=progresso(); const ids=['f-nome','f-whats','f-email','f-area'];
+    ids.forEach((id,i)=>$('#'+id).parentElement.classList.toggle('erro',!ok[i]));
+    const primeiro=ids.find((id,i)=>!ok[i]); if(primeiro){$('#'+primeiro).focus();return}
+    if(!ok[4]){$('#m1').focus();return}
+    const nome=$('#f-nome').value.trim().split(' ')[0];
+    const btn=$('button[type=submit]',form), erro=$('#erro-envio');
+    const dados=new URLSearchParams({
+      nome:$('#f-nome').value.trim(), whatsapp:$('#f-whats').value.trim(), email:$('#f-email').value.trim(),
+      area:$('#f-area').value, momento:form.querySelector('[name=momento]:checked + label').textContent,
+      site:$('#f-site').value, exercicio:window.exercicio||'', pagina:location.href.split('#')[0].split('?')[0]
+    });
+    const q=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>dados.set(k,q.get(k)||''));
+    if(DESTINO){
+      erro.hidden=true; btn.disabled=true; btn.textContent='Enviando…';
+      try{ await fetch(DESTINO,{method:'POST',mode:'no-cors',body:dados}); }
+      catch(err){ btn.disabled=false; btn.innerHTML='Tentar de novo <span class="seta">→</span>'; erro.hidden=false; return; }
+    }
+    $('#form-area').innerHTML=`<div class="sucesso" role="status">
+      <svg class="cera" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="cera" cx=".4" cy=".35"><stop offset="0" stop-color="#8A2A41"/><stop offset=".6" stop-color="#5F1428"/><stop offset="1" stop-color="#3A0815"/></radialGradient></defs>
+      <path d="M60 6c8 0 10 6 17 8s13-1 17 6 0 12 3 18 9 9 9 17-6 10-8 17 1 13-6 17-12 0-18 3-9 9-17 9-10-6-17-8-13 1-17-6 0-12-3-18-9-9-9-17 6-10 8-17-1-13 6-17 12 0 18-3S52 6 60 6z" fill="url(#cera)"/>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#D8B46A" stroke-width="1.2" opacity=".8"/><circle cx="60" cy="60" r="29" fill="none" stroke="#D8B46A" stroke-width=".6" opacity=".5"/>
+      <image href="assets/monograma-dourado.webp" x="38" y="37" width="44" height="47"/></svg>
+      <h3>Aplicação recebida${nome?', '+nome.replace(/[<>&"]/g,''):''}.</h3>
+      <p>O time da Fem Horm Academy vai falar com você pelo WhatsApp informado para os próximos passos.</p>${DESTINO?'':'<p class="nota-previa">Prévia: nenhum dado foi enviado. O envio liga quando a planilha for conectada.</p>'}</div>`;
+    $('#aplicar').scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});
+  });
+
+  /* ---------- jornada: fio desenhado pela rolagem ---------- */
+  const fio=$('#fio-jornada'), lt=$('#linha-tempo'), meses=$$('.mes');
+  if(fio){const L=fio.getTotalLength();fio.style.strokeDasharray=L;
+    function jor(){const r=lt.getBoundingClientRect();let p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);p=Math.max(0,Math.min(1,p));
+      fio.style.strokeDashoffset=L*(1-p); meses.forEach((m,i)=>m.classList.toggle('on',p>=i/(meses.length)+.02))}
+    addEventListener('scroll',jor,{passive:true});jor();}
+
+  /* ---------- foto do mentor com parallax ---------- */
+  const fm=$('#foto-mentor');
+  if(!reduz)addEventListener('scroll',()=>{const r=fm.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;fm.style.transform=`scale(1.03) translateY(${k*-12}px)`},{passive:true});
+
+  /* ---------- manifesto palavra a palavra ---------- */
+  const man=$('#manifesto');
+  man.innerHTML=man.textContent.split(/\s+/).map(w=>{const o=/^\*.*\*$|^\*|\*$/.test(w);const t=w.replace(/\*/g,'');return `<span class="w${o?' ouro':''}">${t}</span>`}).join(' ');
+  const ws=$$('.w',man);
+  function manif(){const r=man.getBoundingClientRect();let p=(innerHeight*.8-r.top)/(r.height+innerHeight*.2);p=Math.max(0,Math.min(1,p));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
+  if(reduz) ws.forEach(w=>w.classList.add('on')); else {addEventListener('scroll',manif,{passive:true});manif()}
+
+  /* ---------- FAQ com altura animada ---------- */
+  $$('#faq details').forEach(d=>{
+    const s=$('summary',d), r=$('.resp',d);
+    s.addEventListener('click',e=>{
+      if(reduz) return; e.preventDefault();
+      if(d.open){const h=r.scrollHeight;r.animate([{height:h+'px'},{height:'0px'}],{duration:380,easing:'cubic-bezier(.2,.7,.1,1)'}).onfinish=()=>d.open=false}
+      else{d.open=true;const h=r.scrollHeight;r.animate([{height:'0px'},{height:h+'px'}],{duration:480,easing:'cubic-bezier(.2,.7,.1,1)'})}
+    });
+  });
+
+  /* ---------- botões magnéticos + cursor ---------- */
+  const fino=matchMedia('(pointer:fine)').matches && !reduz;
+  if(fino){
+    $$('.magnetico').forEach(b=>{
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+      b.addEventListener('pointerleave',()=>b.style.transform='');
+    });
+    const cur=$('#cursor'); let cx2=0,cy2=0,x=0,y=0;
+    addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cur.style.opacity=1});
+    document.addEventListener('pointerleave',()=>cur.style.opacity=0);
+    (function c(){cx2+=(x-cx2)*.2;cy2+=(y-cy2)*.2;cur.style.transform=`translate(${cx2}px,${cy2}px)`;requestAnimationFrame(c)})();
+    document.addEventListener('pointerover',e=>{
+      const alvo=e.target.closest('a,button,summary,input,select,label,.chip,.range');
+      cur.classList.toggle('grande',!!alvo && !e.target.closest('input,select'));
+    });
+  }
+})();
+</script>
+</body>
+</html>
