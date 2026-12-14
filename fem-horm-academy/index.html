@@ -107,7 +107,7 @@ h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
 .hero{position:relative;background:radial-gradient(120% 90% at 78% 10%,#6A1730 0%,var(--vinho) 42%,var(--vinho-fundo) 100%);color:var(--creme);margin-top:-76px;padding-top:76px;overflow:hidden;isolation:isolate}
 .hero .fundo{position:absolute;inset:0;background:url(assets/fios-vinho.webp) center/cover no-repeat;opacity:.55;mix-blend-mode:screen;z-index:-2}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 40%,#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.35) 40%,#000 70%)}
-.hero .grade{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-block:64px 88px;min-height:min(820px,calc(100svh - 36px))}
+.hero .grade{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding-block:64px 88px;min-height:min(820px,100svh)}
 .hero h1{font-size:clamp(2.9rem,6.4vw,5.7rem);line-height:.96;color:var(--creme);margin-top:26px}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .l>span{display:inline-block;animation:sobe 1.3s var(--ease) both}
@@ -133,9 +133,9 @@ h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
 .retrato .selo{position:absolute;width:30%;right:-9%;top:6%;animation:gira 40s linear infinite;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
 @keyframes flutua{50%{transform:translateY(-12px) rotate(-2deg)}}
 @keyframes gira{to{transform:rotate(360deg)}}
-.retrato .nome{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:2}
+.retrato .nome{position:absolute;left:12%;right:12%;bottom:26px;text-align:center;z-index:2}
 .retrato .nome strong{display:block;font:400 1.7rem/1 var(--serif);color:var(--creme)}
-.retrato .nome small{display:block;margin-top:8px;font:600 9.5px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.retrato .nome small{display:block;margin-top:10px;font:600 9px/1.7 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
 
 .contagem{display:flex;align-items:center;gap:20px;margin-top:28px;font:500 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,238,210,.6)}
 .contagem .cx{display:flex;gap:14px}
@@ -145,7 +145,7 @@ h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
 @media (max-width:900px){
   .hero .grade{grid-template-columns:1fr;padding-block:40px 72px;min-height:0}
   .retrato{order:-1;width:min(310px,74%);margin:28px auto 22px}
-  .retrato .mono{width:34%;left:-10%;bottom:24%}
+  .retrato .mono{width:30%;left:-12%;bottom:40%}
 }
 @media (max-width:520px){.nuvem .chip{font-size:9.5px;padding:7px 11px;letter-spacing:.1em}}
 
@@ -519,20 +519,70 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
 .hands h3{margin:12px 0 0;font:600 1.05rem/1.25 var(--sans);color:var(--vinho)}
 .hands p{margin:8px 0 0;font-size:.9rem;line-height:1.55;color:rgba(73,11,26,.75)}
 .hands p b{color:var(--vinho)}
-@media (max-width:520px){.nav .btn{padding:0 14px;letter-spacing:.12em;overflow:visible}.acoes-mentor .btn,.final .acoes .btn{width:100%;white-space:normal;height:auto;min-height:58px;padding:16px 20px;line-height:1.35;text-align:center}.niveis{grid-template-columns:1fr}.hands{flex-direction:column;gap:12px;padding:20px}.btn-grande{--h:58px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}.microcopy{gap:6px 14px;font-size:9.5px}}
+@media (max-width:520px){.nav .btn{padding:0 14px;letter-spacing:.1em;font-size:10px}.acoes-mentor .btn,.final .acoes .btn{width:100%;white-space:normal;height:auto;min-height:58px;padding:16px 20px;line-height:1.35;text-align:center}.niveis{grid-template-columns:1fr}.hands{flex-direction:column;gap:12px;padding:20px}.btn-grande{--h:58px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}.microcopy{gap:6px 14px;font-size:9.5px}}
 .numeros span br{display:none}
 @media (max-width:900px){.numeros span br{display:inline}}
+
+/* rodada 5: ícones nos travamentos e temas */
+.desafios button{grid-template-columns:52px 1fr 28px}
+.desafios .ic-d{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--papel);border:1px solid rgba(169,130,74,.35);color:#B48C4F;transition:background .4s,color .4s,box-shadow .4s}
+.desafios .ic-d svg{width:22px;height:22px}
+.desafios li.aberto .ic-d,.desafios button:hover .ic-d{background:var(--vinho);color:var(--ouro);box-shadow:0 10px 24px -12px rgba(73,11,26,.6)}
+.desafios .corpo p{margin-left:64px}
+@media (max-width:900px){.desafios button{grid-template-columns:52px 1fr 28px}.desafios .corpo p{margin-left:64px}}
+.temas{margin-top:28px;padding:clamp(24px,3vw,36px);border-radius:18px;color:var(--creme);background:radial-gradient(120% 120% at 100% 0%,#6A1730 0%,var(--vinho) 45%,var(--vinho-fundo) 100%);box-shadow:0 0 0 1px rgba(216,180,106,.35),0 40px 80px -46px rgba(43,6,16,.85);position:relative;overflow:hidden}
+.temas::before{content:"";position:absolute;inset:0;background:url(assets/fios-vinho-suave.webp) center/cover;opacity:.18;mix-blend-mode:screen;pointer-events:none}
+.temas>*{position:relative}
+.temas-topo h4{margin:16px 0 0;font:400 clamp(1.7rem,2.6vw,2.2rem)/1.1 var(--serif);letter-spacing:0;text-transform:none;color:var(--creme)}
+.temas-topo h4 em{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.temas-topo p{margin:10px 0 0;font-size:.92rem;color:rgba(255,238,210,.72);max-width:44ch}
+.temas ol{list-style:none;margin:24px 0 0;padding:0;columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.temas li{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid rgba(216,180,106,.22);border-radius:12px;background:rgba(255,238,210,.04);font:500 .92rem/1.3 var(--sans);color:var(--creme);transition:transform .4s var(--ease),border-color .4s,background .4s}
+.temas li:hover{padding-left:14px;transform:translateY(-3px);border-color:rgba(216,180,106,.6);background:rgba(255,238,210,.08);color:var(--creme)}
+.temas .ic-t{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(216,180,106,.12);color:var(--ouro);box-shadow:inset 0 0 0 1px rgba(216,180,106,.3)}
+.temas .ic-t svg{width:22px;height:22px}
+.temas .num-t{display:none}
+.temas li b{font-weight:600}
+@media (max-width:600px){.temas ol{grid-template-columns:1fr}}
+
+/* rodada 6: menu, espaços, linha do tempo, página de aplicação */
+.nav ul{gap:28px}
+.problema .grade{align-items:center}
+.nav ul a{white-space:nowrap}
+@media (max-width:1080px){.nav ul{display:none}}
+.transicao .grade{align-items:center}
+.transicao .grade .lead{margin-top:22px}
+.transicao .niveis{grid-template-columns:1fr;margin-top:0}
+@media (max-width:1000px){.transicao .grade{grid-template-columns:1fr;align-items:start}.transicao .niveis{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.transicao .niveis{grid-template-columns:1fr}}
+.metodo .grade{grid-template-columns:1fr}
+.pilares{grid-template-columns:repeat(3,minmax(0,1fr))}
+.temas ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.temas li{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
+@media (max-width:1000px){.pilares{grid-template-columns:repeat(2,minmax(0,1fr))}.temas ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.temas ol{grid-template-columns:1fr}.temas li{flex-direction:row;align-items:center;padding:14px}}
+@media (max-width:480px){.pilares{grid-template-columns:1fr}}
+.mentor .grade{align-items:start}
+.foto-mentor{position:sticky;top:104px}
+@media (max-width:1100px){.mentor .grade{grid-template-columns:.8fr 1.2fr;gap:36px}.foto-mentor{max-width:none;aspect-ratio:4/5}}
+@media (max-width:760px){.mentor .grade{grid-template-columns:1fr}.foto-mentor{position:relative;top:0;max-width:none;width:100%;aspect-ratio:4/5}}
+.trilha{position:absolute;left:8px;right:8px;top:59px;height:2px;background:rgba(216,180,106,.2);border-radius:2px}
+.trilha i{display:block;height:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);border-radius:2px}
+.meses{gap:14px}
+.mes{padding:96px 0 0}
+.mes .ponto{left:0}
+.card-mes{height:100%;padding:20px 18px 22px;border-radius:14px;border:1px solid rgba(216,180,106,.2);background:rgba(255,238,210,.03);transition:border-color .5s,background .5s,transform .5s var(--ease)}
+.mes.on .card-mes{border-color:rgba(216,180,106,.55);background:rgba(255,238,210,.06)}
+.topo-mes{display:flex;justify-content:space-between;align-items:baseline}
+.topo-mes b{font:300 2rem/1 var(--serif);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card-mes h4{margin-top:18px}
+.card-mes p{max-width:none}
+@media (max-width:900px){.trilha{display:none}.meses{gap:0}.mes{padding:0 0 18px 30px}.card-mes{height:auto}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CB8E"/><stop offset=".5" stop-color="#C9A25E"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs></svg>
-<div class="aviso" aria-label="Avisos da turma">
-  <div class="trilho" aria-hidden="true">
-    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 00/00</span><span><i>◆</i></span><span>6 meses · 6 módulos</span><span><i>◆</i></span><span>Suporte no WhatsApp</span><span><i>◆</i></span><span>Especializada em saúde hormonal feminina</span><span><i>◆</i></span>
-    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 00/00</span><span><i>◆</i></span><span>6 meses · 6 módulos</span><span><i>◆</i></span><span>Suporte no WhatsApp</span><span><i>◆</i></span><span>Especializada em saúde hormonal feminina</span><span><i>◆</i></span>
-  </div>
-</div>
-
+ 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="marca" href="#topo" aria-label="Fem Horm Academy, início">
@@ -541,12 +591,12 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     </a>
     <ul>
       <li><a href="#para-quem">Para quem</a></li>
-      <li><a href="#caso">O método</a></li>
-      <li><a href="#entrega">A mentoria</a></li>
-      <li><a href="#mentor">O mentor</a></li>
+      <li><a href="#caso">Método</a></li>
+      <li><a href="#entrega">Mentoria</a></li>
+      <li><a href="#mentor">Mentor</a></li>
       <li><a href="#perguntas">Perguntas</a></li>
     </ul>
-    <a class="btn btn-ouro magnetico" href="#aplicar">Quero entrar <span class="seta">→</span></a>
+    <a class="btn btn-ouro magnetico" href="aplicacao.html">Quero entrar <span class="seta">→</span></a>
   </div>
   <div class="progresso" id="progresso"></div>
 </header>
@@ -566,10 +616,9 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       </h1>
       <p class="lead">A mentoria do Dr. Heitor Matos para médicos que querem atender mulheres com segurança: aula, prática com casos reais e suporte direto com ele pelo WhatsApp.</p>
       <div class="acoes">
-        <a class="btn btn-ouro btn-grande magnetico" href="#aplicar">Quero entrar na mentoria <span class="seta">→</span></a>
+        <a class="btn btn-ouro btn-grande magnetico" href="aplicacao.html">Quero entrar na mentoria <span class="seta">→</span></a>
         <a class="btn btn-linha magnetico" href="#caso">Testar meu raciocínio</a>
       </div>
-      <p class="microcopy"><span>Aplicação em 1 minuto</span><span>Resposta pelo WhatsApp</span><span>Turma de fundação</span></p>
       <div class="contagem" aria-live="off">
         <span>A turma começa em</span>
         <div class="cx" id="contagem">
@@ -579,10 +628,6 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
           <div><b data-u="s">00</b><small>seg</small></div>
         </div>
       </div>
-      <div class="selos">
-        <span>CRM 21.244</span>
-        <span>Certificação MSCP · The Menopause Society</span>
-      </div>
     </div>
     <div class="retrato" id="retrato">
       <div class="contorno dois"></div>
@@ -590,7 +635,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <div class="arco"><img src="assets/heitor-mentor.jpg" alt="Dr. Heitor Matos, de braços cruzados" width="1179" height="1765"></div>
       <img class="selo" src="assets/selo-dourado.svg" alt="" data-par="-0.05">
       <img class="mono" src="assets/monograma-dourado.webp" alt="" data-par="0.08">
-      <div class="nome"><strong>Dr. Heitor Matos</strong><small>Idealizador da Fem Horm Academy</small></div>
+      <div class="nome"><strong>Dr. Heitor Matos</strong><small>Fundador e mentor<br>da Fem Horm Academy</small></div>
     </div>
   </div>
 </section>
@@ -623,13 +668,13 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="sobe-in">
       <span class="eyebrow">O que trava a maioria dos médicos</span>
       <ul class="desafios" style="margin-top:26px">
-        <li class="aberto"><button type="button" aria-expanded="true"><span class="n">01</span><span class="t">Insegurança clínica</span><span class="mais"></span></button>
+        <li class="aberto"><button type="button" aria-expanded="true"><span class="ic-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5M12 16h.01"/></svg></span><span class="t">Insegurança clínica</span><span class="mais"></span></button>
           <div class="corpo"><div><p>Dificuldade em transformar conhecimento teórico em decisões fundamentadas diante de situações clínicas complexas.</p></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="n">02</span><span class="t">Excesso de informações</span><span class="mais"></span></button>
+        <li><button type="button" aria-expanded="false"><span class="ic-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="13" height="11" rx="1.5"/><path d="M7 6h12.5A1.5 1.5 0 0 1 21 7.5V17M8 13h5M8 16h3"/></svg></span><span class="t">Excesso de informações</span><span class="mais"></span></button>
           <div class="corpo"><div><p>Diferentes protocolos, estudos e abordagens que exigem capacidade crítica de interpretação.</p></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="n">03</span><span class="t">Falta de direcionamento</span><span class="mais"></span></button>
+        <li><button type="button" aria-expanded="false"><span class="ic-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="t">Falta de direcionamento</span><span class="mais"></span></button>
           <div class="corpo"><div><p>Faltam espaços qualificados para discutir casos, esclarecer dúvidas e compartilhar experiências com quem já conduz pacientes há anos.</p></div></div></li>
-        <li><button type="button" aria-expanded="false"><span class="n">04</span><span class="t">Busca por diferenciação</span><span class="mais"></span></button>
+        <li><button type="button" aria-expanded="false"><span class="ic-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><span class="t">Busca por diferenciação</span><span class="mais"></span></button>
           <div class="corpo"><div><p>O desejo de construir uma atuação mais especializada, segura e reconhecida profissionalmente.</p></div></div></li>
       </ul>
     </div>
@@ -643,9 +688,9 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="sobe-in">
       <span class="eyebrow">Para quem é</span>
       <h2 id="h-quem" style="margin-top:22px">Dos plantões <em>ao consultório particular.</em></h2>
+      <p class="lead">Uma mentoria especializada em saúde hormonal feminina, para médicos que querem construir uma carreira sólida no consultório, com segurança e autonomia.</p>
     </div>
     <div class="sobe-in">
-      <p class="lead">Uma mentoria especializada em saúde hormonal feminina, para médicos que querem construir uma carreira sólida no consultório, com segurança e autonomia.</p>
       <div class="niveis" aria-label="Para quem a mentoria serve">
         <div><b>Começando do zero</b><span>Você ainda não tem nenhuma noção de saúde hormonal e quer aprender do começo, com prática.</span></div>
         <div><b>Já atende e quer ir além</b><span>Você já tem experiência na área e quer se aprofundar e ganhar mais segurança nas condutas.</span></div>
@@ -670,9 +715,9 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
           <li>Dificuldade em transformar teoria em decisão clínica.</li>
         </ul>
       </article>
-      <article class="lado depois sobe-in" id="consultorio" role="button" tabindex="0" aria-pressed="false" aria-label="No consultório: toque para iluminar">
+      <article class="lado depois sobe-in" id="consultorio" role="button" tabindex="0" aria-pressed="false" aria-label="No consultório">
         <div class="painel">
-          <span class="pilula">Aonde quer chegar</span><span class="dica-toque" aria-hidden="true">✦ Toque</span>
+          <span class="pilula">Aonde quer chegar</span>
           <svg class="ic-grande" viewBox="0 0 96 96" fill="none" aria-hidden="true">
             <path d="M28 80V40a18 18 0 0 1 36 0v40" stroke="url(#g-ouro)" stroke-width="2"/>
             <path d="M20 80h56" stroke="url(#g-ouro)" stroke-width="2" stroke-linecap="round"/>
@@ -783,55 +828,24 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
           </div>
         </div>
         <div class="temas sobe-in">
-          <h4>Os eixos dos 40 temas</h4>
+          <div class="temas-topo">
+            <span class="pilula clara">Conteúdo</span>
+            <h4>Os eixos dos <em>40 temas</em></h4>
+            <p>Tudo o que você precisa dominar em saúde hormonal feminina, organizado em oito eixos.</p>
+          </div>
           <ol>
-            <li><span>01</span>Perimenopausa</li>
-            <li><span>02</span>Transição e menopausa</li>
-            <li><span>03</span>Lipedema e condições associadas</li>
-            <li><span>04</span>Reposição hormonal</li>
-            <li><span>05</span>Sintomas e avaliação clínica</li>
-            <li><span>06</span>Implantes hormonais</li>
-            <li><span>07</span>Doenças ginecológicas</li>
-            <li><span>08</span>Intercorrências e acompanhamento</li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg></span><span class="num-t">01</span><b>Perimenopausa</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><span class="num-t">02</span><b>Transição e menopausa</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6c0 3-2 5-2 8a3 3 0 0 0 3 3h1M15 3v6c0 3 2 5 2 8a3 3 0 0 1-3 3h-1"/></svg></span><span class="num-t">03</span><b>Lipedema e condições associadas</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v8l-7 4-7-4V7z"/><circle cx="12" cy="11" r="2.5"/></svg></span><span class="num-t">04</span><b>Reposição hormonal</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></span><span class="num-t">05</span><b>Sintomas e avaliação clínica</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M10.3 9.6l3.4 4.8"/></svg></span><span class="num-t">06</span><b>Implantes hormonais</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span class="num-t">07</span><b>Doenças ginecológicas</b></li>
+            <li><span class="ic-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span class="num-t">08</span><b>Intercorrências e acompanhamento</b></li>
           </ol>
         </div>
       </div>
 
-      <aside class="form-card" id="aplicar" aria-labelledby="h-form">
-        <img class="canto a" src="assets/coluna-capitel.svg" alt="">
-        <img class="canto b" src="assets/coluna-base.svg" alt="">
-        <div id="form-area">
-          <h3 id="h-form">Aplique para a <em>turma de fundação.</em></h3>
-          <p>Leva um minuto. O time da Fem Horm Academy lê cada aplicação e fala com você pelo WhatsApp.</p>
-          <p class="selo-ex" id="selo-ex" hidden><span>Exercício clínico: <b>0 de 3</b>. O resultado vai junto com a aplicação.</span></p>
-          <div class="etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <form id="form" novalidate>
-            <div class="campo"><input id="f-nome" name="nome" type="text" placeholder=" " autocomplete="name" required><label for="f-nome">Nome completo</label></div>
-            <div class="campo"><input id="f-whats" name="whatsapp" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="f-whats">WhatsApp com DDD</label></div>
-            <div class="campo"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">E-mail</label></div>
-            <div class="campo"><input id="f-area" name="area" type="text" placeholder=" " autocomplete="off" required><label for="f-area">Sua especialidade ou área</label></div>
-            <div class="campo">
-              <select id="f-exp" name="experiencia" required>
-                <option value="">Escolha</option>
-                <option>Estou começando do zero</option><option>Já atendo e quero me aprofundar</option>
-              </select>
-              <label for="f-exp">Experiência em saúde hormonal</label><span class="seta-sel">⌄</span>
-            </div>
-            <fieldset class="momento">
-              <legend>Seu momento hoje</legend>
-              <div class="ops">
-                <input type="radio" name="momento" id="m1" value="plantoes"><label for="m1">Faço plantões</label>
-                <input type="radio" name="momento" id="m2" value="transicao"><label for="m2">Em transição</label>
-                <input type="radio" name="momento" id="m3" value="consultorio"><label for="m3">Já atendo em consultório</label>
-              </div>
-            </fieldset>
-            <div class="isca" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
-            <p class="erro-envio" id="erro-envio" role="alert" hidden>Não conseguimos enviar agora. Confira sua conexão e tente de novo.</p>
-            <button class="btn btn-ouro btn-grande" type="submit">Quero minha vaga na turma <span class="seta">→</span></button>
-            <p class="letra-miuda">Sem compromisso: o time fala com você pelo WhatsApp. Seus dados ficam só com a Fem Horm Academy.</p>
-          </form>
-        </div>
-      </aside>
     </div>
   </div>
 </section>
@@ -846,18 +860,14 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <p class="lead">Um módulo por mês, sempre no mesmo ritmo: aula, momento de prática com casos e suporte pelo WhatsApp entre os encontros.</p>
     </div>
     <div class="linha-tempo" id="linha-tempo">
-      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="g-fio" x1="0" x2="1"><stop offset="0" stop-color="#F1DDAE"/><stop offset=".5" stop-color="#D8B46A"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs>
-        <path d="M0 60 C 120 20, 180 100, 300 60 S 480 20, 600 60 S 780 100, 900 60 S 1080 20, 1200 60" fill="none" stroke="rgba(216,180,106,.2)" stroke-width="1"/>
-        <path id="fio-jornada" d="M0 60 C 120 20, 180 100, 300 60 S 480 20, 600 60 S 780 100, 900 60 S 1080 20, 1200 60" fill="none" stroke="url(#g-fio)" stroke-width="2" stroke-linecap="round"/>
-      </svg>
+      <div class="trilha" aria-hidden="true"><i id="fio-jornada"></i></div>
       <div class="meses">
-        <div class="mes"><span class="ponto"></span><small>Mês 1</small><h4>Módulo 1</h4><p>Conteúdo em definição.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 2</small><h4>Módulo 2</h4><p>Conteúdo em definição.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 3</small><h4>Módulo 3</h4><p>Conteúdo em definição.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 4</small><h4>Módulo 4</h4><p>Conteúdo em definição.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 5</small><h4>Módulo 5</h4><p>Conteúdo em definição.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 6</small><h4>Módulo 6</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 1</small><b>01</b></div><h4>Módulo 1</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 2</small><b>02</b></div><h4>Módulo 2</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 3</small><b>03</b></div><h4>Módulo 3</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 4</small><b>04</b></div><h4>Módulo 4</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 5</small><b>05</b></div><h4>Módulo 5</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 6</small><b>06</b></div><h4>Módulo 6</h4><p>Conteúdo em definição.</p></div></div>
       </div>
     </div>
   </div>
@@ -910,7 +920,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
         <div><small>A resposta</small><p>Daí nasceu a Fem Horm Academy: experiência de consultório, prática com casos reais e acompanhamento próximo, com foco total na saúde hormonal feminina. Certificado internacionalmente em menopausa pela The Menopause Society (MSCP).</p></div>
       </div>
       <blockquote class="citacao">Ensinar medicina exige mais do que compartilhar informações. Exige desenvolver a capacidade de pensar.<footer>Dr. Heitor Matos</footer></blockquote>
-      <div class="acoes-mentor"><a class="btn btn-vinho magnetico" href="#aplicar">Quero ser mentorado pelo Dr. Heitor <span class="seta">→</span></a></div>
+      <div class="acoes-mentor"><a class="btn btn-vinho magnetico" href="aplicacao.html">Quero ser mentorado pelo Dr. Heitor <span class="seta">→</span></a></div>
     </div>
   </div>
 </section>
@@ -952,7 +962,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <h2 id="h-final" class="sobe-in">Da dúvida <em>à conduta.</em></h2>
     <p class="lead sobe-in">Turma de fundação com início em 00/00. A entrada é por aplicação, e o time responde pelo WhatsApp.</p>
     <div class="acoes sobe-in">
-      <a class="btn btn-ouro btn-grande magnetico" href="#aplicar">Quero entrar na turma de fundação <span class="seta">→</span></a>
+      <a class="btn btn-ouro btn-grande magnetico" href="aplicacao.html">Quero entrar na turma de fundação <span class="seta">→</span></a>
     </div>
     <p class="microcopy centro sobe-in"><span>Aplicação em 1 minuto</span><span>Sem compromisso</span></p>
     <div class="tres" aria-hidden="true"><span>Prática</span><span>Segurança</span><span>Consultório</span></div>
@@ -968,14 +978,11 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   </div>
 </footer>
 
-<div class="barra-mobile" id="barra-mobile"><a class="btn btn-ouro" href="#aplicar">Quero entrar na mentoria <span class="seta">→</span></a></div>
+<div class="barra-mobile" id="barra-mobile"><a class="btn btn-ouro" href="aplicacao.html">Quero entrar na mentoria <span class="seta">→</span></a></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <script>
 (function(){
-  /* Endereço que recebe as aplicações: a URL do Apps Script da planilha (termina em /exec).
-     Vazio = modo prévia, nada é enviado. Passo a passo em integracao/COMO-CONECTAR.md */
-  const DESTINO = '';
 
   document.documentElement.classList.add('js');
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1026,7 +1033,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     prog.style.transform=`scaleX(${H>0?y/H:0})`;
     const hb=hero.getBoundingClientRect().bottom;
     nav.classList.toggle('solida', hb<80); nav.classList.toggle('rolou', y>10 && hb>=80);
-    bm.classList.toggle('on', hb<0 && $('#aplicar').getBoundingClientRect().top>innerHeight*0.9 || (hb<0 && $('#aplicar').getBoundingClientRect().bottom<0));
+    bm.classList.toggle('on', hb<0 && $('.final').getBoundingClientRect().top>innerHeight*.9);
   }
   addEventListener('scroll',rolar,{passive:true}); rolar();
 
@@ -1108,6 +1115,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   const cons=$('#consultorio');
   function acende(){const on=!cons.classList.contains('aceso');cons.classList.toggle('aceso',on);cons.setAttribute('aria-pressed',on)}
   cons.addEventListener('click',acende);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){if(!cons.classList.contains('aceso'))acende();o.disconnect()}},{rootMargin:'-40% 0px -40% 0px'}).observe(cons);
   cons.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();acende()}});
 
   /* ---------- exercício clínico ---------- */
@@ -1162,9 +1170,9 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     corpoQ.innerHTML=`<div class="q-entra"><div class="placar"><b>${ac}/3</b><span>etapas conduzidas<br>como na mentoria</span></div>
       <p class="res-titulo">${t}</p><p class="res-texto">${txt}</p>
       <ul class="res-etapas">${PERG.map((P,i)=>{const ok=resp[i]===P.certa;return `<li class="${ok?'ok':'rever'}"><i>${ok?'✓':'·'}</i>${P.etapa}${ok?'':' · para aprofundar'}</li>`}).join('')}</ul>
-      <div class="q-acoes"><a class="btn btn-ouro" href="#aplicar">Levar o resultado para a aplicação <span class="seta">→</span></a><button type="button" class="btn btn-linha" id="q-refaz">Refazer</button></div></div>`;
-    $('#q-refaz').addEventListener('click',()=>{qi=0;resp=[];window.exercicio='';$('#selo-ex').hidden=true;pergunta()});
-    const selo=$('#selo-ex'); $('b',selo).textContent=`${ac} de 3`; selo.hidden=false;
+      <div class="q-acoes"><a class="btn btn-ouro" href="aplicacao.html?ex=${encodeURIComponent(window.exercicio)}">Levar o resultado para a aplicação <span class="seta">→</span></a><button type="button" class="btn btn-linha" id="q-refaz">Refazer</button></div></div>`;
+    $('#q-refaz').addEventListener('click',()=>{qi=0;resp=[];window.exercicio='';try{sessionStorage.removeItem('fh_exercicio')}catch(e){};pergunta()});
+    try{sessionStorage.setItem('fh_exercicio',window.exercicio)}catch(e){}
   }
   pergunta();
 
@@ -1175,50 +1183,10 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   },{threshold:.4}).observe($('#numeros'));
   $$('[data-alvo]').forEach(b=>b.textContent=b.dataset.alvo); // valor final já visível em repouso
 
-  /* ---------- formulário ---------- */
-  const form=$('#form'), etapas=$$('.etapas i');
-  function progresso(){
-    const ok=[ $('#f-nome').value.trim().length>2, $('#f-whats').value.replace(/\D/g,'').length>=10, /\S+@\S+\.\S+/.test($('#f-email').value), $('#f-area').value.trim().length>1, !!$('#f-exp').value, !!form.querySelector('[name=momento]:checked') ];
-    etapas.forEach((e,i)=>e.classList.toggle('ok',ok[i])); return ok;
-  }
-  $('#f-whats').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
-    e.target.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d; });
-  form.addEventListener('input',progresso); form.addEventListener('change',progresso);
-  form.addEventListener('submit',async e=>{
-    e.preventDefault();
-    const ok=progresso(); const ids=['f-nome','f-whats','f-email','f-area','f-exp'];
-    ids.forEach((id,i)=>$('#'+id).parentElement.classList.toggle('erro',!ok[i]));
-    const primeiro=ids.find((id,i)=>!ok[i]); if(primeiro){$('#'+primeiro).focus();return}
-    if(!ok[5]){$('#m1').focus();return}
-    const nome=$('#f-nome').value.trim().split(' ')[0];
-    const btn=$('button[type=submit]',form), erro=$('#erro-envio');
-    const dados=new URLSearchParams({
-      nome:$('#f-nome').value.trim(), whatsapp:$('#f-whats').value.trim(), email:$('#f-email').value.trim(),
-      area:$('#f-area').value.trim(), experiencia:$('#f-exp').value, momento:form.querySelector('[name=momento]:checked + label').textContent,
-      site:$('#f-site').value, exercicio:window.exercicio||'', pagina:location.href.split('#')[0].split('?')[0]
-    });
-    const q=new URLSearchParams(location.search);
-    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>dados.set(k,q.get(k)||''));
-    if(DESTINO){
-      erro.hidden=true; btn.disabled=true; btn.textContent='Enviando…';
-      try{ await fetch(DESTINO,{method:'POST',mode:'no-cors',body:dados}); }
-      catch(err){ btn.disabled=false; btn.innerHTML='Tentar de novo <span class="seta">→</span>'; erro.hidden=false; return; }
-    }
-    $('#form-area').innerHTML=`<div class="sucesso" role="status">
-      <svg class="cera" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="cera" cx=".4" cy=".35"><stop offset="0" stop-color="#8A2A41"/><stop offset=".6" stop-color="#5F1428"/><stop offset="1" stop-color="#3A0815"/></radialGradient></defs>
-      <path d="M60 6c8 0 10 6 17 8s13-1 17 6 0 12 3 18 9 9 9 17-6 10-8 17 1 13-6 17-12 0-18 3-9 9-17 9-10-6-17-8-13 1-17-6 0-12-3-18-9-9-9-17 6-10 8-17-1-13 6-17 12 0 18-3S52 6 60 6z" fill="url(#cera)"/>
-      <circle cx="60" cy="60" r="34" fill="none" stroke="#D8B46A" stroke-width="1.2" opacity=".8"/><circle cx="60" cy="60" r="29" fill="none" stroke="#D8B46A" stroke-width=".6" opacity=".5"/>
-      <image href="assets/monograma-dourado.webp" x="38" y="37" width="44" height="47"/></svg>
-      <h3>Aplicação recebida${nome?', '+nome.replace(/[<>&"]/g,''):''}.</h3>
-      <p>O time da Fem Horm Academy vai falar com você pelo WhatsApp informado para os próximos passos.</p>${DESTINO?'':'<p class="nota-previa">Prévia: nenhum dado foi enviado. O envio liga quando a planilha for conectada.</p>'}</div>`;
-    $('#aplicar').scrollIntoView({behavior:reduz?'auto':'smooth',block:'center'});
-  });
-
   /* ---------- jornada: fio desenhado pela rolagem ---------- */
   const fio=$('#fio-jornada'), lt=$('#linha-tempo'), meses=$$('.mes');
-  if(fio){const L=fio.getTotalLength();fio.style.strokeDasharray=L;
-    function jor(){const r=lt.getBoundingClientRect();let p=(innerHeight*.85-r.top)/(r.height+innerHeight*.35);p=Math.max(0,Math.min(1,p));
-      fio.style.strokeDashoffset=L*(1-p); meses.forEach((m,i)=>m.classList.toggle('on',p>=i/(meses.length)+.02))}
+  if(fio){function jor(){const r=lt.getBoundingClientRect();let p=(innerHeight*.8-r.top)/(r.height*.6+innerHeight*.3);p=Math.max(0,Math.min(1,p));
+      fio.style.transform=`scaleX(${p})`; meses.forEach((m,i)=>m.classList.toggle('on',p>=i/(meses.length-1)-.02))}
     addEventListener('scroll',jor,{passive:true});jor();}
 
   /* ---------- foto do mentor com parallax ---------- */
