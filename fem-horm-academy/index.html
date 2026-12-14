@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fem Horm Academy · Mentoria em saúde hormonal feminina</title>
-<meta name="description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Além dos protocolos: a ciência por trás de cada decisão. Turma de fundação, entrada por aplicação.">
+<meta name="description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Aula, prática com casos reais e suporte direto pelo WhatsApp. Turma de fundação, entrada por aplicação.">
 <meta name="theme-color" content="#490B1A">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Fem Horm Academy">
 <meta property="og:title" content="Fem Horm Academy · Mentoria em saúde hormonal feminina">
-<meta property="og:description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Além dos protocolos: a ciência por trás de cada decisão. Turma de fundação, entrada por aplicação.">
+<meta property="og:description" content="Mentoria do Dr. Heitor Matos em saúde hormonal feminina. Aula, prática com casos reais e suporte direto pelo WhatsApp. Turma de fundação, entrada por aplicação.">
 <meta property="og:image" content="assets/og-fem-horm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -490,14 +490,38 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .js .sobe-in:not(.in){transform:none}
 }
+
+/* rodada 4: CTAs, níveis, hands-on */
+.btn-grande{--h:62px;padding:0 30px;font-size:12px;box-shadow:0 18px 40px -16px rgba(216,180,106,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-grande:hover{box-shadow:0 24px 50px -14px rgba(216,180,106,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.microcopy{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;font:500 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,238,210,.72)}
+.microcopy span{display:inline-flex;align-items:center;gap:8px}
+.microcopy span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ouro)}
+.hero .microcopy{animation:aparece 1.2s .75s var(--ease) both}
+.microcopy.centro{justify-content:center}
+.acoes-mentor{margin-top:30px}
+.niveis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.niveis div{padding:18px 18px 20px;border-radius:14px;background:var(--papel);border:1px solid var(--linha)}
+.niveis b{display:block;font:600 .95rem/1.25 var(--sans);color:var(--vinho)}
+.niveis b::before{content:"";display:block;width:22px;height:2px;margin-bottom:12px;background:var(--gold)}
+.niveis span{display:block;margin-top:8px;font-size:.88rem;line-height:1.5;color:rgba(73,11,26,.72)}
+.hands{display:flex;gap:20px;align-items:flex-start;margin-top:18px;padding:22px 24px;border-radius:16px;border:1px dashed rgba(169,130,74,.6);background:var(--branco)}
+.hands .ic{flex:none;width:44px;height:44px;color:#B48C4F;margin-top:2px}
+.hands .pilula{display:inline-block}
+.hands h3{margin:12px 0 0;font:600 1.05rem/1.25 var(--sans);color:var(--vinho)}
+.hands p{margin:8px 0 0;font-size:.9rem;line-height:1.55;color:rgba(73,11,26,.75)}
+.hands p b{color:var(--vinho)}
+@media (max-width:520px){.nav .btn{padding:0 14px;letter-spacing:.12em;overflow:visible}.acoes-mentor .btn,.final .acoes .btn{width:100%;white-space:normal;height:auto;min-height:58px;padding:16px 20px;line-height:1.35;text-align:center}.niveis{grid-template-columns:1fr}.hands{flex-direction:column;gap:12px;padding:20px}.btn-grande{--h:58px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}.microcopy{gap:6px 14px;font-size:9.5px}}
+.numeros span br{display:none}
+@media (max-width:900px){.numeros span br{display:inline}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CB8E"/><stop offset=".5" stop-color="#C9A25E"/><stop offset="1" stop-color="#A9824A"/></linearGradient></defs></svg>
 <div class="aviso" aria-label="Avisos da turma">
   <div class="trilho" aria-hidden="true">
-    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 04 de dezembro</span><span><i>◆</i></span><span>20 aulas · 40 temas · 5 meses</span><span><i>◆</i></span><span>Entrada por aplicação</span><span><i>◆</i></span><span>Saúde hormonal feminina</span><span><i>◆</i></span>
-    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 04 de dezembro</span><span><i>◆</i></span><span>20 aulas · 40 temas · 5 meses</span><span><i>◆</i></span><span>Entrada por aplicação</span><span><i>◆</i></span><span>Saúde hormonal feminina</span><span><i>◆</i></span>
+    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 00/00</span><span><i>◆</i></span><span>6 meses · 6 módulos</span><span><i>◆</i></span><span>Suporte no WhatsApp</span><span><i>◆</i></span><span>Especializada em saúde hormonal feminina</span><span><i>◆</i></span>
+    <span><b>Turma de fundação</b></span><span><i>◆</i></span><span>Início em 00/00</span><span><i>◆</i></span><span>6 meses · 6 módulos</span><span><i>◆</i></span><span>Suporte no WhatsApp</span><span><i>◆</i></span><span>Especializada em saúde hormonal feminina</span><span><i>◆</i></span>
   </div>
 </div>
 
@@ -514,7 +538,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <li><a href="#mentor">O mentor</a></li>
       <li><a href="#perguntas">Perguntas</a></li>
     </ul>
-    <a class="btn btn-ouro magnetico" href="#aplicar">Aplicar <span class="seta">→</span></a>
+    <a class="btn btn-ouro magnetico" href="#aplicar">Quero entrar <span class="seta">→</span></a>
   </div>
   <div class="progresso" id="progresso"></div>
 </header>
@@ -528,15 +552,16 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div>
       <span class="eyebrow claro">Mentoria em saúde hormonal feminina</span>
       <h1 id="h-hero">
-        <span class="l"><span>Além dos</span></span>
-        <span class="l"><span>protocolos.</span></span>
-        <span class="l"><span><em>A ciência por trás<br>de cada decisão.</em></span></span>
+        <span class="l"><span>Saúde hormonal</span></span>
+        <span class="l"><span>feminina,</span></span>
+        <span class="l"><span><em>na prática<br>do consultório.</em></span></span>
       </h1>
-      <p class="lead">Uma formação médica de alto padrão com o Dr. Heitor Matos: aulas, discussão de casos reais e acompanhamento próximo para você conduzir suas pacientes com segurança no consultório particular.</p>
+      <p class="lead">A mentoria do Dr. Heitor Matos para médicos que querem atender mulheres com segurança: aula, prática com casos reais e suporte direto com ele pelo WhatsApp.</p>
       <div class="acoes">
-        <a class="btn btn-ouro magnetico" href="#aplicar">Quero aplicar para a turma <span class="seta">→</span></a>
-        <a class="btn btn-linha magnetico" href="#caso">Ver o método na prática</a>
+        <a class="btn btn-ouro btn-grande magnetico" href="#aplicar">Quero entrar na mentoria <span class="seta">→</span></a>
+        <a class="btn btn-linha magnetico" href="#caso">Testar meu raciocínio</a>
       </div>
+      <p class="microcopy"><span>Aplicação em 1 minuto</span><span>Resposta pelo WhatsApp</span><span>Turma de fundação</span></p>
       <div class="contagem" aria-live="off">
         <span>A turma começa em</span>
         <div class="cx" id="contagem">
@@ -554,7 +579,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="retrato" id="retrato">
       <div class="contorno dois"></div>
       <div class="contorno"></div>
-      <div class="arco"><img src="assets/heitor-retrato-editorial.webp" alt="Dr. Heitor Matos" width="900" height="1200"></div>
+      <div class="arco"><img src="assets/heitor-hero.webp" alt="Dr. Heitor Matos, de blazer e braços cruzados" width="1025" height="1535"></div>
       <img class="selo" src="assets/selo-dourado.svg" alt="" data-par="-0.05">
       <img class="mono" src="assets/monograma-dourado.webp" alt="" data-par="0.08">
       <div class="nome"><strong>Dr. Heitor Matos</strong><small>Idealizador da Fem Horm Academy</small></div>
@@ -564,8 +589,8 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
 
 <!-- FITA -->
 <div class="fita" aria-hidden="true">
-  <div class="banda sobre"><div class="t"><span>Fundamentos científicos</span><span>Discussões clínicas</span><span>Mais segurança</span><span>Análise de casos</span><span>Autonomia</span><span>Fundamentos científicos</span><span>Discussões clínicas</span><span>Mais segurança</span><span>Análise de casos</span><span>Autonomia</span></div></div>
-  <div class="banda"><div class="t"><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span><span>Ciência</span><span>Raciocínio</span><span>Individualização</span></div></div>
+  <div class="banda sobre"><div class="t"><span>Casos reais</span><span>Prática clínica</span><span>Mais segurança</span><span>Suporte no WhatsApp</span><span>Autonomia</span><span>Casos reais</span><span>Prática clínica</span><span>Mais segurança</span><span>Suporte no WhatsApp</span><span>Autonomia</span></div></div>
+  <div class="banda"><div class="t"><span>Prática</span><span>Segurança</span><span>Consultório</span><span>Prática</span><span>Segurança</span><span>Consultório</span><span>Prática</span><span>Segurança</span><span>Consultório</span><span>Prática</span><span>Segurança</span><span>Consultório</span></div></div>
 </div>
 
 <!-- PROBLEMA -->
@@ -612,9 +637,10 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <h2 id="h-quem" style="margin-top:22px">Dos plantões <em>ao consultório particular.</em></h2>
     </div>
     <div class="sobe-in">
-      <p class="lead">Para médicos que querem deixar a rotina de plantões e construir uma carreira sólida no consultório, com segurança clínica e autonomia profissional na saúde hormonal feminina.</p>
-      <div class="especialidades" aria-label="Áreas de atuação">
-        <span>Nutrologia</span><span>Endocrinologia</span><span>Medicina do Emagrecimento</span><span>Medicina Integrativa</span><span>Ginecologia</span>
+      <p class="lead">Uma mentoria especializada em saúde hormonal feminina, para médicos que querem construir uma carreira sólida no consultório, com segurança e autonomia.</p>
+      <div class="niveis" aria-label="Para quem a mentoria serve">
+        <div><b>Começando do zero</b><span>Você ainda não tem nenhuma noção de saúde hormonal e quer aprender do começo, com prática.</span></div>
+        <div><b>Já atende e quer ir além</b><span>Você já tem experiência na área e quer se aprofundar e ganhar mais segurança nas condutas.</span></div>
       </div>
     </div>
     </div>
@@ -665,7 +691,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="cabeca sobe-in">
       <div class="linha-eyebrow"><span class="eyebrow">Exercício clínico</span><span class="pilula clara">3 perguntas · 2 minutos</span></div>
       <h2 id="h-caso">Antes de aplicar, <em>teste seu raciocínio.</em></h2>
-      <p class="lead">Um caso como os que discutimos toda semana na mentoria, com uma pergunta para cada etapa da decisão. É opcional, mas vale a pena: o seu resultado segue junto com a sua aplicação.</p>
+      <p class="lead">Um caso como os que discutimos nos encontros da mentoria, com uma pergunta para cada etapa da decisão. É opcional, mas vale a pena: o seu resultado segue junto com a sua aplicação.</p>
     </div>
     <ol class="porques sobe-in" aria-label="Por que responder">
       <li><b>01</b><span>Veja como você conduz esse caso hoje.</span></li>
@@ -689,10 +715,10 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       </div>
     </div>
     <div class="numeros" id="numeros">
-      <div><b class="num" data-alvo="20">0</b><span>Aulas ao vivo</span></div>
-      <div><b class="num" data-alvo="40">0</b><span>Temas, dois por aula</span></div>
+      <div><b class="num" data-alvo="6">0</b><span>Meses de mentoria</span></div>
       <div><b class="num" data-alvo="6">0</b><span>Módulos</span></div>
-      <div><b class="num" data-alvo="5">0</b><span>Hotseats clínicos</span></div>
+      <div><b class="num" data-alvo="40">0</b><span>Temas</span></div>
+      <div><b class="num" data-alvo="2">0</b><span>Canais no WhatsApp:<br>mentor e comunidade</span></div>
     </div>
   </div>
 </section>
@@ -703,53 +729,61 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="cabeca sobe-in">
       <span class="eyebrow">A mentoria</span>
       <h2 id="h-met">Profundidade de formação, <em>proximidade de mentoria.</em></h2>
-      <p class="lead">A profundidade científica de uma formação avançada com a proximidade de quem acompanha o seu raciocínio caso a caso.</p>
+      <p class="lead">Aula, prática e suporte de perto, tudo pensado para você levar para o consultório o que aprendeu no encontro.</p>
     </div>
     <div class="grade">
       <div>
         <div class="pilares">
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">Semanal</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M14 33h12M20 28v5"/><path d="M17 14l7 4-7 4z" fill="currentColor"/></svg></div>
+            <div class="painel"><span class="pilula">Ao vivo</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M14 33h12M20 28v5"/><path d="M17 14l7 4-7 4z" fill="currentColor"/></svg></div>
             <div class="txt"><h3>Aulas ao vivo</h3>
-            <p>Dois temas por aula, duas horas de encontro. Os últimos 20 minutos são sempre de casos clínicos. Tudo fica gravado na plataforma.</p></div>
+            <p>Primeiro a aula, depois um momento de prática com casos clínicos. As gravações ficam disponíveis na plataforma.</p></div>
           </article>
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">Mensal</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="15" r="6"/><path d="M9 34c1.5-6 6-9 11-9s9.5 3 11 9"/><path d="M30 6l2 3 3 .5-2.2 2 .6 3-2.4-1.4-2.6 1.4.6-3L26.8 9.5l3-.5z" fill="currentColor" stroke="none"/></svg></div>
+            <div class="painel"><span class="pilula">Seus casos</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="15" r="6"/><path d="M9 34c1.5-6 6-9 11-9s9.5 3 11 9"/><path d="M30 6l2 3 3 .5-2.2 2 .6 3-2.4-1.4-2.6 1.4.6-3L26.8 9.5l3-.5z" fill="currentColor" stroke="none"/></svg></div>
             <div class="txt"><h3>Hotseats clínicos</h3>
-            <p>No fim de cada mês, um encontro bônus para levar seus casos e dúvidas e ver diferentes possibilidades de raciocínio.</p></div>
+            <p>Encontros para levar os casos e as dúvidas do seu consultório e discutir as condutas junto com o mentor.</p></div>
           </article>
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">Aplicado</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 30V12a3 3 0 013-3h18a3 3 0 013 3v10a3 3 0 01-3 3H15l-7 5z"/><path d="M14 15h12M14 20h8"/></svg></div>
+            <div class="painel"><span class="pilula">Prática</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 30V12a3 3 0 013-3h18a3 3 0 013 3v10a3 3 0 01-3 3H15l-7 5z"/><path d="M14 15h12M14 20h8"/></svg></div>
             <div class="txt"><h3>Simulações de atendimento</h3>
             <p>Consultas simuladas para acompanhar a avaliação das queixas, a interpretação do contexto e a discussão das decisões.</p></div>
           </article>
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">A confirmar</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M8 32L26 14"/><path d="M24 10l6 6M22 12l6 6"/><path d="M30 8l2 2"/><circle cx="10" cy="30" r="1.5" fill="currentColor"/></svg></div>
-            <div class="txt"><h3>Hands-on</h3>
-            <p>Encontros práticos previstos para implantes hormonais, com inserção e retirada. Programação e requisitos sujeitos à confirmação.</p></div>
+            <div class="painel"><span class="pilula">WhatsApp</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="13" cy="16" r="4.5"/><circle cx="27" cy="16" r="4.5"/><path d="M4 31c1-4.5 4.5-7 9-7s8 2.5 9 7M18 31c1-4.5 4.5-7 9-7s8 2.5 9 7"/></svg></div>
+            <div class="txt"><h3>Grupo da comunidade</h3>
+            <p>Um grupo no WhatsApp com médicos que atendem saúde hormonal feminina, para trocar casos e experiências. Para quem está chegando na área, é uma rede que faz diferença.</p></div>
           </article>
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">Contínuo</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="13" cy="16" r="4.5"/><circle cx="27" cy="16" r="4.5"/><path d="M4 31c1-4.5 4.5-7 9-7s8 2.5 9 7M18 31c1-4.5 4.5-7 9-7s8 2.5 9 7"/></svg></div>
-            <div class="txt"><h3>Comunidade médica</h3>
-            <p>Grupo exclusivo entre mentorados para trocar experiências e manter a discussão educacional entre os encontros.</p></div>
+            <div class="painel"><span class="pilula">WhatsApp</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 20c4-8 24-8 28 0-4 8-24 8-28 0z"/><circle cx="20" cy="20" r="4"/><path d="M20 6v3M20 31v3"/></svg></div>
+            <div class="txt"><h3>Suporte com o mentor</h3>
+            <p>Suporte direto com o Dr. Heitor pelo WhatsApp, sempre que surgir uma dúvida no consultório.</p></div>
           </article>
           <article class="pilar sobe-in">
-            <div class="painel"><span class="pilula">Direto</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 20c4-8 24-8 28 0-4 8-24 8-28 0z"/><circle cx="20" cy="20" r="4"/><path d="M20 6v3M20 31v3"/></svg></div>
-            <div class="txt"><h3>Acesso ao mentor</h3>
-            <p>Canal direto para dúvidas e discussões educacionais com o Dr. Heitor, complementando os encontros.</p></div>
+            <div class="painel"><span class="pilula">Sempre à mão</span><svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="9" width="28" height="19" rx="2"/><path d="M6 23h28"/><path d="M15 33h10M20 28v5"/><path d="M17.5 13.5l6 3.5-6 3.5z" fill="currentColor"/></svg></div>
+            <div class="txt"><h3>Plataforma com as aulas</h3>
+            <p>Todas as aulas ficam gravadas para você rever quando precisar, durante a mentoria.</p></div>
           </article>
+        </div>
+        <div class="hands sobe-in">
+          <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 32L26 14"/><path d="M24 10l6 6M22 12l6 6"/><path d="M30 8l2 2"/><circle cx="10" cy="30" r="1.5" fill="currentColor"/></svg>
+          <div>
+            <span class="pilula">Evento à parte · não incluso</span>
+            <h3>Hands-on de implantes hormonais</h3>
+            <p>O hands-on é um evento presencial separado da mentoria e não faz parte do pacote. Quem é mentorado tem <b>prioridade e acesso antecipado</b> na compra das vagas.</p>
+          </div>
         </div>
         <div class="temas sobe-in">
           <h4>Os eixos dos 40 temas</h4>
           <ol>
-            <li><span>01</span>Transição menopausal</li>
-            <li><span>02</span>Sintomas e avaliação clínica</li>
-            <li><span>03</span>Terapias hormonais</li>
-            <li><span>04</span>Doenças ginecológicas</li>
-            <li><span>05</span>Lipedema e condições associadas</li>
-            <li><span>06</span>Intercorrências e acompanhamento</li>
-            <li><span>07</span>Implantes hormonais</li>
-            <li><span>08</span>Discussão de casos clínicos</li>
+            <li><span>01</span>Perimenopausa</li>
+            <li><span>02</span>Transição e menopausa</li>
+            <li><span>03</span>Lipedema e condições associadas</li>
+            <li><span>04</span>Reposição hormonal</li>
+            <li><span>05</span>Sintomas e avaliação clínica</li>
+            <li><span>06</span>Implantes hormonais</li>
+            <li><span>07</span>Doenças ginecológicas</li>
+            <li><span>08</span>Intercorrências e acompanhamento</li>
           </ol>
         </div>
       </div>
@@ -761,17 +795,18 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
           <h3 id="h-form">Aplique para a <em>turma de fundação.</em></h3>
           <p>Leva um minuto. O time da Fem Horm Academy lê cada aplicação e fala com você pelo WhatsApp.</p>
           <p class="selo-ex" id="selo-ex" hidden><span>Exercício clínico: <b>0 de 3</b>. O resultado vai junto com a aplicação.</span></p>
-          <div class="etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <form id="form" novalidate>
             <div class="campo"><input id="f-nome" name="nome" type="text" placeholder=" " autocomplete="name" required><label for="f-nome">Nome completo</label></div>
             <div class="campo"><input id="f-whats" name="whatsapp" type="tel" placeholder=" " autocomplete="tel" inputmode="tel" required><label for="f-whats">WhatsApp com DDD</label></div>
             <div class="campo"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">E-mail</label></div>
+            <div class="campo"><input id="f-area" name="area" type="text" placeholder=" " autocomplete="off" required><label for="f-area">Sua especialidade ou área</label></div>
             <div class="campo">
-              <select id="f-area" name="area" required>
+              <select id="f-exp" name="experiencia" required>
                 <option value="">Escolha</option>
-                <option>Nutrologia</option><option>Endocrinologia</option><option>Medicina do Emagrecimento</option><option>Medicina Integrativa</option><option>Ginecologia</option><option>Outra área</option>
+                <option>Estou começando do zero</option><option>Já atendo e quero me aprofundar</option>
               </select>
-              <label for="f-area">Área de atuação</label><span class="seta-sel">⌄</span>
+              <label for="f-exp">Experiência em saúde hormonal</label><span class="seta-sel">⌄</span>
             </div>
             <fieldset class="momento">
               <legend>Seu momento hoje</legend>
@@ -783,8 +818,8 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
             </fieldset>
             <div class="isca" aria-hidden="true"><label for="f-site">Site</label><input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
             <p class="erro-envio" id="erro-envio" role="alert" hidden>Não conseguimos enviar agora. Confira sua conexão e tente de novo.</p>
-            <button class="btn btn-ouro" type="submit">Enviar minha aplicação <span class="seta">→</span></button>
-            <p class="letra-miuda">Seus dados ficam só com o time da Fem Horm Academy.</p>
+            <button class="btn btn-ouro btn-grande" type="submit">Quero minha vaga na turma <span class="seta">→</span></button>
+            <p class="letra-miuda">Sem compromisso: o time fala com você pelo WhatsApp. Seus dados ficam só com a Fem Horm Academy.</p>
           </form>
         </div>
       </aside>
@@ -798,8 +833,8 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   <div class="wrap" style="position:relative">
     <div class="cabeca sobe-in">
       <span class="eyebrow">A jornada</span>
-      <h2 id="h-jor">Cinco meses, <em>um fio condutor.</em></h2>
-      <p class="lead">O fio liga a evidência à decisão. A cada mês, o mesmo ritmo: aulas semanais, casos em toda aula e um hotseat para fechar o ciclo.</p>
+      <h2 id="h-jor">Seis meses, <em>seis módulos.</em></h2>
+      <p class="lead">Um módulo por mês, sempre no mesmo ritmo: aula, momento de prática com casos e suporte pelo WhatsApp entre os encontros.</p>
     </div>
     <div class="linha-tempo" id="linha-tempo">
       <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
@@ -808,12 +843,12 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
         <path id="fio-jornada" d="M0 60 C 120 20, 180 100, 300 60 S 480 20, 600 60 S 780 100, 900 60 S 1080 20, 1200 60" fill="none" stroke="url(#g-fio)" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <div class="meses">
-        <div class="mes"><span class="ponto"></span><small>04 dez</small><h4>Início</h4><p>Aula inaugural, acesso à plataforma e entrada no grupo.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 1</small><h4>4 aulas</h4><p>8 temas, casos em toda aula e o primeiro hotseat.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 2</small><h4>4 aulas</h4><p>8 temas e um hotseat para levar seus casos.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 3</small><h4>4 aulas</h4><p>8 temas e simulações de atendimento.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 4</small><h4>4 aulas</h4><p>8 temas e mais um hotseat clínico.</p></div>
-        <div class="mes"><span class="ponto"></span><small>Mês 5</small><h4>4 aulas</h4><p>Os últimos 8 temas e o hotseat de fechamento.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 1</small><h4>Módulo 1</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 2</small><h4>Módulo 2</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 3</small><h4>Módulo 3</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 4</small><h4>Módulo 4</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 5</small><h4>Módulo 5</h4><p>Conteúdo em definição.</p></div>
+        <div class="mes"><span class="ponto"></span><small>Mês 6</small><h4>Módulo 6</h4><p>Conteúdo em definição.</p></div>
       </div>
     </div>
   </div>
@@ -838,12 +873,12 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <div class="lado-fem sobe-in">
         <div class="lado-fem-topo"><span class="pilula clara">Fem Horm Academy</span><img src="assets/monograma-dourado.webp" alt="" width="40" height="40"></div>
         <ul class="ganhos">
-          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M11 3v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-6-10V3"/><path d="M7.5 15h9"/></svg></span><div><b>Ciência aplicada</b><p>Conhecimento científico aplicado à prática clínica.</p></div></li>
-          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3z"/><path d="M20 9v9l-3-2h-5"/></svg></span><div><b>Mentor por perto</b><p>Acompanhamento próximo e interação direta com o mentor.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M11 3v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-6-10V3"/><path d="M7.5 15h9"/></svg></span><div><b>Prática desde o início</b><p>Casos e condutas que você leva direto para o consultório.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3z"/><path d="M20 9v9l-3-2h-5"/></svg></span><div><b>Mentor no WhatsApp</b><p>Suporte direto com o Dr. Heitor quando surgir a dúvida.</p></div></li>
           <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h4"/></svg></span><div><b>Casos reais</b><p>Discussão de casos e situações clínicas reais.</p></div></li>
-          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg></span><div><b>Leitura crítica</b><p>Interpretação de evidências e pensamento crítico.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><path d="M8 10.5h5M10.5 8v5"/></svg></span><div><b>Segurança na conduta</b><p>Saber o que fazer, por que fazer e quando ajustar.</p></div></li>
           <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>Autonomia</b><p>Fortalecimento da autonomia profissional.</p></div></li>
-          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M7 20c.6-3.4 2.6-5 5-5s4.4 1.6 5 5M2.5 18c.4-2 1.5-3 3-3M21.5 18c-.4-2-1.5-3-3-3"/></svg></span><div><b>Comunidade</b><p>Comunidade médica orientada à troca e ao aprendizado contínuo.</p></div></li>
+          <li><span class="ic-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><circle cx="5.5" cy="10" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M7 20c.6-3.4 2.6-5 5-5s4.4 1.6 5 5M2.5 18c.4-2 1.5-3 3-3M21.5 18c-.4-2-1.5-3-3-3"/></svg></span><div><b>Comunidade no WhatsApp</b><p>Grupo de médicos da área para trocar casos e experiências.</p></div></li>
         </ul>
       </div>
     </div>
@@ -854,18 +889,19 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
 <section class="secao mentor" id="mentor" aria-labelledby="h-mentor">
   <div class="wrap grade">
     <div class="foto-mentor sobe-in">
-      <img id="foto-mentor" src="assets/heitor-autoridade.jpg" alt="Retrato do Dr. Heitor Matos, de braços cruzados" width="900" height="1406" loading="lazy">
+      <img id="foto-mentor" src="assets/heitor-mentor.jpg" alt="Retrato do Dr. Heitor Matos, de braços cruzados" width="1179" height="1765" loading="lazy">
       <div class="cred"><b>Dr. Heitor Matos</b><span>CRM 21.244 · MSCP</span></div>
     </div>
     <div class="sobe-in">
       <span class="eyebrow">Quem conduz</span>
       <h2 id="h-mentor" style="margin-top:22px">A origem <em>de uma visão.</em></h2>
       <div class="historia">
-        <div><small>A trajetória</small><p>Ao longo da prática clínica, o Dr. Heitor Matos passou a ser procurado por outros médicos para discutir casos, interpretar informações e entender diferentes abordagens da saúde hormonal feminina.</p></div>
-        <div><small>A necessidade</small><p>As conversas revelavam o mesmo ponto: mesmo com cursos, congressos e protocolos, muitos médicos tinham dificuldade de conectar os fundamentos científicos às particularidades de cada paciente.</p></div>
-        <div><small>A resposta</small><p>Daí nasceu a Fem Horm Academy: conhecimento científico, experiência prática e acompanhamento próximo, com o raciocínio clínico no centro. Certificado internacionalmente em menopausa pela The Menopause Society (MSCP).</p></div>
+        <div><small>A trajetória</small><p>Médico dedicado à saúde hormonal feminina, o Dr. Heitor Matos passou a ser procurado por outros médicos para discutir casos, interpretar informações e entender diferentes abordagens da saúde hormonal feminina.</p></div>
+        <div><small>A necessidade</small><p>As conversas revelavam o mesmo ponto: mesmo com cursos, congressos e protocolos, muitos médicos tinham dificuldade de levar o que aprenderam para a paciente real, no consultório.</p></div>
+        <div><small>A resposta</small><p>Daí nasceu a Fem Horm Academy: experiência de consultório, prática com casos reais e acompanhamento próximo, com foco total na saúde hormonal feminina. Certificado internacionalmente em menopausa pela The Menopause Society (MSCP).</p></div>
       </div>
       <blockquote class="citacao">Ensinar medicina exige mais do que compartilhar informações. Exige desenvolver a capacidade de pensar.<footer>Dr. Heitor Matos</footer></blockquote>
+      <div class="acoes-mentor"><a class="btn btn-vinho magnetico" href="#aplicar">Quero ser mentorado pelo Dr. Heitor <span class="seta">→</span></a></div>
     </div>
   </div>
 </section>
@@ -875,7 +911,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   <img class="coluna" src="assets/coluna-ionica.svg" alt="">
   <div class="wrap">
     <span class="eyebrow claro" id="h-man">Manifesto</span>
-    <p class="grande" id="manifesto">Acreditamos na medicina que respeita a *individualidade.* No conhecimento que exige *responsabilidade.* Na ciência que sustenta *decisões* *conscientes.* E no desenvolvimento profissional que amplia a capacidade de *cuidar.*</p>
+    <p class="grande" id="manifesto">Acreditamos na medicina que respeita a *individualidade.* No conhecimento que exige *responsabilidade.* Na prática que sustenta *decisões* *conscientes.* E no desenvolvimento profissional que amplia a capacidade de *cuidar.*</p>
   </div>
 </section>
 
@@ -888,13 +924,13 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <p class="lead" style="margin-top:18px">Ficou alguma dúvida? Envie sua aplicação e o time responde pelo WhatsApp.</p>
     </div>
     <div class="sobe-in" id="faq">
-      <details open><summary>Para quem é a mentoria?<span class="x"></span></summary><div class="resp"><p>Para médicos com atuação ou interesse em Nutrologia, Endocrinologia, Medicina do Emagrecimento, Medicina Integrativa e Ginecologia que querem aprofundar a saúde hormonal feminina e ganhar segurança para atender em consultório particular.</p></div></details>
-      <details><summary>Quando começa e quanto tempo dura?<span class="x"></span></summary><div class="resp"><p>A turma de fundação começa em 04 de dezembro. São cinco meses, com 20 aulas ao vivo, 40 temas e um hotseat clínico no fim de cada mês.</p></div></details>
-      <details><summary>Como funcionam as aulas?<span class="x"></span></summary><div class="resp"><p>Encontros online de duas horas, com dois temas por aula. Os últimos 20 minutos são dedicados a casos clínicos. As gravações ficam disponíveis em plataforma exclusiva.</p></div></details>
-      <details><summary>Vou poder discutir os meus casos?<span class="x"></span></summary><div class="resp"><p>Sim. Os hotseats mensais existem para isso, e o grupo de mentorados e o canal direto com o mentor complementam os encontros. As discussões são educacionais e sem dados identificáveis de pacientes.</p></div></details>
-      <details><summary>Como funciona o hands-on?<span class="x"></span></summary><div class="resp"><p>Estão previstos encontros práticos de implantes hormonais, com inserção e retirada. Programação, condições e requisitos ainda serão confirmados.</p></div></details>
+      <details open><summary>Para quem é a mentoria?<span class="x"></span></summary><div class="resp"><p>Para médicos que querem atender saúde hormonal feminina no consultório: tanto quem ainda não tem nenhuma noção da área quanto quem já tem experiência e quer se aprofundar.</p></div></details>
+      <details><summary>Quando começa e quanto tempo dura?<span class="x"></span></summary><div class="resp"><p>A turma de fundação começa em 00/00. São seis meses de mentoria, com seis módulos.</p></div></details>
+      <details><summary>Como funcionam as aulas?<span class="x"></span></summary><div class="resp"><p>São encontros online ao vivo: primeiro a aula, depois um momento de prática com casos clínicos. As gravações ficam disponíveis na plataforma.</p></div></details>
+      <details><summary>Vou poder discutir os meus casos?<span class="x"></span></summary><div class="resp"><p>Sim. Os hotseats existem para isso, e entre um encontro e outro você tem o suporte do Dr. Heitor pelo WhatsApp. As discussões são educacionais e sem dados identificáveis de pacientes.</p></div></details>
+      <details><summary>Como funciona o suporte pelo WhatsApp?<span class="x"></span></summary><div class="resp"><p>São dois canais. O suporte direto com o Dr. Heitor, para as dúvidas que aparecem no consultório. E o grupo da comunidade: médicos que atendem saúde hormonal feminina trocando casos, condutas e experiências no dia a dia.</p></div></details>
+      <details><summary>Como funciona o hands-on?<span class="x"></span></summary><div class="resp"><p>O hands-on de implantes hormonais é um evento presencial à parte e <b>não está incluído na mentoria</b>. Quem é mentorado tem prioridade e acesso antecipado na compra das vagas.</p></div></details>
       <details><summary>Qual é o investimento?<span class="x"></span></summary><div class="resp"><p>O investimento e as condições da turma de fundação são apresentados pelo time depois da sua aplicação.</p></div></details>
-      <details><summary>Existe algum protocolo pronto?<span class="x"></span></summary><div class="resp"><p>Não. A proposta é o contrário: entender o raciocínio por trás de cada conduta para individualizar a decisão. Não prometemos fórmulas nem resultados garantidos.</p></div></details>
     </div>
   </div>
 </section>
@@ -905,11 +941,12 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   <div class="wrap">
     <img class="emblema sobe-in" src="assets/emblema-dourado.svg" alt="Emblema da Fem Horm Academy">
     <h2 id="h-final" class="sobe-in">Da dúvida <em>à conduta.</em></h2>
-    <p class="lead sobe-in">A turma de fundação começa em 04 de dezembro, com entrada por aplicação.</p>
+    <p class="lead sobe-in">Turma de fundação com início em 00/00. A entrada é por aplicação, e o time responde pelo WhatsApp.</p>
     <div class="acoes sobe-in">
-      <a class="btn btn-ouro magnetico" href="#aplicar">Quero aplicar para a turma <span class="seta">→</span></a>
+      <a class="btn btn-ouro btn-grande magnetico" href="#aplicar">Quero entrar na turma de fundação <span class="seta">→</span></a>
     </div>
-    <div class="tres" aria-hidden="true"><span>Ciência</span><span>Raciocínio</span><span>Individualização</span></div>
+    <p class="microcopy centro sobe-in"><span>Aplicação em 1 minuto</span><span>Sem compromisso</span></p>
+    <div class="tres" aria-hidden="true"><span>Prática</span><span>Segurança</span><span>Consultório</span></div>
   </div>
 </section>
 </main>
@@ -922,7 +959,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   </div>
 </footer>
 
-<div class="barra-mobile" id="barra-mobile"><a class="btn btn-ouro" href="#aplicar">Aplicar para a turma <span class="seta">→</span></a></div>
+<div class="barra-mobile" id="barra-mobile"><a class="btn btn-ouro" href="#aplicar">Quero entrar na mentoria <span class="seta">→</span></a></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <script>
@@ -988,14 +1025,17 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
   $$('.sobe-in').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>2? (([...el.parentElement.children].indexOf(el))%6)*70:0)+'ms';io.observe(el)});
 
-  /* ---------- contagem regressiva ---------- */
-  const alvo=new Date('2026-12-04T19:00:00-03:00').getTime();
+  /* ---------- contagem regressiva ----------
+     Data de início ainda a confirmar com o Gabriel. Vazio = mostra 00.
+     Formato: '2027-02-04T19:00:00-03:00' */
+  const INICIO='';
+  const alvo=INICIO?new Date(INICIO).getTime():0;
   const cx=$('#contagem');
   function conta(){
-    let d=Math.max(0,alvo-Date.now());
+    let d=alvo?Math.max(0,alvo-Date.now()):0;
     const v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
     $$('b',cx).forEach(b=>{const n=String(v[b.dataset.u]).padStart(2,'0'); if(b.textContent!==n)b.textContent=n});
-    if(d===0) cx.parentElement.querySelector('span').textContent='A turma já começou';
+    if(alvo && d===0) cx.parentElement.querySelector('span').textContent='A turma já começou';
   }
   conta(); setInterval(conta,1000);
 
@@ -1064,7 +1104,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   /* ---------- exercício clínico ---------- */
   const PERG=[
     {etapa:'Ouvir a história', q:'Ela quer saber se já pode “começar o hormônio”. Qual é o seu primeiro passo?',
-     ops:['Iniciar a terapia hormonal: os sintomas são típicos da transição.',
+     ops:['Iniciar a reposição hormonal: os sintomas são típicos da transição.',
           'Pedir novas dosagens hormonais para confirmar a menopausa.',
           'Aprofundar a história: evolução dos sintomas, impacto no dia a dia, antecedentes de mama, trombose e doença cardiovascular, e o que ela espera do tratamento.'],
      certa:2, expl:'A decisão começa na história. É ela que mostra o que pesa para essa paciente e o que pode contraindicar cada opção, antes de qualquer exame ou prescrição.'},
@@ -1129,7 +1169,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   /* ---------- formulário ---------- */
   const form=$('#form'), etapas=$$('.etapas i');
   function progresso(){
-    const ok=[ $('#f-nome').value.trim().length>2, $('#f-whats').value.replace(/\D/g,'').length>=10, /\S+@\S+\.\S+/.test($('#f-email').value), !!$('#f-area').value, !!form.querySelector('[name=momento]:checked') ];
+    const ok=[ $('#f-nome').value.trim().length>2, $('#f-whats').value.replace(/\D/g,'').length>=10, /\S+@\S+\.\S+/.test($('#f-email').value), $('#f-area').value.trim().length>1, !!$('#f-exp').value, !!form.querySelector('[name=momento]:checked') ];
     etapas.forEach((e,i)=>e.classList.toggle('ok',ok[i])); return ok;
   }
   $('#f-whats').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);
@@ -1137,15 +1177,15 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
   form.addEventListener('input',progresso); form.addEventListener('change',progresso);
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const ok=progresso(); const ids=['f-nome','f-whats','f-email','f-area'];
+    const ok=progresso(); const ids=['f-nome','f-whats','f-email','f-area','f-exp'];
     ids.forEach((id,i)=>$('#'+id).parentElement.classList.toggle('erro',!ok[i]));
     const primeiro=ids.find((id,i)=>!ok[i]); if(primeiro){$('#'+primeiro).focus();return}
-    if(!ok[4]){$('#m1').focus();return}
+    if(!ok[5]){$('#m1').focus();return}
     const nome=$('#f-nome').value.trim().split(' ')[0];
     const btn=$('button[type=submit]',form), erro=$('#erro-envio');
     const dados=new URLSearchParams({
       nome:$('#f-nome').value.trim(), whatsapp:$('#f-whats').value.trim(), email:$('#f-email').value.trim(),
-      area:$('#f-area').value, momento:form.querySelector('[name=momento]:checked + label').textContent,
+      area:$('#f-area').value.trim(), experiencia:$('#f-exp').value, momento:form.querySelector('[name=momento]:checked + label').textContent,
       site:$('#f-site').value, exercicio:window.exercicio||'', pagina:location.href.split('#')[0].split('?')[0]
     });
     const q=new URLSearchParams(location.search);
