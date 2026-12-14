@@ -124,7 +124,7 @@ h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
 
 .retrato{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:.78;max-width:100%}
 .retrato .arco{position:absolute;inset:0;border-radius:999px 999px 6px 6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(216,180,106,.35);transform:translateZ(0)}
-.retrato .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.retrato .arco img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
 .retrato:hover .arco img{transform:scale(1.02)}
 .retrato .arco::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,6,16,.75))}
 .retrato .contorno{position:absolute;inset:-14px;border-radius:999px 999px 10px 10px;border:1px solid rgba(216,180,106,.45);pointer-events:none}
@@ -144,7 +144,7 @@ h3{font-size:1.65rem;line-height:1.1;color:var(--vinho)}
 .contagem .cx small{font-size:8.5px;letter-spacing:.2em}
 @media (max-width:900px){
   .hero .grade{grid-template-columns:1fr;padding-block:40px 72px;min-height:0}
-  .retrato{width:min(330px,78%);margin-top:20px}
+  .retrato{order:-1;width:min(310px,74%);margin:28px auto 22px}
   .retrato .mono{width:34%;left:-10%;bottom:24%}
 }
 @media (max-width:520px){.nuvem .chip{font-size:9.5px;padding:7px 11px;letter-spacing:.1em}}
@@ -257,6 +257,7 @@ main{overflow-x:clip}
 .caso .fundo{position:absolute;inset:0;background:url(assets/fios-vinho-suave.webp) center/cover;opacity:.2;mix-blend-mode:screen;pointer-events:none}
 .caso .grade{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4vw,56px);align-items:start;margin-top:28px}
 .ficha{background:rgba(255,238,210,.05);border:1px solid rgba(255,238,210,.14);border-radius:14px;padding:30px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:sticky;top:110px}
+.ficha .foto-caso{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 28%;border-radius:10px;margin-bottom:22px;box-shadow:0 0 0 1px rgba(216,180,106,.3)}
 .ficha .rot{font:600 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
 .ficha h3{color:var(--creme);font-size:2rem;margin-top:14px}
 .ficha p{color:rgba(255,238,210,.75);font-size:.96rem;margin:14px 0 0}
@@ -579,7 +580,7 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     <div class="retrato" id="retrato">
       <div class="contorno dois"></div>
       <div class="contorno"></div>
-      <div class="arco"><img src="assets/heitor-hero.webp" alt="Dr. Heitor Matos, de blazer e braços cruzados" width="1025" height="1535"></div>
+      <div class="arco"><img src="assets/heitor-mentor.jpg" alt="Dr. Heitor Matos, de braços cruzados" width="1179" height="1765"></div>
       <img class="selo" src="assets/selo-dourado.svg" alt="" data-par="-0.05">
       <img class="mono" src="assets/monograma-dourado.webp" alt="" data-par="0.08">
       <div class="nome"><strong>Dr. Heitor Matos</strong><small>Idealizador da Fem Horm Academy</small></div>
@@ -700,11 +701,12 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     </ol>
     <div class="grade">
       <aside class="ficha sobe-in">
+        <img class="foto-caso" src="assets/paciente.webp" alt="Imagem ilustrativa de uma paciente madura" width="1122" height="1402" loading="lazy">
         <span class="rot">O caso</span>
         <h3>Paciente de 49 anos</h3>
         <p>Ciclos irregulares há oito meses, fogachos noturnos, insônia e queda de libido. Chega com exames de outro serviço e pergunta se já pode “começar o hormônio”.</p>
         <div class="tags"><span>Transição menopausal</span><span>Sono</span><span>Sexualidade</span><span>Exames prévios</span></div>
-        <p class="aviso-etico">Caso ilustrativo, para fins educacionais. Nas aulas, as simulações são feitas sem dados identificáveis de pacientes.</p>
+        <p class="aviso-etico">Caso e imagem ilustrativos, para fins educacionais. Nas aulas, as simulações são feitas sem dados identificáveis de pacientes.</p>
       </aside>
       <div class="quiz sobe-in" id="quiz" aria-live="polite">
         <div class="quiz-topo">
