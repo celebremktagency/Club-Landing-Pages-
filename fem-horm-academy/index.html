@@ -578,6 +578,24 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
 .card-mes h4{margin-top:18px}
 .card-mes p{max-width:none}
 @media (max-width:900px){.trilha{display:none}.meses{gap:0}.mes{padding:0 0 18px 30px}.card-mes{height:auto}}
+
+/* rodada 7: menu, contexto */
+@media (max-width:1080px){.nav ul{display:flex}}
+@media (max-width:1180px){.nav ul{gap:18px}.nav ul a{font-size:10px;letter-spacing:.12em}.nav .marca{width:160px}.nav .wrap{gap:18px}}
+@media (max-width:900px){.nav ul{display:none}}
+.contraste{margin-top:34px;display:grid;gap:12px}
+.contraste small{display:block;font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.contraste .tem{padding:22px 22px 24px;border-radius:16px;background:var(--branco);border:1px solid var(--linha)}
+.contraste .tem small{color:var(--texto-suave)}
+.chips-tem{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips-tem span{padding:9px 14px;border-radius:999px;background:var(--papel);border:1px solid var(--linha);font:500 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(73,11,26,.7)}
+.seta-c{justify-self:center;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--vinho-fundo);box-shadow:0 12px 26px -12px rgba(169,130,74,.8)}
+.seta-c svg{width:20px;height:20px}
+.contraste .falta{padding:26px 24px 28px;border-radius:16px;color:var(--creme);background:radial-gradient(120% 120% at 100% 0%,#6A1730 0%,var(--vinho) 50%,var(--vinho-fundo) 100%);box-shadow:0 0 0 1px rgba(216,180,106,.35),0 30px 60px -36px rgba(43,6,16,.8)}
+.contraste .falta small{color:var(--ouro)}
+.contraste .falta b{display:block;margin-top:12px;font:400 clamp(1.5rem,2.4vw,1.9rem)/1.15 var(--serif);color:var(--creme)}
+.contraste .falta p{margin:12px 0 0;font-size:.92rem;color:rgba(255,238,210,.75)}
+.card-mes h4{margin-top:16px}
 </style>
 </head>
 <body>
@@ -617,7 +635,6 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <p class="lead">A mentoria do Dr. Heitor Matos para médicos que querem atender mulheres com segurança: aula, prática com casos reais e suporte direto com ele pelo WhatsApp.</p>
       <div class="acoes">
         <a class="btn btn-ouro btn-grande magnetico" href="aplicacao.html">Quero entrar na mentoria <span class="seta">→</span></a>
-        <a class="btn btn-linha magnetico" href="#caso">Testar meu raciocínio</a>
       </div>
       <div class="contagem" aria-live="off">
         <span>A turma começa em</span>
@@ -653,17 +670,18 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
       <span class="eyebrow">Contexto</span>
       <h2 id="h-prob" style="margin-top:22px">Ter acesso à informação <em>não significa saber aplicá-la.</em></h2>
       <p class="lead" style="margin-top:22px">Cursos, congressos, estudos e protocolos ampliaram o que se sabe. O desafio agora é interpretar abordagens diferentes e transformar tudo isso em decisões aplicáveis à paciente que está na sua frente.</p>
-      <div class="nuvem" id="nuvem">
-        <div class="ctrl"><button class="mini" id="organizar" type="button">Organizar o raciocínio</button></div>
-        <svg id="nuvem-fios" aria-hidden="true"></svg>
-        <span class="chip" data-x="18" data-y="24">Cursos</span>
-        <span class="chip" data-x="58" data-y="26">Congressos</span>
-        <span class="chip" data-x="40" data-y="42">Estudos</span>
-        <span class="chip" data-x="80" data-y="46">Protocolos</span>
-        <span class="chip" data-x="20" data-y="60">Atualizações</span>
-        <div class="decisao"><small>A saída</small>Decisões aplicáveis à realidade clínica</div>
+      <div class="contraste">
+        <div class="tem">
+          <small>O que você já tem</small>
+          <div class="chips-tem"><span>Cursos</span><span>Congressos</span><span>Estudos</span><span>Protocolos</span><span>Atualizações</span></div>
+        </div>
+        <div class="seta-c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+        <div class="falta">
+          <small>O que ainda falta</small>
+          <b>Saber o que fazer com a paciente real, no consultório.</b>
+          <p>É isso que a mentoria trabalha: casos reais, prática em cada encontro e o suporte do Dr. Heitor no WhatsApp.</p>
+        </div>
       </div>
-      <p class="legenda">Arraste as informações ou toque em “Organizar o raciocínio”.</p>
     </div>
     <div class="sobe-in">
       <span class="eyebrow">O que trava a maioria dos médicos</span>
@@ -861,13 +879,14 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     </div>
     <div class="linha-tempo" id="linha-tempo">
       <div class="trilha" aria-hidden="true"><i id="fio-jornada"></i></div>
+      <!-- Quando a data de início for definida, troque "Mês 1" pelo nome do mês (ex.: Janeiro). -->
       <div class="meses">
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 1</small><b>01</b></div><h4>Módulo 1</h4><p>Conteúdo em definição.</p></div></div>
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 2</small><b>02</b></div><h4>Módulo 2</h4><p>Conteúdo em definição.</p></div></div>
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 3</small><b>03</b></div><h4>Módulo 3</h4><p>Conteúdo em definição.</p></div></div>
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 4</small><b>04</b></div><h4>Módulo 4</h4><p>Conteúdo em definição.</p></div></div>
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 5</small><b>05</b></div><h4>Módulo 5</h4><p>Conteúdo em definição.</p></div></div>
-        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 6</small><b>06</b></div><h4>Módulo 6</h4><p>Conteúdo em definição.</p></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 1</small><b>01</b></div><h4>Módulo 1</h4></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 2</small><b>02</b></div><h4>Módulo 2</h4></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 3</small><b>03</b></div><h4>Módulo 3</h4></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 4</small><b>04</b></div><h4>Módulo 4</h4></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 5</small><b>05</b></div><h4>Módulo 5</h4></div></div>
+        <div class="mes"><span class="ponto"></span><div class="card-mes"><div class="topo-mes"><small>Mês 6</small><b>06</b></div><h4>Módulo 6</h4></div></div>
       </div>
     </div>
   </div>
@@ -1065,45 +1084,6 @@ footer.rodape img{width:200px;height:36px;object-fit:contain;object-position:lef
     });
     hero.addEventListener('pointerleave',()=>{$$('[data-par]',ret).forEach(el=>el.style.translate='');$('.arco',ret).style.transform=''});
   }
-
-  /* ---------- nuvem de informações ---------- */
-  const nuvem=$('#nuvem'), svg=$('#nuvem-fios'), chips=$$('.chip',nuvem), dec=$('.decisao',nuvem);
-  chips.forEach(c=>{c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%'});
-  function desenhaFios(){
-    const r=nuvem.getBoundingClientRect(), dr=dec.getBoundingClientRect();
-    const tx=dr.left-r.left+dr.width/2, ty=dr.top-r.top;
-    svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
-    svg.innerHTML=chips.map(c=>{const cr=c.getBoundingClientRect();const x=cr.left-r.left+cr.width/2,y=cr.top-r.top+cr.height/2;
-      return `<path d="M${x} ${y} C ${x} ${(y+ty)/2}, ${tx} ${(y+ty)/2-20}, ${tx} ${ty}" fill="none" stroke="${nuvem.classList.contains('organizada')?'#B48C4F':'rgba(73,11,26,.18)'}" stroke-width="${nuvem.classList.contains('organizada')?1.4:1}" stroke-dasharray="${nuvem.classList.contains('organizada')?'0':'3 5'}"/>`}).join('');
-  }
-  let organizada=false;
-  function organizar(on){
-    organizada=on; nuvem.classList.toggle('organizada',on);
-    $('#organizar').textContent=on?'Voltar ao excesso':'Organizar o raciocínio';
-    chips.forEach((c,i)=>{
-      if(on){const P=(nuvem.clientWidth<520?[[27,24],[73,24],[27,40],[73,40],[50,56]]:[[22,26],[50,26],[78,26],[34,46],[66,46]])[i];c.style.left=P[0]+'%';c.style.top=P[1]+'%';c.style.background='#490B1A';c.style.color='#FFEED2'}
-      else{c.style.left=c.dataset.x+'%';c.style.top=c.dataset.y+'%';c.style.background='';c.style.color=''}
-    });
-    anima(1500);
-  }
-  function anima(ms){const fim=performance.now()+ms;(function f(){desenhaFios();if(performance.now()<fim)requestAnimationFrame(f)})()}
-  $('#organizar').addEventListener('click',()=>organizar(!organizada));
-  // arrastar
-  chips.forEach(c=>{
-    c.addEventListener('pointerdown',e=>{
-      e.preventDefault(); c.setPointerCapture(e.pointerId); c.style.transition='none';
-      const mv=ev=>{const r=nuvem.getBoundingClientRect();
-        const x=Math.min(92,Math.max(8,(ev.clientX-r.left)/r.width*100)), y=Math.min(70,Math.max(10,(ev.clientY-r.top)/r.height*100));
-        c.style.left=x+'%';c.style.top=y+'%';c.dataset.x=x;c.dataset.y=y;desenhaFios()};
-      const up=()=>{c.style.transition='';c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up)};
-      c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);
-    });
-  });
-  // flutuar suave
-  if(!reduz){let tt=0;(function boia(){tt+=.012;if(!organizada){chips.forEach((c,i)=>{c.style.translate=`${Math.sin(tt+i*1.7)*6}px ${Math.cos(tt*1.2+i)*5}px`})}else chips.forEach(c=>c.style.translate='');desenhaFios();requestAnimationFrame(boia)})()}
-  addEventListener('resize',desenhaFios); desenhaFios();
-  // organiza sozinho quando entra na tela pela primeira vez
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>organizar(true),1400);setTimeout(()=>{},0);o.disconnect()}},{threshold:.6}).observe(nuvem);
 
   /* ---------- acordeões ---------- */
   $$('.desafios li').forEach(li=>{
